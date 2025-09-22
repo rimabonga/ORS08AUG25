@@ -1,0 +1,67 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.ScoreSubSectionVM>
+
+@{
+    ViewBag.Title = "Score Sub Sections";
+}
+
+<script type="text/javascript">
+    function ScoresubSectionButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        /*
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        */
+
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Score Sub Sections</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "ScoreSections", new { id = ViewBag.TemplateID }) |
+        @Html.ActionLink("Add Sub Section", "CreateSubSection", new { id = ViewBag.SectionID })
+    </p>
+    <hr />
+</div>
+<div class="formBody">
+    @Html.Action("gvScoreSubSectionPartial")
+</div>
+
+
+
+
+
+
+
+

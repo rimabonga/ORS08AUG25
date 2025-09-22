@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewBag.Title = "Not Authorized";
+}
+
+<h2>Authorization Error</h2>
+
+<div>
+    @Html.ActionLink("Home", "Index","Home")  | @Html.ActionLink("Login","Login","Account")
+    <hr />
+    <p>Insufficient privileges to perform the requested action.  See the System Administrator for help</p>
+</div>
+

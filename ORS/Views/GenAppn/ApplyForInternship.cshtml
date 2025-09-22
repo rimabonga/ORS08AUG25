@@ -1,0 +1,114 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@model ORS.Models.GenAppnVM
+
+@{
+    ViewBag.Title = "Applying For Internship";
+}
+
+<h4>Applying For Internship</h4>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+    }
+                else
+                {
+        <p style="color:green"><b>@ViewBag.ErrorMessage</b></p>
+                }
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flApplyForInternship";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Application Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+    groupItem.Items.Add(m => m.CandidateID).ClientVisible=false;
+    groupItem.Items.Add(m => m.Category).ClientVisible = false;
+    groupItem.Items.Add(m => m.InstnID, s =>
+    {
+        s.Caption = "Institution";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCandidateInstitutions(Model.CandidateID,"Tertiary");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+
+    });
+
+    //groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.BusinessArea, item=>
+    {
+        item.HelpText = "Enter your preferred business area(s) for internship";
+    });
+
+    groupItem.Items.Add(m => m.StartDate, item =>
+    {
+        item.Caption = "Start Date";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+    groupItem.Items.Add(m => m.EndDate, item =>
+    {
+        item.Caption = "End Date";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+}).GetHtml()
+<div style="padding-left:50px">
+    @Html.DevExpress().MemoFor(m => m.Intro, settings =>
+    {
+        settings.Properties.Caption = "Introduction";
+    settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+    settings.Width = Unit.Pixel(500);
+    settings.Height = Unit.Pixel(200);
+}).GetHtml()
+</div>
+
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        <input type="submit" value="Save" class="editbtns" />
+    </div>
+    <div id="backButton" style="width:500px; height:30px; ">
+        @Html.ActionLink("Home", "Index","Home", new { }, new { @class = "navbtn" })
+    </div>
+</div>
+</div>
+}
+
+

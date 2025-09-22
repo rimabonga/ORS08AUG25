@@ -1,0 +1,73 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvCandidateInstn";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvInstnPartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Candidate", Action = "gvInstnPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Candidate", Action = "gvInstnPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Candidate", Action = "gvInstnPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "InstnID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+
+        GridViewCommandColumnCustomButton MajorBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "MajorBtn",
+            Text = "Qualification"
+        };
+        settings.CommandColumn.CustomButtons.Add(MajorBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ InstnButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditCandidateInstn", "Candidate"), Url.Action("AddInstnQualfn", "Candidate"));
+
+        settings.Columns.Add("InstnType").Caption = "Type";
+        settings.Columns.Add("Category");
+        settings.Columns.Add("InstnName").Caption = "Name";
+
+        var col1 = settings.Columns.Add("StartDate", MVCxGridViewColumnType.DateEdit);
+        col1.Caption = "Start Date";
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+        var col2 = settings.Columns.Add("EndDate", MVCxGridViewColumnType.DateEdit);
+        col2.Caption = "End Date";
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties2.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("InstnAddress").Caption = "Physical Address";
+        settings.Columns.Add("City");
+        settings.Columns.Add("InstnEmail").Caption = "Email";
+        settings.Columns.Add("InstnPhone").Caption = "Phone Contacts";
+        settings.Columns.Add("InstnWebsite").Caption = "Website";
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

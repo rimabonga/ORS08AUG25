@@ -1,0 +1,97 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.WFVM
+
+@{
+    ViewBag.Title = "Change Workflow Owner";
+}
+
+
+<div class="pageTitles">
+    <h4>Change Workflow Owner</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "ViewWFDetails", "Util", new { id = Model.WFID })
+    </p>
+</div>
+<div class="messagePanel" >
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessrMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+</div>
+
+<div class="formBody">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flChangeWFOwner";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 1;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.WFID).ClientVisible = false;
+    groupItem.Items.Add(m => m.WFCurrentOwner, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem.Items.Add(m => m.NewWFOwner, s =>
+    {
+        s.Caption = "New WF Owner";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+
+    });
+}).GetHtml()
+
+
+<div id="editButton" class="button-right">
+    <input type="submit" id="submitBtn" value="Change" class="editbtns" />
+</div>
+
+</div>
+}
+</div>
+
+
+

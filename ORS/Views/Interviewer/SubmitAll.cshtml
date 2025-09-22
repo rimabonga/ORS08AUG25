@@ -1,0 +1,27 @@
+﻿
+@{
+    ViewBag.Title = "Submit Scores";
+}
+<div class="pageTitles">
+    <h4>Submit Scores</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "MyScores", new { id = (int)Session["InterviewID"] })
+    </p>
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+

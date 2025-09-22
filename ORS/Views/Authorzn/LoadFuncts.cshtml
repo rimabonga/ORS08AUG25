@@ -1,0 +1,47 @@
+﻿@model ORS.Models.LoadFunctsVM
+@{
+    ViewBag.Title = "Load Functions";
+}
+
+<h4>Initiate Schedules</h4>
+
+     @if (!(bool)ViewBag.ProcessResult)
+    {
+<b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+<b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+    @Html.DevExpress().TextBoxFor(m => m.ViewPath, settings =>
+    {
+        settings.Name = "ViewPath";
+        settings.Width = Unit.Percentage(50);
+                }).GetHtml()
+
+
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back to List", "Index", new { }, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}

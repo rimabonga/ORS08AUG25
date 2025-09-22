@@ -1,0 +1,296 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.VacVM
+
+@{
+    ViewBag.Title = "Vacancy Details";
+}
+
+<div class="pageTitles">
+    <h4>Vacancy Details</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Vacancy List", "Index")
+        @if (Model.ShowEdit)
+        {
+            <span>|</span>
+            @Html.ActionLink("Edit", "Edit", new { id = Model.VacID })
+        }
+        @if (Model.ShowSubmit)
+        {
+            <span>|</span>
+            @Html.ActionLink("Submit", "SubmitVacancy", new { id = Model.VacID })
+        }
+        @if (Model.ShowApproval)
+        {
+            <span>|</span>
+            @Html.ActionLink("Vacancy Approval", "VacancyApproval", new { id = Model.VacID })
+        }
+        @if (Model.ShowPublish)
+        {
+            <span>|</span>
+            @Html.ActionLink("Publish", "PublishVacancy", new { id = Model.VacID })
+        }
+        @if (Model.ShowRepublish)
+        {
+            <span>|</span>
+            @Html.ActionLink("Republish", "RepublishVacancy", new { id = Model.VacID })
+        }
+        @if (Model.ShowCancel)
+        {
+            <span>|</span>
+            @Html.ActionLink("Cancel", "CancelVacancy", new { id = Model.VacID })
+        }
+        @if (Model.ShowExtend)
+        {
+            <span>|</span>
+            @Html.ActionLink("Extend", "ExtendVacancy", new { id = Model.VacID })
+        }
+        @if (Model.ShowWithdraw)
+        {
+            <span>|</span>
+            @Html.ActionLink("Withdraw", "WithdrawVacancy", new { id = Model.VacID })
+        }
+        @if (!Model.ShowRepublish)
+        {
+            <span>|</span>
+            @Html.ActionLink("Shortlisting", "Shortlisting", "Appn")
+        }
+        |
+        @Html.ActionLink("Copy", "CopyVacancy", new { id = Model.VacID }) |
+        @Html.ActionLink("Change Target","ChangeTarget",new {id = Model.VacID})
+
+    </p>
+</div>
+
+
+<div class="formBody">
+
+    <hr />
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flVacancyDetails1";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Job Description";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.VacID, s =>
+    {
+        s.Caption = "Vacancy ID";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+    });
+    groupItem.Items.Add(m => m.VacRef, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.Description, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.Grade, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.ReportingTo, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.Purpose, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.Status, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.EmploymentTerms, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+    });
+    groupItem.Items.Add(m => m.RoleType, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.AddEmptyItem();
+
+    groupItem.Items.Add(m => m.SupervisedRoles, item =>
+    {
+        item.Caption = "Supervises";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        //item.ColumnSpan = 3;
+        item.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 40;
+        ((MemoSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+    });
+
+    groupItem.Items.Add(m => m.Responsibilities, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        //item.ColumnSpan = 3;
+        item.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 40;
+        ((MemoSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.ExpectedOutputs, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        //item.ColumnSpan = 3;
+        item.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 40;
+        ((MemoSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.AdditionalInfo, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        //item.ColumnSpan = 3;
+        item.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 40;
+        ((MemoSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Location and Salary";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem4.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem4.Items.Add(m => m.AvailableSlots, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem4.Items.Add(m => m.DutyStation, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem4.Items.Add(m => m.SalaryScale).ClientVisible = false;
+    groupItem4.Items.Add(m => m.SalaryRange).ClientVisible = false;
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Eligibility Criteria";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem1.Items.Add(m => m.MinimumAge, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.MaximumAge, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.MinimumWorkExperience, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+
+
+    var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Publication Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem3.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem3.Items.Add(m => m.PublishDate, item =>
+    {
+        item.Caption = "Publish Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem3.Items.Add(m => m.ValidityPeriod, item =>
+    {
+        item.Caption = "Validity Period";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem3.Items.Add(m => m.TargetAudience, item =>
+    {
+        item.Caption = "Target Audience";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+
+}).GetHtml()
+
+
+</div>

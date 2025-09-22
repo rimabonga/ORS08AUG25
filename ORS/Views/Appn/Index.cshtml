@@ -1,0 +1,23 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "All Applications";
+}
+<div class="pageTitles">
+    <h4>All Applications</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home")
+</div>
+<div class="formBody">
+    @Html.Action("gvAppnAllPartial")
+
+</div>
+
+

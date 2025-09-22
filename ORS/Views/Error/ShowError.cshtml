@@ -1,0 +1,114 @@
+﻿@{
+    if (!(bool)ViewBag.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@model ORS.Models.ErrorVM
+
+@{
+    ViewBag.Title = Model.Title;
+}
+<div class="pageTitles">
+    <h2>@Model.Title</h2>
+</div>
+<div class="linkPanel">
+    @if (Model.ShowButton1)
+    {
+        @Html.DevExpress().HyperLink(settings =>
+        {
+       settings.Name = "button1";
+       settings.NavigateUrl = Url.Action(Model.ActionName1, Model.ControllerName1, (object)Model.ObjectRouteValues1);
+       settings.Properties.Text = Model.LinkText1;
+   }).GetHtml()
+    }
+    @if (Model.ShowButton2)
+    {
+        <b>|</b>
+        @Html.DevExpress().HyperLink(settings =>
+   {
+       settings.Name = "button2";
+       settings.NavigateUrl = Url.Action(Model.ActionName2, Model.ControllerName2, (object)Model.ObjectRouteValues2);
+       settings.Properties.Text = Model.LinkText2;
+   }).GetHtml()
+    }
+</div>
+<div style="width:70%;padding-left:50px;">
+    
+    <hr />
+
+
+    @Html.DevExpress().FormLayout(settings =>
+    {
+        settings.Name = "flShowError";
+
+        var groupItem = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Error Details";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 2;
+        });
+
+        groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+
+        groupItem.Items.Add(m => m.ErrorMessage, s =>
+        {
+            s.ColumnSpan = 2;
+            s.ShowCaption = DefaultBoolean.False;
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.NestedExtensionSettings.Width = Unit.Percentage(100);
+
+        });
+
+
+        groupItem.Items.Add(m => m.Prompt, s =>
+        {
+            s.ShowCaption = DefaultBoolean.False;
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+
+        });
+        groupItem.Items.AddEmptyItem();
+
+    /*
+        if (Model.ShowButton2)
+        {
+            groupItem.Items.Add(s =>
+            {
+                s.ShowCaption = DefaultBoolean.False;
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.HyperLink;
+                var hyperSettings = (HyperLinkSettings)s.NestedExtensionSettings;
+                hyperSettings.ControlStyle.CssClass = "navbtn";
+                hyperSettings.NavigateUrl = Url.Action(Model.ActionName2, Model.ControllerName2, (object)Model.ObjectRouteValues2);
+                hyperSettings.Properties.Text = Model.LinkText2;
+
+            });
+        }
+
+        if (Model.ShowButton1)
+        {
+            groupItem.Items.Add(s =>
+            {
+                s.ShowCaption = DefaultBoolean.False;
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.HyperLink;
+                var buttonSettings = (HyperLinkSettings)s.NestedExtensionSettings;
+                buttonSettings.ControlStyle.CssClass = "navbtn";
+                buttonSettings.NavigateUrl = Url.Action(Model.ActionName1, Model.ControllerName1, (object)Model.ObjectRouteValues1);
+                buttonSettings.Properties.Text = Model.LinkText1;
+
+            });
+        }
+    */
+
+
+    }).GetHtml()
+
+</div>
+

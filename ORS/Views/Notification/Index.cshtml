@@ -1,0 +1,22 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.Notification>
+
+@{
+    ViewBag.Title = "Notifications";
+}
+
+<h4>Notifications</h4>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+
+</p>
+
+
+@Html.Action("gvNotificationPartial")

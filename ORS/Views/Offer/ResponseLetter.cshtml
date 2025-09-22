@@ -1,0 +1,38 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Offer
+
+@{
+    ViewBag.Title = "Response Letter";
+}
+<div class="pageTitles">
+    <h4>Response Letter</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "ResponseDetails", new { id = Model.OfferID }) 
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+@if (Model.ResponseLetter != null)
+{
+    <div>
+        @Html.Action("PdfViewPartial", "PdfViewer")
+    </div>
+}

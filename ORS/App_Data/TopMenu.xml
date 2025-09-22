@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<items>
+  <items Text="Home">
+    <item Text="Connect" NavigateUrl="#"/>
+    <item Text="Preferences" NavigateUrl="#"/>
+  </items>
+  <items Text="Downloads">
+    <item Text="User Guide" NavigateUrl="#"/>
+    <item Text="Process Video" NavigateUrl="#"/>
+  </items>
+  <items Text="Support">
+    <item Text="About Us" NavigateUrl ="#"/>
+    <item Text="Contacts" NavigateUrl="#" />
+    <item Text="Help" NavigateUrl="#"/>
+  </items>
+</items>

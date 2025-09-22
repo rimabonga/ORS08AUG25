@@ -1,0 +1,38 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model  ORS.Models.VMenuCollection
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+
+
+@Html.DevExpress().Menu(
+    settings =>
+    {
+        settings.Name = "mDataBindingToModel";
+        settings.Orientation = Orientation.Vertical;
+        settings.ShowPopOutImages = DefaultBoolean.True;
+        settings.TextField = "NodeName";
+        settings.NavigateUrlField = "NavigateUrl";
+
+    }
+).Bind(Model).GetHtml()
+
+
+@Html.DevExpress().TreeView(settings =>
+{
+    settings.Name = "tvMenu";
+    settings.AllowSelectNode = false;
+
+        settings.NameField = "ItemName";
+        settings.NavigateUrlField = "NavigateUrl";
+        settings.TextField = "NodeName";
+        }).Bind(Model).GetHtml()

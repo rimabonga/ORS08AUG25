@@ -1,0 +1,1535 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C8AEF201-92D1-4044-BB3B-11BDE441FF26}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ORS</RootNamespace>
+    <AssemblyName>ORS</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>false</Use64BitIISExpress>
+    <IISExpressSSLPort>44344</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <UpgradeBackupLocation />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Charts.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.Core.24.2.6\lib\net462\DevExpress.Charts.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.CodeParser.24.2.6\lib\net462\DevExpress.CodeParser.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.Desktop.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Data.Desktop.24.2.6\lib\net462\DevExpress.Data.Desktop.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Data.24.2.6\lib\net462\DevExpress.Data.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataAccess.24.2.6\lib\net462\DevExpress.DataAccess.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.DataVisualization.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataVisualization.Core.24.2.6\lib\net462\DevExpress.DataVisualization.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Docs.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Document.Processor.24.2.6\lib\net462\DevExpress.Docs.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Drawing.24.2.6\lib\net462\DevExpress.Drawing.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Images.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Images.24.2.6\lib\net462\DevExpress.Images.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Office.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Office.Core.24.2.6\lib\net462\DevExpress.Office.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Pdf.Core.24.2.6\lib\net462\DevExpress.Pdf.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v24.2.Drawing, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Pdf.Drawing.24.2.6\lib\net462\DevExpress.Pdf.v24.2.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.PivotGrid.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.PivotGrid.Core.24.2.6\lib\net462\DevExpress.PivotGrid.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Printing.Core.24.2.6\lib\net462\DevExpress.Printing.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.RichEdit.Core.24.2.6\lib\net462\DevExpress.RichEdit.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v24.2.Export, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.RichEdit.Export.24.2.6\lib\net462\DevExpress.RichEdit.v24.2.Export.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Snap.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Snap.Core.24.2.6\lib\net462\DevExpress.Snap.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Sparkline.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Sparkline.Core.24.2.6\lib\net462\DevExpress.Sparkline.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.SpellChecker.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.SpellChecker.Core.24.2.6\lib\net462\DevExpress.SpellChecker.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Spreadsheet.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Spreadsheet.Core.24.2.6\lib\net462\DevExpress.Spreadsheet.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.TreeMap.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.TreeMap.Core.24.2.6\lib\net462\DevExpress.TreeMap.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Utils.24.2.6\lib\net462\DevExpress.Utils.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxDiagram.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxDiagram.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxGantt.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxGantt.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxGauges.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Visualization.24.2.6\lib\net462\DevExpress.Web.ASPxGauges.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxHtmlEditor.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxHtmlEditor.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxPivotGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxPivotGrid.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxRichEdit.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Office.24.2.6\lib\net462\DevExpress.Web.ASPxRichEdit.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxScheduler.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Scheduler.24.2.6\lib\net462\DevExpress.Web.ASPxScheduler.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpellChecker.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxSpellChecker.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Office.24.2.6\lib\net462\DevExpress.Web.ASPxSpreadsheet.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxTreeList.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.ASPxTreeList.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.Mvc5.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Mvc5.24.2.6\lib\net462\DevExpress.Web.Mvc5.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.Resources.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Resources.24.2.6\lib\net462\DevExpress.Web.Resources.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Web.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.24.2.6\lib\net462\DevExpress.Web.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpo.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Xpo.24.2.6\lib\net462\DevExpress.Xpo.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.24.2.6\lib\net462\DevExpress.XtraCharts.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v24.2.Web, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Visualization.24.2.6\lib\net462\DevExpress.XtraCharts.v24.2.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Gauges.Core.24.2.6\lib\net462\DevExpress.XtraGauges.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Reporting.Core.24.2.6\lib\net462\DevExpress.XtraReports.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v24.2.Web, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Reporting.Common.24.2.6\lib\net462\DevExpress.XtraReports.v24.2.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v24.2.Web.WebForms, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Web.Reporting.24.2.6\lib\net462\DevExpress.XtraReports.v24.2.Web.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Scheduler.Core.24.2.6\lib\net462\DevExpress.XtraScheduler.v24.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Core.Desktop, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Scheduler.CoreDesktop.24.2.6\lib\net462\DevExpress.XtraScheduler.v24.2.Core.Desktop.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.TreeMap.24.2.6\lib\net462\DevExpress.XtraTreeMap.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.4\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.4, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.4\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.2\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.4.2.2\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.2.2\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.4.2.2\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.2\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.4.2.2\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.3\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=4.3.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.4.3.0\lib\net471\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.File, Version=7.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.Sinks.File.7.0.0\lib\net471\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Pipelines, Version=9.0.0.4, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.9.0.4\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=9.0.0.4, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.9.0.4\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=9.0.0.4, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.9.0.4\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="DevExpress.Web.ASPxThemes.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebMatrix.Data, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.Data.3.3.0\lib\net45\WebMatrix.Data.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\SideMenu.xml" />
+    <Content Include="App_Data\TopMenu.xml" />
+    <Content Include="Content\Images\1.png" />
+    <Content Include="Content\Images\2.png" />
+    <Content Include="Content\Images\3.png" />
+    <Content Include="Content\Images\4.png" />
+    <Content Include="Content\Images\5.png" />
+    <Content Include="Content\Images\63.PNG" />
+    <Content Include="Content\Images\agreement_agree.png" />
+    <Content Include="Content\Images\AquaHeader.jpg" />
+    <Content Include="Content\Images\attachment.JPG" />
+    <Content Include="Content\Images\attachment.PNG" />
+    <Content Include="Content\Images\attachments.PNG" />
+    <Content Include="Content\Images\BlackGlassHeader.jpg" />
+    <Content Include="Content\Images\BOULogoSmall3.png" />
+    <Content Include="Content\Images\Button.PNG" />
+    <Content Include="Content\Images\ButtonPressed.PNG" />
+    <Content Include="Content\Images\CLSDFOLD.png" />
+    <Content Include="Content\Images\CLSFLD.png" />
+    <Content Include="Content\Images\agreement_disagree.png" />
+    <Content Include="Content\Images\GlassHeader.jpg" />
+    <Content Include="Content\Images\satisfaction_neutral.png" />
+    <Content Include="Content\Images\agreement_neutral.png" />
+    <Content Include="Content\Images\PlasticBlueHeader.jpg" />
+    <Content Include="Content\Images\RedWineHeader.jpg" />
+    <Content Include="Content\Images\satisfaction_satisfied.png" />
+    <Content Include="Content\Images\agreement_stronglyagree.png" />
+    <Content Include="Content\Images\agreement_stronglydisagree.png" />
+    <Content Include="Content\Images\satisfaction_disatisfied.png" />
+    <Content Include="Content\Images\satisfaction_verysatisfied.png" />
+    <Content Include="Content\Images\satisfaction_verydisatisfied.png" />
+    <Content Include="Content\jquery-ui.css" />
+    <Content Include="Content\jquery-ui.min.css" />
+    <Content Include="Content\Licenses\ORSTAC.html" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Models\OrsDbContext.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>OrsDbContext.edmx</DependentUpon>
+      <LastGenOutput>OrsDbContext.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\OrsDbContext.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>OrsDbContext.edmx</DependentUpon>
+      <LastGenOutput>OrsDbContext.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\ace.js" />
+    <Content Include="Scripts\additional-methods.js" />
+    <Content Include="Scripts\additional-methods.min.js" />
+    <Content Include="Scripts\cldr.event.js" />
+    <Content Include="Scripts\cldr.js" />
+    <Content Include="Scripts\cldr.supplemental.js" />
+    <Content Include="Scripts\cldr.unresolved.js" />
+    <Content Include="Scripts\ext-language_tools.js" />
+    <Content Include="Scripts\globalize.currency.js" />
+    <Content Include="Scripts\globalize.date.js" />
+    <Content Include="Scripts\globalize.js" />
+    <Content Include="Scripts\globalize.message.js" />
+    <Content Include="Scripts\globalize.number.js" />
+    <None Include="Properties\PublishProfiles\IISProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\IISProfile1.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\jquery-ui.js" />
+    <Content Include="Scripts\jquery-ui.min.js" />
+    <Content Include="Scripts\jquery.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\knockout-3.3.0.debug.js" />
+    <Content Include="Scripts\knockout-3.3.0.js" />
+    <EntityDeploy Include="Models\OrsDbContext.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>OrsDbContext.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\OrsDbContext.edmx.diagram">
+      <DependentUpon>OrsDbContext.edmx</DependentUpon>
+    </Content>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\Util.js" />
+    <Content Include="Views\Shared\DisplayTemplates\Boolean.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Boolean.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DateTime.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Decimal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MultilineText.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Password.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\String.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\EmailAddress.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Web.config" />
+    <Content Include="Views\Account\ChangePassword.cshtml" />
+    <Content Include="Views\Account\ChangePasswordSuccess.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Shared\ContentLeftPartialView.cshtml" />
+    <Content Include="Views\Shared\FooterPartialView.cshtml" />
+    <Content Include="Views\Shared\HeaderPartialView.cshtml" />
+    <Content Include="Views\Shared\LogOnPartialView.cshtml" />
+    <Content Include="Views\Shared\_lightLayout.cshtml" />
+    <Content Include="Views\Shared\_mainLayout.cshtml" />
+    <Content Include="Views\Shared\_rootLayout.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\IndexOld.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Home\GridViewPartialView.cshtml" />
+    <Content Include="Scripts\jquery.min.map" />
+    <Content Include="Views\Vac\Create.cshtml" />
+    <Content Include="Views\Vac\Details.cshtml" />
+    <Content Include="Views\Vac\Editold.cshtml" />
+    <Content Include="Views\Vac\Index.cshtml" />
+    <Content Include="Views\Vac\_gvVacListPartial.cshtml" />
+    <Content Include="Views\Candidate\Create.cshtml" />
+    <Content Include="Views\Candidate\Delete.cshtml" />
+    <Content Include="Views\Candidate\Edit.cshtml" />
+    <Content Include="Views\Candidate\Index.cshtml" />
+    <Content Include="Views\Candidate\_gvCandidatePartial.cshtml" />
+    <Content Include="Views\Candidate\_gvInstnPartial.cshtml" />
+    <Content Include="Views\Candidate\AddCandidateInstn.cshtml" />
+    <Content Include="Views\Candidate\AddCandidateQualfn.cshtml" />
+    <Content Include="Views\Candidate\_gvQualfnPartial.cshtml" />
+    <Content Include="Views\Candidate\AddPSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\AddDiploma.cshtml" />
+    <Content Include="Views\Candidate\AddPhD.cshtml" />
+    <Content Include="Views\Candidate\AddMasters.cshtml" />
+    <Content Include="Views\Candidate\AddBachelor.cshtml" />
+    <Content Include="Views\Candidate\AddProfCertificate.cshtml" />
+    <Content Include="Views\Candidate\AddCandidateEmplmt.cshtml" />
+    <Content Include="Views\Candidate\_gvEmplmtPartial.cshtml" />
+    <Content Include="Views\Candidate\_gvRefereePartial.cshtml" />
+    <Content Include="Views\Candidate\AddCandidateReferee.cshtml" />
+    <Content Include="Views\Candidate\EmplmtDetail.cshtml" />
+    <Content Include="Views\Candidate\AddEmplmtDetail.cshtml" />
+    <Content Include="Views\Candidate\EditEmplmtDetail.cshtml" />
+    <Content Include="Views\Candidate\_gvEmplmtDetailPartial.cshtml" />
+    <Content Include="Views\Candidate\EditCandidateQualfn.cshtml" />
+    <Content Include="Views\Candidate\EditBachelor.cshtml" />
+    <Content Include="Views\Candidate\EditDiploma.cshtml" />
+    <Content Include="Views\Candidate\EditMasters.cshtml" />
+    <Content Include="Views\Candidate\EditPhD.cshtml" />
+    <Content Include="Views\Candidate\EditProfCertificate.cshtml" />
+    <Content Include="Views\Candidate\EditPSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\_gvPublicationPartial.cshtml" />
+    <Content Include="Views\Candidate\EditCandidateAddInfo.cshtml" />
+    <Content Include="Views\Candidate\AddCandidateCompetence.cshtml" />
+    <Content Include="Views\Candidate\_gvCompetencePartial.cshtml" />
+    <Content Include="Views\Candidate\EditCandidateCompetence.cshtml" />
+    <Content Include="Views\Candidate\EditCandidateEmplmt.cshtml" />
+    <Content Include="Views\Candidate\AddCandidatePublication.cshtml" />
+    <Content Include="Views\Candidate\InstnMajors.cshtml" />
+    <Content Include="Views\Candidate\_gvInstnMajorsPartial.cshtml" />
+    <Content Include="Views\Candidate\EditMajor.cshtml" />
+    <Content Include="Views\Vac\Edit.cshtml" />
+    <Content Include="Views\Vac\AddVacancyQualfn.cshtml" />
+    <Content Include="Views\Vac\VacancyQualfn.cshtml" />
+    <Content Include="Views\Vac\_gvVavQualfnPartial.cshtml" />
+    <Content Include="Views\Vac\AddVacancyMajor.cshtml" />
+    <Content Include="Views\Vac\EditVacancyMajor.cshtml" />
+    <Content Include="Views\Vac\VacancyMajor.cshtml" />
+    <Content Include="Views\Vac\_gvVavMajorPartial.cshtml" />
+    <Content Include="Views\Vac\VacancyCompetence.cshtml" />
+    <Content Include="Views\Vac\_gvVacCompetencePartial.cshtml" />
+    <Content Include="Views\Vac\AddVacancyCompetence.cshtml" />
+    <Content Include="Views\Vac\EditVacancyCompetence.cshtml" />
+    <Content Include="Views\Vac\VacancyProfQualfn.cshtml" />
+    <Content Include="Views\Vac\AddVacancyProfQualfn.cshtml" />
+    <Content Include="Views\Vac\_gvVacProfQualfnPartial.cshtml" />
+    <Content Include="Views\Vac\EditVacancyProfQualfn.cshtml" />
+    <Content Include="Views\Error\ShowError.cshtml" />
+    <Content Include="Views\Vac\SubmitVacancy.cshtml" />
+    <Content Include="Views\Vac\FirstVacancyApproval.cshtml" />
+    <Content Include="Views\Vac\SecondVacancyApproval.cshtml" />
+    <Content Include="Views\Vac\ThirdVacancyApproval.cshtml" />
+    <Content Include="Views\Vac\VacancyApproval.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\_cvJobsPartial.cshtml" />
+    <Content Include="Views\Vac\JobDetails.cshtml" />
+    <Content Include="Views\Home\_gvVacProfQualfnPartial.cshtml" />
+    <Content Include="Views\Home\_gvVacMajorPartial.cshtml" />
+    <Content Include="Views\Home\_gvVacQualfnPartial.cshtml" />
+    <Content Include="Views\Home\_gvVacCompetencePartial.cshtml" />
+    <Content Include="Views\Home\JobDetails.cshtml" />
+    <Content Include="Views\Vac\EditVacancyQualfn.cshtml" />
+    <Content Include="Views\Vac\PublishVacancy.cshtml" />
+    <Content Include="Views\Appn\Shortlisting.cshtml" />
+    <Content Include="Views\Appn\ApplyForVacancy.cshtml" />
+    <Content Include="Views\Candidate\Details.cshtml" />
+    <Content Include="Views\Candidate\EditCandidateInstn.cshtml" />
+    <Content Include="Views\Candidate\EditInstnMajor.cshtml" />
+    <Content Include="Views\Appn\_gvAppnPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\CreateAggregate.cshtml" />
+    <Content Include="Views\InterviewSchedule\Delete.cshtml" />
+    <Content Include="Views\InterviewSchedule\Details.cshtml" />
+    <Content Include="Views\InterviewSchedule\Edit.cshtml" />
+    <Content Include="Views\InterviewSchedule\ViewSchedule.cshtml" />
+    <Content Include="Views\Interview\Index.cshtml" />
+    <Content Include="Views\Interview\Create.cshtml" />
+    <Content Include="Views\Interview\_gvInterviewPartial.cshtml" />
+    <Content Include="Views\Interview\Edit.cshtml" />
+    <Content Include="Views\Interview\ViewScoreTemplates.cshtml" />
+    <Content Include="Views\Interview\CreateScoreTemplate.cshtml" />
+    <Content Include="Views\Interview\_gvScoreTemplatePartial.cshtml" />
+    <Content Include="Views\Interview\EditScoreTemplate.cshtml" />
+    <Content Include="Views\Interview\ScoreSections.cshtml" />
+    <Content Include="Views\Interview\CreateSection.cshtml" />
+    <Content Include="Views\Interview\EditSection.cshtml" />
+    <Content Include="Views\Interview\_gvScoreSectionPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvSchedulePartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\Scheduler.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvAppnPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\Schedule.cshtml" />
+    <Content Include="Views\Interviewer\Create.cshtml" />
+    <Content Include="Views\Interviewer\Edit.cshtml" />
+    <Content Include="Views\Interviewer\InterviewerList.cshtml" />
+    <Content Include="Views\Contact\Create.cshtml" />
+    <Content Include="Views\Contact\Edit.cshtml" />
+    <Content Include="Views\Contact\Index.cshtml" />
+    <Content Include="Views\Contact\_gvContactPartial.cshtml" />
+    <Content Include="Views\Interviewer\_gvInterviewerPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\Invitations.cshtml" />
+    <Content Include="Views\Home\Notifications.cshtml" />
+    <Content Include="Views\Home\_gvNotificationPartial.cshtml" />
+    <Content Include="Views\Interviewer\Schedules.cshtml" />
+    <Content Include="Views\Interviewer\_gvSchedule1Partial.cshtml" />
+    <Content Include="Views\InterviewSchedule\Assess.cshtml" />
+    <Content Include="Views\InterviewSchedule\CreateAssessmentSheet.cshtml" />
+    <Content Include="Views\Interviewer\AssessOLD.cshtml" />
+    <Content Include="Views\Interviewer\Tester.cshtml" />
+    <Content Include="Views\Interviewer\Scores.cshtml" />
+    <Content Include="Views\Interviewer\_gvScoresPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\InitiateAll.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvApplicantPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\SelectCandidate.cshtml" />
+    <Content Include="Views\InterviewSchedule\Create.cshtml" />
+    <Content Include="Views\Interview\CreateAggregate.cshtml" />
+    <Content Include="Views\Interview\ViewScores.cshtml" />
+    <Content Include="Views\Interview\_gvScorePartial.cshtml" />
+    <Content Include="Views\Appn\ApplyForJob.cshtml" />
+    <Content Include="Views\Appn\MyAppn.cshtml" />
+    <Content Include="Views\Appn\_gvMyAppnPartial.cshtml" />
+    <Content Include="Views\Appn\ShortlistedAppn.cshtml" />
+    <Content Include="Views\Appn\_gvShortlistedAppnPartial.cshtml" />
+    <Content Include="Views\Authorzn\Index.cshtml" />
+    <Content Include="Views\Vac\SelectVacancy.cshtml" />
+    <Content Include="Views\Vac\CancelVacancy.cshtml" />
+    <Content Include="Views\Vac\WithdrawVacancy.cshtml" />
+    <Content Include="Views\Vac\ExtendVacancy.cshtml" />
+    <Content Include="Views\Candidate\AddInstnMajor.cshtml" />
+    <Content Include="Views\Authorzn\LoadFuncts.cshtml" />
+    <Content Include="Views\Authorzn\Functs.cshtml" />
+    <Content Include="Views\Authorzn\_gvFunctsPartial.cshtml" />
+    <Content Include="Views\Authorzn\AddFunct.cshtml" />
+    <Content Include="Views\Authorzn\MenuListing.cshtml" />
+    <Content Include="Views\Authorzn\_gvMenuPartial.cshtml" />
+    <Content Include="Views\Authorzn\AddMenu.cshtml" />
+    <Content Include="Views\Authorzn\EditMenu.cshtml" />
+    <Content Include="Views\Authorzn\EditFunct.cshtml" />
+    <Content Include="Views\Authorzn\FunctDetail.cshtml" />
+    <Content Include="Views\Authorzn\_gvFunctMenuPartial.cshtml" />
+    <Content Include="Views\Authorzn\AddRole.cshtml" />
+    <Content Include="Views\Authorzn\EditRole.cshtml" />
+    <Content Include="Views\Authorzn\RoleListing.cshtml" />
+    <Content Include="Views\Authorzn\_gvRolePartial.cshtml" />
+    <Content Include="Views\Authorzn\UserRoles.cshtml" />
+    <Content Include="Views\Authorzn\_gvUserRolePartial.cshtml" />
+    <Content Include="Views\Authorzn\AddUserRole.cshtml" />
+    <Content Include="Views\Authorzn\EditUserRole.cshtml" />
+    <Content Include="Views\InterviewSchedule\SelectVacancy.cshtml" />
+    <Content Include="Views\Interview\SelectPlan.cshtml" />
+    <Content Include="Views\Interviewer\SelectPlan.cshtml" />
+    <Content Include="Views\Offer\Create.cshtml" />
+    <Content Include="Views\Offer\Index.cshtml" />
+    <Content Include="Views\Offer\_gvOfferPartial.cshtml" />
+    <Content Include="Views\Candidate\MyProfile.cshtml" />
+    <Content Include="Views\Attach\AttachImage.cshtml" />
+    <Content Include="Views\Candidate\MyPortrait.cshtml" />
+    <Content Include="Views\Candidate\NIDFront.cshtml" />
+    <Content Include="Views\Candidate\NIDBack.cshtml" />
+    <Content Include="Views\Candidate\BirthCertificate.cshtml" />
+    <Content Include="Views\Attach\AttachDoc.cshtml" />
+    <Content Include="Views\Candidate\CV.cshtml" />
+    <Content Include="Views\InterviewSchedule\SelectPlan.cshtml" />
+    <Content Include="Views\Candidate\EditCandidatePublication.cshtml" />
+    <Content Include="Views\Offer\MyOffer.cshtml" />
+    <Content Include="Views\Offer\_gvMyOfferPartial.cshtml" />
+    <Content Include="Views\Home\SelectRole.cshtml" />
+    <Content Include="Views\Interviewer\MySchedules.cshtml" />
+    <Content Include="Views\Interviewer\_gvMySchedule1Partial.cshtml" />
+    <Content Include="Views\Interviewer\MyScores.cshtml" />
+    <Content Include="Views\Interviewer\_gvMyScoresPartial.cshtml" />
+    <Content Include="Views\Candidate\CreateMyProfile.cshtml" />
+    <Content Include="Views\Account\BackgroundProcesses.cshtml" />
+    <Content Include="Views\Account\ChangeAccountStatus.cshtml" />
+    <Content Include="Views\Account\CreateUser.cshtml" />
+    <Content Include="Views\Account\DeleteUser.cshtml" />
+    <Content Include="Views\Account\EditUser.cshtml" />
+    <Content Include="Views\Account\LockAccount.cshtml" />
+    <Content Include="Views\Account\PwdExpiryWarning.cshtml" />
+    <Content Include="Views\Account\EnableAccount.cshtml" />
+    <Content Include="Views\Account\UserDetails.cshtml" />
+    <Content Include="Views\Account\UserList.cshtml" />
+    <Content Include="Views\Account\_UserListPartial.cshtml" />
+    <Content Include="Views\Candidate\CandidateSearch.cshtml" />
+    <Content Include="Views\Candidate\_gvCandidateSearchPartial.cshtml" />
+    <Content Include="Views\Notification\Index.cshtml" />
+    <Content Include="Views\Notification\_gvNotificationPartial.cshtml" />
+    <Content Include="Views\Home\_ContentLeftPartialView.cshtml" />
+    <Content Include="Views\Candidate\EditMyProfile.cshtml" />
+    <Content Include="Views\Account\NotAuthorized.cshtml" />
+    <Content Include="Views\Candidate\ValidateMyProfile.cshtml" />
+    <Content Include="Views\Admin\AppnFilterParams.cshtml" />
+    <Content Include="Views\Admin\SecurityParams.cshtml" />
+    <Content Include="Views\Admin\AuditParams.cshtml" />
+    <Content Include="Views\Admin\RSAParams.cshtml" />
+    <Content Include="Views\Admin\OtherParams.cshtml" />
+    <Content Include="Views\Admin\CodeLists.cshtml" />
+    <Content Include="Views\Admin\CodeType.cshtml" />
+    <Content Include="Views\Admin\CreateCode.cshtml" />
+    <Content Include="Views\Admin\_gvLOVPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\Aggregates.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvScorePartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\SelectCandidateSource.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvCandidatePartial.cshtml" />
+    <Content Include="Views\Interview\CreatePlan.cshtml" />
+    <Content Include="Views\Interview\_gvPlanPartial.cshtml" />
+    <Content Include="Views\Interview\ViewInterviews.cshtml" />
+    <Content Include="Views\Interview\SelectInterviewPlan.cshtml" />
+    <Content Include="Views\Interview\CompleteTask.cshtml" />
+    <Content Include="Views\Interview\CompletePlan.cshtml" />
+    <Content Include="Views\Vac\ViewRequests.cshtml" />
+    <Content Include="Views\Vac\CreateRequest.cshtml" />
+    <Content Include="Views\Vac\_gvRequestPartial.cshtml" />
+    <Content Include="Views\Vac\VerifyRequest.cshtml" />
+    <Content Include="Views\Candidate\SecurityVet.cshtml" />
+    <Content Include="Views\Candidate\MedicalVet.cshtml" />
+    <Content Include="Views\Interview\ViewRankingTemplates.cshtml" />
+    <Content Include="Views\Interview\_gvRankingTemplatePartial.cshtml" />
+    <Content Include="Views\Interview\_gvRankingTemplateDetailPartial.cshtml" />
+    <Content Include="Views\Interview\ViewRankTemplateDetails.cshtml" />
+    <Content Include="Views\Interview\CreateRankingTemplate.cshtml" />
+    <Content Include="Views\Interview\CreateRankingDetail.cshtml" />
+    <Content Include="Views\Interview\EditRankingDetail.cshtml" />
+    <Content Include="Views\Interview\ApplicationRanking.cshtml" />
+    <Content Include="Views\Interview\_gvAppnRankingPartial.cshtml" />
+    <Content Include="Views\Interview\CreateApplicationRanking.cshtml" />
+    <Content Include="Views\Appn\Index.cshtml" />
+    <Content Include="Views\Appn\_gvAppnSearchPartial.cshtml" />
+    <Content Include="Views\Interview\Delete.cshtml" />
+    <Content Include="Views\Audit\Index.cshtml" />
+    <Content Include="Views\Audit\_gvAuditSearchPartial.cshtml" />
+    <Content Include="Views\Audit\Export.cshtml" />
+    <Content Include="Views\Audit\_ExportPartial.cshtml" />
+    <Content Include="Views\InterviewSchedule\DownloadScoreSheets.cshtml" />
+    <Content Include="Views\InterviewSchedule\_gvExportSheetPartial.cshtml" />
+    <Content Include="Views\Interviewer\DownloadScores.cshtml" />
+    <Content Include="Views\Interviewer\_gvDownloadScoresPartial.cshtml" />
+    <Content Include="Views\Interviewer\UploadScores.cshtml" />
+    <Content Include="Views\Interview\Complete.cshtml" />
+    <Content Include="Views\InterviewSchedule\CreateSingle.cshtml" />
+    <Content Include="Views\InterviewSchedule\Initiate.cshtml" />
+    <Content Include="Views\Admin\CreateACode.cshtml" />
+    <Content Include="Views\Candidate\AddSSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\AddPSSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\AddPPSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\AddHighSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\EditHighSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\EditPSSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\EditPPSchoolCertificate.cshtml" />
+    <Content Include="Views\Candidate\EditSSchoolCertificate.cshtml" />
+    <Content Include="Views\Interviewer\MyInterviews.cshtml" />
+    <Content Include="Views\Interviewer\_gvInterviewPartial.cshtml" />
+    <Content Include="Views\Account\Users.cshtml" />
+    <Content Include="Views\Account\_gvUserPartial.cshtml" />
+    <Content Include="Views\Account\AdminResetPassword.cshtml" />
+    <Content Include="Views\Account\UserRoles.cshtml" />
+    <Content Include="Views\Account\_gvUserRolePartial.cshtml" />
+    <Content Include="Views\Account\SelectRole.cshtml" />
+    <Content Include="Views\Authorzn\SelectRoles.cshtml" />
+    <Content Include="Views\Authorzn\_gvSelectRolePartial.cshtml" />
+    <Content Include="Views\Vac\OrgRequests.cshtml" />
+    <Content Include="Views\Vac\MyRequests.cshtml" />
+    <Content Include="Views\Vac\_gvOrgRequestPartial.cshtml" />
+    <Content Include="Views\Vac\_gvMyRequestPartial.cshtml" />
+    <Content Include="Views\Authorzn\RoleReport.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contacts.cshtml" />
+    <Content Include="Views\Candidate\TAC.cshtml" />
+    <Content Include="Views\Candidate\AgreeTAC.cshtml" />
+    <Content Include="Views\Candidate\_reTACPartial.cshtml" />
+    <Content Include="Views\Candidate\_HtmlEditorPartial.cshtml" />
+    <Content Include="Views\Candidate\Trail.cshtml" />
+    <Content Include="Views\Candidate\_gvEquivalentsPartial.cshtml" />
+    <Content Include="Views\Candidate\AddCourseEquivalent.cshtml" />
+    <Content Include="Views\GenAppn\ApplyForInternship.cshtml" />
+    <Content Include="Views\GenAppn\Delete.cshtml" />
+    <Content Include="Views\GenAppn\Details.cshtml" />
+    <Content Include="Views\GenAppn\Edit.cshtml" />
+    <Content Include="Views\GenAppn\Index.cshtml" />
+    <Content Include="Views\GenAppn\MyGenAppn.cshtml" />
+    <Content Include="Views\GenAppn\_gvMyGenAppnPartial.cshtml" />
+    <Content Include="Views\GenAppn\ApplyForLocum.cshtml" />
+    <Content Include="Views\GenAppn\EditAppnForInternship.cshtml" />
+    <Content Include="Views\GenAppn\EditAppnForLocum.cshtml" />
+    <Content Include="Views\GenAppn\Cancel.cshtml" />
+    <Content Include="Views\GenAppn\SubmitAppn.cshtml" />
+    <Content Include="Views\Attach\AttachIntro.cshtml" />
+    <Content Include="Views\Vac\Applications.cshtml" />
+    <Content Include="Views\Vac\Schedules.cshtml" />
+    <Content Include="Views\Vac\_gvVacAppnPartial.cshtml" />
+    <Content Include="Views\Vac\_gvVacSchedulePartial.cshtml" />
+    <Content Include="Views\Interview\_gvScoreSubSectionPartial.cshtml" />
+    <Content Include="Views\Interview\ScoreSubSections.cshtml" />
+    <Content Include="Views\Interview\CreateSubSection.cshtml" />
+    <Content Include="Views\Interview\EditSubSection.cshtml" />
+    <Content Include="Views\Interviewer\Assess.cshtml" />
+    <Content Include="Views\Survey\CreateQuestion.cshtml" />
+    <Content Include="Views\Survey\Delete.cshtml" />
+    <Content Include="Views\Survey\Details.cshtml" />
+    <Content Include="Views\Survey\Edit.cshtml" />
+    <Content Include="Views\Survey\Index.cshtml" />
+    <Content Include="Views\Survey\SurveyQuestions.cshtml" />
+    <Content Include="Views\Survey\_gvSurveyPartial.cshtml" />
+    <Content Include="Views\Survey\_gvSurveyQuestionPartial.cshtml" />
+    <Content Include="Views\Survey\EditQuestion.cshtml" />
+    <Content Include="Views\Survey\Create.cshtml" />
+    <Content Include="Views\Survey\SurveyInvitations.cshtml" />
+    <Content Include="Views\Survey\_gvSurveyInvitationPartial.cshtml" />
+    <Content Include="Views\Survey\Edit - Copy.cshtml" />
+    <Content Include="Views\Survey\SendSurveyInvitations.cshtml" />
+    <Content Include="Views\View.cshtml" />
+    <Content Include="Views\Survey\Generate.cshtml" />
+    <Content Include="Views\SurveyRespons\Create.cshtml" />
+    <Content Include="Views\SurveyRespons\Delete.cshtml" />
+    <Content Include="Views\SurveyRespons\Details.cshtml" />
+    <Content Include="Views\SurveyRespons\Edit.cshtml" />
+    <Content Include="Views\SurveyRespons\Index.cshtml" />
+    <Content Include="Views\SurveyRespons\IndexOld1.cshtml" />
+    <Content Include="Views\SurveyRespons\IndexOld2.cshtml" />
+    <Content Include="Views\SurveyRespons\Index - Copy.cshtml" />
+    <Content Include="Views\SurveyRespons\ResponseSummary.cshtml" />
+    <Content Include="Views\SurveyRespons\Respond.cshtml" />
+    <Content Include="Views\Survey\Respond.cshtml" />
+    <Content Include="Views\SurveyRespons\ResponseListing.cshtml" />
+    <Content Include="Views\SurveyRespons\_gvResponsePartial.cshtml" />
+    <Content Include="Views\Survey\SignaturePad.cshtml" />
+    <Content Include="Views\Account\AttachSignaturePic.cshtml" />
+    <Content Include="Views\Util\UploadDocument.cshtml" />
+    <Content Include="Views\Candidate\Passport.cshtml" />
+    <Content Include="Views\Candidate\Transcript.cshtml" />
+    <Content Include="Views\MemoAttach\AttachFile.cshtml" />
+    <Content Include="Views\MemoAttach\AttachFiles.cshtml" />
+    <Content Include="Views\MemoAttach\DownloadAttachment.cshtml" />
+    <Content Include="Views\MemoAttach\Edit.cshtml" />
+    <Content Include="Views\MemoAttach\OpenAttachment.cshtml" />
+    <Content Include="Views\MemoAttach\_FileManagerPartial.cshtml" />
+    <Content Include="Views\MemoAttach\_MemoAttachmentsPartial.cshtml" />
+    <Content Include="Views\Candidate\AttachTranscript.cshtml" />
+    <Content Include="Views\PdfViewer\ViewDocumentInPDF.cshtml" />
+    <Content Include="Views\PdfViewer\_DocumentViewPartial.cshtml" />
+    <Content Include="Views\PdfViewer\_PdfViewerPartial.cshtml" />
+    <Content Include="Views\PdfViewer\_PdfViewPartial.cshtml" />
+    <Content Include="Views\Candidate\AttachCertificate.cshtml" />
+    <Content Include="Views\Candidate\Certificate.cshtml" />
+    <Content Include="Views\Util\WorkflowDetails.cshtml" />
+    <Content Include="Views\Util\CreateWF.cshtml" />
+    <Content Include="Views\Util\_gvWFDetailPartial.cshtml" />
+    <Content Include="Views\Util\Workflows.cshtml" />
+    <Content Include="Views\Util\_gvWFPartial.cshtml" />
+    <Content Include="Views\Util\ViewWFDetails.cshtml" />
+    <Content Include="Views\Util\OpenAttachment.cshtml" />
+    <Content Include="Views\Attach\AttachFile.cshtml" />
+    <Content Include="Views\Util\ApproveWF.cshtml" />
+    <Content Include="Views\Util\RecallWF.cshtml" />
+    <Content Include="Views\Util\ForwardWF.cshtml" />
+    <Content Include="Views\Util\ReturnWF.cshtml" />
+    <Content Include="Views\Util\ChangeWFOwner.cshtml" />
+    <Content Include="Views\Account\VerifyEmail.cshtml" />
+    <Content Include="Views\Account\OverrideDuplicateRegistration.cshtml" />
+    <Content Include="Views\Account\_gvOverridePartial.cshtml" />
+    <Content Include="Views\Notification\Create.cshtml" />
+    <Content Include="Views\Notification\BulkCreate.cshtml" />
+    <Content Include="Views\Notification\_gvSentNoticePartial.cshtml" />
+    <Content Include="Views\Supplier\Create.cshtml" />
+    <Content Include="Views\Supplier\Delete.cshtml" />
+    <Content Include="Views\Supplier\Details.cshtml" />
+    <Content Include="Views\Supplier\Index.cshtml" />
+    <Content Include="Views\Supplier\_gvSupplierOrgPartial.cshtml" />
+    <Content Include="Views\Supplier\Edit.cshtml" />
+    <Content Include="Views\Supplier\CreateContact.cshtml" />
+    <Content Include="Views\Supplier\EditContact.cshtml" />
+    <Content Include="Views\Supplier\_gvSupplierPartial.cshtml" />
+    <Content Include="Views\Supplier\ContactList.cshtml" />
+    <Content Include="Views\Vac\CopyVacancy.cshtml" />
+    <Content Include="Views\InterviewSchedule\CreateSchedule.cshtml" />
+    <Content Include="Views\Candidate\AddInstnQualfn.cshtml" />
+    <Content Include="Views\Candidate\EquivalentList.cshtml" />
+    <Content Include="Views\Candidate\Equivalents.cshtml" />
+    <Content Include="Views\Candidate\ApproveEquivalent.cshtml" />
+    <Content Include="Views\Candidate\EditCourseEquivalent.cshtml" />
+    <Content Include="Views\Candidate\ProposeCourseEquivalent.cshtml" />
+    <Content Include="Views\Candidate\_GridViewRefereePartial.cshtml" />
+    <Content Include="Views\Candidate\_gvEquivalentPartial.cshtml" />
+    <Content Include="Views\Candidate\_gvEquivalentListPartial.cshtml" />
+    <Content Include="Views\Candidate\QualfnEquivalent.cshtml" />
+    <Content Include="Views\Appn\SelectVacancy.cshtml" />
+    <Content Include="Views\Appn\_ExportPartial.cshtml" />
+    <Content Include="Views\Appn\Export.cshtml" />
+    <Content Include="Views\Candidate\CreateCourseEquivalent.cshtml" />
+    <Content Include="Views\Util\BulkCreateWF.cshtml" />
+    <Content Include="Views\Util\_gvWFDetailPartial - Copy.cshtml" />
+    <Content Include="Views\Offer\BulkCreate.cshtml" />
+    <Content Include="Views\Offer\Edit.cshtml" />
+    <Content Include="Views\Offer\Details.cshtml" />
+    <Content Include="Views\Offer\OfferLetter.cshtml" />
+    <Content Include="Views\Offer\MyResponseLetter.cshtml" />
+    <Content Include="Views\Notification\SendNotification.cshtml" />
+    <Content Include="Views\Offer\SendNotification.cshtml" />
+    <Content Include="Views\Offer\MyOfferDetails.cshtml" />
+    <Content Include="Views\Offer\MyOfferLetter.cshtml" />
+    <Content Include="Views\Offer\Respond.cshtml" />
+    <Content Include="Views\Candidate\DuplicateProfileOverrides.cshtml" />
+    <Content Include="Views\Candidate\_gvDuplicateOverridePartial.cshtml" />
+    <Content Include="Views\Appn\ApplicantDetails.cshtml" />
+    <Content Include="Views\Appn\_gvEmplmtPartial.cshtml" />
+    <Content Include="Views\Appn\_gvInstnPartial.cshtml" />
+    <Content Include="Views\Appn\_gvPublicationPartial.cshtml" />
+    <Content Include="Views\Appn\_gvQualfnPartial.cshtml" />
+    <Content Include="Views\Appn\_gvRefereePartial.cshtml" />
+    <Content Include="Views\Appn\_gvEmplmtDetailPartial.cshtml" />
+    <Content Include="Views\Appn\Applications.cshtml" />
+    <Content Include="Views\Appn\_gvAppnAllPartial.cshtml" />
+    <Content Include="Views\Appn\SelectSearchVacancy.cshtml" />
+    <Content Include="Views\Appn\CancelMyAppn.cshtml" />
+    <Content Include="Views\Vac\_gvVacROMajorPartial.cshtml" />
+    <Content Include="Views\Vac\_gvVacROQualfnPartial.cshtml" />
+    <Content Include="Views\Vac\_gvVacROProfQualfnPartial.cshtml" />
+    <Content Include="Views\Notification\Details.cshtml" />
+    <Content Include="Views\InterviewSchedule\CompleteAssessment.cshtml" />
+    <Content Include="Views\Interviewer\SelectInterviewer.cshtml" />
+    <Content Include="Views\Audit\UserReport.cshtml" />
+    <Content Include="Views\Audit\UserRolesReport.cshtml" />
+    <Content Include="Views\Audit\RolesReport.cshtml" />
+    <Content Include="Views\Audit\RoleUserReport.cshtml" />
+    <Content Include="Views\Authorzn\RoleDetail.cshtml" />
+    <Content Include="Views\Authorzn\_gvUserPartial.cshtml" />
+    <Content Include="Views\Offer\MedicalCheck.cshtml" />
+    <Content Include="Views\Offer\SecurityVet.cshtml" />
+    <Content Include="Views\Offer\SendMedicalCheck.cshtml" />
+    <Content Include="Views\Offer\SendSecurityVet.cshtml" />
+    <Content Include="Views\Offer\_gvMedicalCheckOffersPartial.cshtml" />
+    <Content Include="Views\Offer\_gvSecurityVettingOffersPartial.cshtml" />
+    <Content Include="Views\Offer\MedicalCheckOffers.cshtml" />
+    <Content Include="Views\Offer\SecurityVettingOffers.cshtml" />
+    <Content Include="Views\Offer\MedicalReport.cshtml" />
+    <Content Include="Views\Offer\SecurityReport.cshtml" />
+    <Content Include="Views\Vac\EditRequest.cshtml" />
+    <Content Include="Views\Interview\SelectAggregate.cshtml" />
+    <Content Include="Views\Interview\DeselectAggregate.cshtml" />
+    <Content Include="Views\Candidate\CandidateProfile.cshtml" />
+    <Content Include="Views\Audit\AuditLogsReport.cshtml" />
+    <Content Include="Views\Interview\AggregatesReport.cshtml" />
+    <Content Include="Views\Appn\ApplicationsByVacancyReport.cshtml" />
+    <Content Include="Views\Candidate\CandidateDetailsReport.cshtml" />
+    <Content Include="Views\Notification\Recall.cshtml" />
+    <Content Include="Views\Vac\Details - Copy.cshtml" />
+    <Content Include="Views\Vac\RepublishVacancy.cshtml" />
+    <Content Include="Views\Candidate\Courses.cshtml" />
+    <Content Include="Views\Candidate\_gvCoursePartial.cshtml" />
+    <Content Include="Views\Candidate\CreateCourse.cshtml" />
+    <Content Include="Views\Candidate\EditCourse.cshtml" />
+    <Content Include="Views\Interview\InterviewPlans.cshtml" />
+    <Content Include="Views\Interview\AddPlan.cshtml" />
+    <Content Include="Views\InterviewSchedule\Invite.cshtml" />
+    <Content Include="Views\Vac\ChangeTarget.cshtml" />
+    <Content Include="Views\Candidate\EditInstnQualfn.cshtml" />
+    <Content Include="Views\Interviewer\SubmitAll.cshtml" />
+    <Content Include="Views\Interviewer\CompleteAll.cshtml" />
+    <Content Include="Views\Interviewer\Complete.cshtml" />
+    <Content Include="Views\Offer\ResponseDetails.cshtml" />
+    <Content Include="Views\Offer\ResponseLetter.cshtml" />
+    <Content Include="Views\Audit\Purge.cshtml" />
+    <Content Include="Views\Candidate\AddCandidatePublication - Copy.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Attributes\Authorize.cs" />
+    <Compile Include="Attributes\CustomAuthorization.cs" />
+    <Compile Include="Attributes\Filters.cs" />
+    <Compile Include="Attributes\SessionAuthorization.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\AppnController.cs" />
+    <Compile Include="Controllers\AttachController.cs" />
+    <Compile Include="Controllers\AuditController.cs" />
+    <Compile Include="Controllers\AuthorznController.cs" />
+    <Compile Include="Controllers\CandidateController.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\GenAppnController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InterviewController.cs" />
+    <Compile Include="Controllers\InterviewerController.cs" />
+    <Compile Include="Controllers\InterviewScheduleController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\MemoAttachController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\OfferController.cs" />
+    <Compile Include="Controllers\ContactController.cs" />
+    <Compile Include="Controllers\PdfViewerController.cs" />
+    <Compile Include="Controllers\ReportingControllers.cs" />
+    <Compile Include="Controllers\SessionController.cs" />
+    <Compile Include="Controllers\SupplierController.cs" />
+    <Compile Include="Controllers\SurveyController.cs" />
+    <Compile Include="Controllers\SurveyResponsController.cs" />
+    <Compile Include="Controllers\UtilController.cs" />
+    <Compile Include="Controllers\VacController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Absence.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountModels.cs" />
+    <Compile Include="Models\AdminModels.cs" />
+    <Compile Include="Models\AggregateScore.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Agreement.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Allowance.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Appn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnCompetence.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnEmplmt.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnEmplmtDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnInstn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnMajor.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnModels.cs" />
+    <Compile Include="Models\AppnPublication.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnQualfn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnRanking.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnReferee.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppnSummaryRanking.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AuditModels.cs" />
+    <Compile Include="Models\Candidate.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CandidateCours.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CandidateCourseMajor.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CandidateModels.cs" />
+    <Compile Include="Models\Category.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ClearCache.cs" />
+    <Compile Include="Models\Competence.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DuplicateProfileOverride.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emplmt.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EmplmtDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Equivalent.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ErrorModels.cs" />
+    <Compile Include="Models\ExcelWrapper.cs" />
+    <Compile Include="Models\Folder.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GenAppn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Instn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InstnMajor.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Interview.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Interviewer.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InterviewPlan.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InterviewSchedule.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ListOfValue.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Major.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MenuHierarchy.cs" />
+    <Compile Include="Models\Notification.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NotificationModels.cs" />
+    <Compile Include="Models\Offer.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OfferModels.cs" />
+    <Compile Include="Models\PdfPageModel.cs" />
+    <Compile Include="Models\Product.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Publication.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Qualfn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RankingTemplate.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RankingTemplateDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Referee.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ScoreSection.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ScoreSheet.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ScoreSubSection.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ScoreTemplate.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SecurityDataProvider.cs" />
+    <Compile Include="Models\Supplier.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SupplierModels.cs" />
+    <Compile Include="Models\SupplierOrg.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Survey.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SurveyInvitation.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SurveyModels.cs" />
+    <Compile Include="Models\SurveyQuestion.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SurveyRespons.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SystemParameter.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tmpData.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TreeExample.cs" />
+    <Compile Include="Models\HierarchyExample.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\InterviewModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\AuthorznModels.cs" />
+    <Compile Include="Models\MiscHierarchy.cs" />
+    <Compile Include="Models\Nav.cs" />
+    <Compile Include="Models\NorthwindContext.cs" />
+    <Compile Include="Models\NorthwindDataProvider.cs" />
+    <Compile Include="Models\ORSDataProvider.cs" />
+    <Compile Include="Models\OrsDbContext.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OrsDbContext.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OrsDbContext.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OrsDbContext.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OrsDbContext.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UserRole.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UtilModels.cs" />
+    <Compile Include="Models\Utils.cs" />
+    <Compile Include="Models\Vac.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacancyModels.cs" />
+    <Compile Include="Models\VacCompetence.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacMajor.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacProfQualfn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacQualfn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vAllAppnEmplmtDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vAllCandidateEmplmtDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vAllEmplmtDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vAppnQualfn.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vAppnShortlisting.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vApprovedEquivalent.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vCandidate.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vCandidateExperience.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vCandidateExperience1.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vEquivalent.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vPublishedVacancy.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vRespons.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vUserRole.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\WFDetail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Workflow.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzAuditTrail.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzFunct.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzFunctExclusion.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzLogin.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzMenu.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzPermExclusion.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzRole.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzUser.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzUserPassword.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\wzUserRole.cs">
+      <DependentUpon>OrsDbContext.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\AggregatesReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\AggregatesReport.Designer.cs">
+      <DependentUpon>AggregatesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ApplicationsByVacancy.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\ApplicationsByVacancy.Designer.cs">
+      <DependentUpon>ApplicationsByVacancy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\AuditLogReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\AuditLogReport.Designer.cs">
+      <DependentUpon>AuditLogReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\BDQualfnSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\BDQualfnSubreport.Designer.cs">
+      <DependentUpon>BDQualfnSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\CandidateDetailsReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CandidateDetailsReport.Designer.cs">
+      <DependentUpon>CandidateDetailsReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\CandidateInstns.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CandidateInstns.Designer.cs">
+      <DependentUpon>CandidateInstns.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\CandidateProfile1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CandidateProfile1.Designer.cs">
+      <DependentUpon>CandidateProfile1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\EmplmtSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\EmplmtSubreport.Designer.cs">
+      <DependentUpon>EmplmtSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\HSQualfnSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\HSQualfnSubreport.Designer.cs">
+      <DependentUpon>HSQualfnSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\PublicationsSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\PublicationsSubreport.Designer.cs">
+      <DependentUpon>PublicationsSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RefereesSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\RefereesSubreport.Designer.cs">
+      <DependentUpon>RefereesSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\SSQualfnSubreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\SSQualfnSubreport.Designer.cs">
+      <DependentUpon>SSQualfnSubreport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoleListingReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RoleListingReport.Designer.cs">
+      <DependentUpon>RoleListingReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RolesAndUsers.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RolesAndUsers.Designer.cs">
+      <DependentUpon>RolesAndUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RolesReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RolesReport.Designer.cs">
+      <DependentUpon>RolesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Startup.cs" />
+    <Compile Include="UserAndRoles.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserAndRoles.Designer.cs">
+      <DependentUpon>UserAndRoles.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserRolesReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserRolesReport.Designer.cs">
+      <DependentUpon>UserRolesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UsersAndRolesReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UsersAndRolesReport.Designer.cs">
+      <DependentUpon>UsersAndRolesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UsersReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UsersReport.Designer.cs">
+      <DependentUpon>UsersReport.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Content\Logs\" />
+    <Folder Include="Content\UploadControl\UploadFolder\" />
+    <Folder Include="Content\Uploads\Docs\" />
+    <Folder Include="Filters\" />
+    <Folder Include="Views\Session\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Reports\AggregatesReport.resx">
+      <DependentUpon>AggregatesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ApplicationsByVacancy.resx">
+      <DependentUpon>ApplicationsByVacancy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AuditLogReport.resx">
+      <DependentUpon>AuditLogReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\BDQualfnSubreport.resx">
+      <DependentUpon>BDQualfnSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CandidateDetailsReport.resx">
+      <DependentUpon>CandidateDetailsReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CandidateInstns.resx">
+      <DependentUpon>CandidateInstns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CandidateProfile1.resx">
+      <DependentUpon>CandidateProfile1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\EmplmtSubreport.resx">
+      <DependentUpon>EmplmtSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\HSQualfnSubreport.resx">
+      <DependentUpon>HSQualfnSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\PublicationsSubreport.resx">
+      <DependentUpon>PublicationsSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RefereesSubreport.resx">
+      <DependentUpon>RefereesSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\SSQualfnSubreport.resx">
+      <DependentUpon>SSQualfnSubreport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoleListingReport.resx">
+      <DependentUpon>RoleListingReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RolesAndUsers.resx">
+      <DependentUpon>RolesAndUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RolesReport.resx">
+      <DependentUpon>RolesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserAndRoles.resx">
+      <DependentUpon>UserAndRoles.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserRolesReport.resx">
+      <DependentUpon>UserRolesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UsersAndRolesReport.resx">
+      <DependentUpon>UsersAndRolesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UsersReport.resx">
+      <DependentUpon>UsersReport.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64304</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44345/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="..\packages\DevExpress.Reporting.Core.24.2.6\build\DevExpress.Reporting.Core.targets" Condition="Exists('..\packages\DevExpress.Reporting.Core.24.2.6\build\DevExpress.Reporting.Core.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\DevExpress.Reporting.Core.24.2.6\build\DevExpress.Reporting.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\DevExpress.Reporting.Core.24.2.6\build\DevExpress.Reporting.Core.targets'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+    <Error Condition="!Exists('..\packages\Serilog.4.3.0\build\Serilog.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Serilog.4.3.0\build\Serilog.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <Import Project="..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+  <Import Project="..\packages\Serilog.4.3.0\build\Serilog.targets" Condition="Exists('..\packages\Serilog.4.3.0\build\Serilog.targets')" />
+</Project>

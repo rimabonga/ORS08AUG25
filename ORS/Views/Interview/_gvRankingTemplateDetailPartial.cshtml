@@ -1,0 +1,54 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvRankingTemplateDetail";
+        settings.CallbackRouteValues = new { Controller = "Interview", Action = "gvRankingTemplateDetailPartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Interview", Action = "gvRankingTemplateDetailPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Interview", Action = "gvRankingTemplateDetailPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Interview", Action = "gvRankingTemplateDetailPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "RankTemplateDetailID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("RankTemplateID");
+        settings.Columns.Add("RankingArea");
+        settings.Columns.Add("Specification");
+        settings.Columns.Add("Weight");
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ RankDetailButtonClick(s, e, '{0}'); }}", Url.Action("EditRankingDetail", "Interview"));
+
+
+
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

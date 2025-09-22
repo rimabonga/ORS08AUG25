@@ -1,0 +1,29 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.ScoreSheetVM>
+@{
+    ViewBag.Title = "My Scores";
+}
+<div class="pageTitles">
+    <h4>My Scores for @ViewBag.InterviewName</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Download", "DownloadScores", new { id = (int)Session["InterviewID"] }) |
+        @Html.ActionLink("Upload", "UploadScores", new { id = (int)Session["InterviewID"] }) |
+        @Html.ActionLink("Submit All","SubmitAll", new { id = (int)Session["InterviewID"] })
+    </p>
+    <hr />
+</div>
+<div class="formBody">
+    @Html.Action("gvMyScoresPartial", Model)
+</div>
+
+
+

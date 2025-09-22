@@ -1,0 +1,76 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.Interview>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script type="text/javascript">
+    function InterviewButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+        var url4 = res[3];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "ScheduleBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewerBtn") {
+            var destUrl1 = url3 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "ScoresheetBtn") {
+            var destUrl1 = url4 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Interview Tasks</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Add Interview", "Create", new { id = ViewBag.PlanID })
+    </p>
+    <hr />
+</div>
+<div class="formBody">
+    @Html.Action("gvInterviewPartial", new { id = ViewBag.PlanID })
+</div>
+
+
+
+
+
+
+
+
+

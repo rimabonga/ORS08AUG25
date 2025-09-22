@@ -1,0 +1,41 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvReferee";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvRefereePartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Candidate", Action = "gvRefereePartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Candidate", Action = "gvRefereePartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Candidate", Action = "gvRefereePartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = true;
+
+        settings.KeyFieldName = "ReferenceID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("Referee1").Caption = "Referee Name";
+        settings.Columns.Add("Designation");
+        settings.Columns.Add("RefereeEmail").Caption = "Email";
+        settings.Columns.Add("RefereePhone").Caption = "Phone Contact";
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

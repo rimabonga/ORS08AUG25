@@ -1,0 +1,87 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvMySchedule";
+        settings.CallbackRouteValues = new { Controller = "Interviewer", Action = "gvMySchedule1Partial" };
+
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "ScheduleID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("InterviewDescr");
+
+        var col3 = settings.Columns.Add("InterviewDate", MVCxGridViewColumnType.DateEdit);
+        col3.Caption = "Interview Date";
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col4 = settings.Columns.Add("StartTime", MVCxGridViewColumnType.TimeEdit);
+        col4.Caption = "Start Time";
+        var dtProperties4 = col4.PropertiesEdit as TimeEditProperties;
+        dtProperties4.DisplayFormatString = "{0 : hh:mm}";
+
+
+        settings.Columns.Add("Duration");
+        settings.Columns.Add("Venue");
+        settings.Columns.Add("ApplicantName");
+        //settings.Columns.Add("SupplierName");
+        settings.Columns.Add("VacRef");
+        settings.Columns.Add("VacDescr");
+        settings.Columns.Add("Status");
+
+
+        GridViewCommandColumnCustomButton AssessBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "AssessBtn",
+            Text = "Assess"
+        };
+        settings.CommandColumn.CustomButtons.Add(AssessBtn);
+        /*
+        GridViewCommandColumnCustomButton CompleteBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "CompleteBtn",
+            Text = "Complete"
+        };
+        settings.CommandColumn.CustomButtons.Add(CompleteBtn);
+
+                GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+                {
+                    ID = "DetailBtn",
+                    Text = "Schedules"
+                };
+                settings.CommandColumn.CustomButtons.Add(detailBtn);
+        */
+        settings.ClientSideEvents.CustomButtonClick =
+        //string.Format("function(s, e) {{ ScheduleButtonClick(s, e, '{0};{1}'); }}", Url.Action("Assess", "Interviewer"), Url.Action("Complete", "Interviewer"));
+        string.Format("function(s, e) {{ ScheduleButtonClick(s, e, '{0}'); }}", Url.Action("Assess", "Interviewer"));
+
+        if (ViewData["EditError"] != null)
+        {
+            settings.Settings.ShowFooter = true;
+            settings.SetFooterRowTemplateContent(c =>
+            {
+                Html.ViewContext.Writer.Write("<b style=\"color:red;\">" + ViewData["EditError"] + "</b>");
+            });
+        }
+    });
+
+}
+@grid.Bind(Model).GetHtml()

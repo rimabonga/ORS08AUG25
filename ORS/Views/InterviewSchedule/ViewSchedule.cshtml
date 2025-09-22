@@ -1,0 +1,82 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.InterviewScheduleVM>
+
+@{
+    ViewBag.Title = "Interview Schedules";
+}
+
+<script type="text/javascript">
+    function ScheduleButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        var res3 = key;
+        /*
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "InitiateBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InviteBtn") {
+            var destUrl2 = url3 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Interview Schedules</h4>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "ViewInterviews", "Interview", new { id = ViewBag.PlanID }, new { }) |
+        @Html.ActionLink("Add Schedule", "Create", new { id = ViewBag.InterviewID }) |
+        @Html.ActionLink("Bulk Schedule", "Scheduler", "InterviewSchedule", new { id = ViewBag.InterviewID }, new { }) |
+        @Html.ActionLink("Invitations", "Invitations", "InterviewSchedule", new { id = ViewBag.InterviewID }, new { }) |
+        @Html.ActionLink("Initiate All", "InitiateAll", "InterviewSchedule", new { id = ViewBag.InterviewID }, new { })
+    </p>
+</div>
+
+<div class="formBody">
+    @Html.Action("gvSchedulePartial", new { id = ViewBag.InterviewID })
+</div>
+
+
+
+

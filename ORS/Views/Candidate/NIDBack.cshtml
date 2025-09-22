@@ -1,0 +1,33 @@
+﻿@model ORS.Models.Candidate
+
+@{
+    ViewBag.Title = "National ID Back";
+}
+
+
+<div class="pageTitles">
+    <h4>National ID Back</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "NIDBack", id = Model.CandidateID }, new { })
+    </p>
+</div>
+
+
+<div class="formBody">
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+
+@*
+    @Html.DevExpress().BinaryImage(settings =>
+    {
+
+    settings.Name = "NIDBack";
+    settings.Properties.ImageSizeMode = ImageSizeMode.FitProportional;
+    settings.Properties.ImageHeight = Unit.Pixel(50);
+    settings.ContentBytes = (Model.NIDBack).ToArray();
+    }).GetHtml()
+*@

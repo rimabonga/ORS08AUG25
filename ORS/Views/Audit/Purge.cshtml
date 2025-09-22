@@ -1,0 +1,263 @@
+﻿@model ORS.Models.wzAuditSearchVM
+@{
+    ViewBag.Title = "Purge Audits";
+}
+
+
+
+<script type="text/javascript">
+    var selectedIDs;
+
+    function onSelectAllClick() {
+        gvAudit.SelectRows();
+    }
+    function onClearSelectionClick() {
+        gvAudit.UnselectRows();
+    }
+
+    function OnInit() {
+        UpdateTitlePanel();
+    }
+    function OnSelectionChanged() {
+        UpdateTitlePanel();
+    }
+    function OnBeginCallback(s, e) {
+        e.customArgs["selectAllMode"] = selectAllMode.GetText();
+        //e.customArgs["selectedAllIDs"] = selectedIDs;
+    }
+    function OnEndCallback() {
+        UpdateTitlePanel();
+    }
+
+    function UpdateTitlePanel() {
+
+        var selectedFilteredRowCount = GetSelectedFilteredRowCount();
+        var text = "Total rows selected: <b>" + gvAudit.GetSelectedRowCount() + "</b>. ";
+
+
+        var hiddenSelectedRowCount = gvAudit.GetSelectedRowCount() - GetSelectedFilteredRowCount();
+        if (hiddenSelectedRowCount > 0)
+            text += "Selected rows hidden by the applied filter: <b>" + hiddenSelectedRowCount + "</b>.";
+        text += "<br />";
+        lblInfo.SetText(text);
+        var selectedID = gvAudit.GetSelectedKeysOnPage().join();
+        selectedIDs = selectedID;
+        SelectedAuditID.SetValue(selectedID);
+        var isAllPages = selectAllMode.GetText() == "AllPages";
+        SetElementVisibility(lnkSelectAllRows, !isAllPages && gvAudit.cpVisibleRowCount > selectedFilteredRowCount);
+        SetElementVisibility(lnkClearSelection, !isAllPages && gvAudit.GetSelectedRowCount() > 0);
+        /*
+
+*/
+    }
+
+    function SetElementVisibility(id, visible) {
+        visible ? id.SetVisible(true) : id.SetVisible(false)
+    }
+
+    function GetSelectedFilteredRowCount() {
+        return gvAudit.cpFilteredRowCountWithoutPage + gvAudit.GetSelectedKeysOnPage().length;
+    }
+
+    /*
+    function OnBeginCallback(s, e) {
+        //pass all selected keys to GridView call back action
+        e.customArgs["selectedIDs"] = selectedIDs;
+    }
+    */
+
+
+</script>
+<div class="pageTitles">
+    <h4>Audit Trails</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("User Listing", "UserReport") |
+    @Html.ActionLink("User Roles Listing", "UserRolesReport") |
+    @Html.ActionLink("Role Listing", "RolesReport") |
+    @Html.ActionLink("Role User Listing", "RoleUserReport") 
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+            @Html.DevExpress().FormLayout(settings =>
+        {
+            settings.Name = "flSearchAudit";
+
+
+            var groupItem = settings.Items.AddGroupItem(groupSettings =>
+            {
+                groupSettings.Caption = "Search Criteria";
+                groupSettings.ShowCaption = DefaultBoolean.True;
+                groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+                groupSettings.ColumnCount = 4;
+
+            });
+
+            groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+            groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+            groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+            groupItem.Items.Add(m => m.StartDate);
+
+
+            groupItem.Items.Add(m => m.EndDate);
+
+            groupItem.Items.Add(m => m.AuditEvent);
+
+
+            groupItem.Items.Add(m => m.AuditObject);
+
+
+            groupItem.Items.Add(m => m.RoleID, s =>
+            {
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetRoles();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "RoleName";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "RoleID";
+            });
+
+            groupItem.Items.Add(m => m.UserName);
+
+
+
+        }).GetHtml()
+
+
+            <div style="width: 1000px; padding-left: 20px; padding-top: 20px; padding-bottom: 20px; ">
+
+                <table style="width:100%">
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%">
+
+                            @Html.DevExpress().ComboBoxFor(m => m.SelectedAction, settings =>
+                       {
+                           settings.ClientVisible = true;
+                           settings.Properties.Caption = "Selected Action:";
+                           settings.Properties.IncrementalFilteringMode = IncrementalFilteringMode.StartsWith;
+                           settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+                       }).BindList(ORS.Models.ORSDataProvider.GetAuditPurgeSelectionActions()).GetHtml()
+
+                        </td>
+                        <td style="width:25%">
+
+
+                            @Html.DevExpress().ComboBoxFor(m => m.SelectedOperand, settings =>
+                       {
+                           settings.Properties.Caption = "Selected Operand:";
+                           settings.Properties.IncrementalFilteringMode = IncrementalFilteringMode.StartsWith;
+                           settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+                       }).BindList(ORS.Models.ORSDataProvider.GetSelectionOperands()).GetHtml()
+                        </td>
+                        <td style="width:25%">
+
+                            @Html.DevExpress().TextBoxFor(m => m.SelectedAuditID, settings =>
+                       {
+                           //settings.Properties.Caption = "Selected Applications:";
+                           settings.ClientVisible = false;
+                       }).GetHtml()
+
+                        </td>
+                        <td style="width:25%"></td>
+                    </tr>
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%">
+                            @Html.DevExpress().ComboBox(settings =>
+        {
+        settings.Name = "selectAllMode";
+        settings.Properties.Caption = "Select All Mode:";
+        settings.Properties.ClientSideEvents.SelectedIndexChanged = "function(s,e) { gvAudit.PerformCallback(); }";
+        settings.Properties.ValueType = typeof(GridViewSelectAllCheckBoxMode);
+        }).BindList(Enum.GetValues(typeof(GridViewSelectAllCheckBoxMode))).Bind(ViewBag.SelectAllCheckBoxMode).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().Label(settingslbl =>
+        {
+            settingslbl.Name = "lblInfo";
+        settingslbl.Properties.EnableClientSideAPI = true;
+        }).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "lnkSelectAllRows";
+            settings.Properties.Text = "Select all rows.";
+            settings.ControlStyle.Cursor = "Pointer";
+            settings.Properties.EnableClientSideAPI = true;
+            settings.ClientVisible = true;
+            settings.Properties.ClientSideEvents.Click = "onSelectAllClick";
+        }).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "lnkClearSelection";
+            settings.Properties.Text = "Clear selection.";
+            settings.ControlStyle.Cursor = "Pointer";
+            settings.Properties.EnableClientSideAPI = true;
+            settings.ClientVisible = true;
+            settings.Properties.ClientSideEvents.Click = "onClearSelectionClick";
+        }).GetHtml()
+                        </td>
+
+                    </tr>
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%"></td>
+                        <td style="width:25%"></td>
+                        <td style="width:25%">
+                            <div id="backButton" style="width:150px; height:30px; ">
+                                @Html.ActionLink("Clear Search", "ClearSearch", "Audit", new { }, new { @class = "navbtn" })
+                            </div>
+                        </td>
+                        <td style="width:25%">
+                            <div id="editButton" style="width:150px; height:30px; ">
+                                <input type="submit" value="Search" class="editbtns" />
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+
+    }
+
+</div>
+
+
+
+
+<div class="formBody">
+    @Html.Action("gvAuditSearchPartial")
+
+</div>
+

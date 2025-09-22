@@ -1,0 +1,17 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@{
+    ViewBag.Title = "Tester";
+}
+
+<h2>@ViewBag.Message</h2>
+<p>
+    @Html.ActionLink("Home", "Index", "Home")
+</p>
+
+

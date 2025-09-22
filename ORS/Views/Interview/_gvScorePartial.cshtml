@@ -1,0 +1,90 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvScore";
+        settings.CallbackRouteValues = new { Controller = "Interview", Action = "gvScorePartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Interview", Action = "gvScorePartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "Id";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSelectSingleRowOnly = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.ClientSideEvents.SelectionChanged = "gvScore_OnSelectionChanged";
+
+        settings.Columns.Add("Name");
+        //settings.Columns.Add("TargetInterviewType");
+        /*
+        var col1 = settings.Columns.Add("TargetInterviewType", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Interview Types");
+        cmbProperties1.TextField = "Description";
+        cmbProperties1.ValueField = "Code";
+        cmbProperties1.ValueType = typeof(string);
+*/
+
+        var col3 = settings.Columns.Add("InterviewDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("MinScore").Caption = "Min";
+        settings.Columns.Add("MaxScore").Caption = "Max";
+        //settings.Columns.Add("SDScore").Caption = "Standard Deviation";
+        settings.Columns.Add("AverageScore").Caption = "Average";
+        settings.Columns.Add("PrevInterviewScore").Caption = "Prev Score";
+        settings.Columns.Add("Contribution");
+        settings.Columns.Add("FinalAverageScore").Caption = "Total";
+        settings.Columns.Add("Ranking");
+        settings.Columns.Add("Assessment");
+
+        var col4 = settings.Columns.Add("RankSelected", MVCxGridViewColumnType.CheckBox);
+        var col5 = settings.Columns.Add("Selected", MVCxGridViewColumnType.CheckBox);
+        settings.Columns.Add("ApprovalStatus");
+        settings.Columns.Add("SelectionMethod");
+        /*
+                GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+                {
+                    ID = "EditBtn",
+                    Text = "Edit"
+                };
+
+                settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+
+
+                GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+                {
+                    ID = "DetailBtn",
+                    Text = "Sections"
+                };
+                settings.CommandColumn.CustomButtons.Add(detailBtn);
+
+
+                settings.ClientSideEvents.CustomButtonClick =
+                string.Format("function(s, e) {{ ScoreButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditScoreTemplate", "Interview"), Url.Action("ScoreSections", "Interview"));
+        */
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

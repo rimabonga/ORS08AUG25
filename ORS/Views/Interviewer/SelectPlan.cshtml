@@ -1,0 +1,167 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.SelectPlanVM
+
+@{
+    ViewBag.Title = "Select Interview";
+}
+<script type="text/javascript">
+    function confirmForm() {
+        SubmitForm.SetValue(1 == 1);
+        ConfirmAction.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function cancelForm() {
+        SubmitForm.SetValue(1 == 1);
+        ConfirmAction.SetValue(1 == 0);
+
+        document.getElementById("btnSubmit").click();
+    }
+
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Select an Interview</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+    <hr />
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+    @using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+
+<div class="form-horizontal">
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSelectPlan";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.PlanID, s =>
+    {
+        s.Caption = "Interview Plan";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewPlans();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+
+    });
+    if (Model.PlanID != null)
+    {
+        if (ORS.Models.ORSDataProvider.IsSupplier((string)Session["CurrentUser"]))
+        {
+            groupItem.Items.Add(m => m.InterviewID, s =>
+            {
+                s.Caption = "Interview Task";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews("Scheduled", (int)Model.PlanID);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+
+            });
+        }
+        else
+        {
+            groupItem.Items.Add(m => m.InterviewID, s =>
+            {
+                s.Caption = "Interview";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews(Model.PlanID);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+
+            });
+        }
+
+
+
+
+
+    }
+
+    if (Model.SelectedAction == null)
+    {
+        groupItem.Items.Add(m => m.SelectedAction, s =>
+        {
+            s.Caption = "Select Action";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewerSelectPlanActions();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+        });
+    }
+    else
+    {
+        groupItem.Items.Add(m => m.SelectedAction).ClientVisible = false;
+    }
+    groupItem.Items.Add(m => m.ConfirmAction).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+}).GetHtml()
+
+
+<div id="buttonPanel" class="buttonPanel">
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <button type="button" onclick="confirmForm()" class="editbtns">Continue</button>
+    </div>
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <button type="button" onclick="cancelForm()" class="editbtns">Cancel</button>
+    </div>
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Continue" class="editbtns" />
+    </div>
+</div>
+</div>
+}
+
+
+
+
+
+

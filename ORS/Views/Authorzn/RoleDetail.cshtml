@@ -1,0 +1,82 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.wzRoleVM
+
+@{
+    ViewBag.Title = "Role Detail";
+}
+<div class="pageTitles">
+    <h4>Role Detail</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back to List", "RoleListing")
+    </p>
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+ 
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddRole";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.MenuCode, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+
+    });
+
+
+    groupItem.Items.Add(m => m.RoleName, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+
+    });
+
+
+    groupItem.Items.Add(m => m.Description, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+
+    });
+
+}).GetHtml()
+
+</div>
+}
+
+
+</div>
+<div class="formBody">
+    @Html.Action("gvUserPartial", new { id  = Model.RoleID})
+</div>

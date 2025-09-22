@@ -1,0 +1,61 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvMyGenAppn";
+        settings.CallbackRouteValues = new { Controller = "GenAppn", Action = "gvMyGenAppnPartial" };
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.None;
+
+
+        settings.KeyFieldName = "GenAppnID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowDragDrop = false;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("GenAppnID").Caption="ID";
+        settings.Columns.Add("Category");
+        settings.Columns.Add("InstnID").Caption = "Institution";
+        settings.Columns.Add("BusinessArea");
+        settings.Columns.Add("Status");
+
+        var col1 = settings.Columns.Add("StartDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col2 = settings.Columns.Add("EndDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col3 = settings.Columns.Add("FSelected", MVCxGridViewColumnType.CheckBox);
+        col3.Caption = "Selected";
+        var dtProperties3 = col3.PropertiesEdit as CheckBoxProperties;
+
+        settings.ClientSideEvents.SelectionChanged = "OnSelectionChanged";
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+
+

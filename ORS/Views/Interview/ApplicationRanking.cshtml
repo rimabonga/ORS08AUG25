@@ -1,0 +1,19 @@
+﻿@model IEnumerable<ORS.Models.AppnSummaryRanking>
+@{
+    ViewBag.Title = "Application Ranking";
+}
+<div class="pageTitles">
+    <h4>Application Ranking</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+    <hr />
+</div>
+<div class="formBody">
+    @Html.Action("gvAppnRankingPartial", new { id = ViewBag.InterviewID })
+</div>
+
+
+

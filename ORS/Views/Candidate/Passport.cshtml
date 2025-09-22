@@ -1,0 +1,42 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Candidate
+
+@{
+    ViewBag.Title = "Passport";
+}
+
+<div class="pageTitles">
+    <h4>Passport</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "Passport", id = Model.CandidateID }, new { })
+    </p>
+</div>
+
+
+<div class="formBody">
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+
+@*
+
+    @Html.DevExpress().BinaryImage(settings =>
+    {
+
+    settings.Name = "Passport";
+    settings.Properties.ImageSizeMode = ImageSizeMode.FitProportional;
+    settings.Properties.ImageHeight = Unit.Pixel(50);
+    settings.ContentBytes = (Model.PassportImage).ToArray();
+    }).GetHtml()
+
+*@

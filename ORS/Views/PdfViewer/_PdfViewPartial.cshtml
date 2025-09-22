@@ -1,0 +1,44 @@
+@using ORS.Models;
+@model List<PdfPageModel>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+
+@Html.DevExpress().DataView(settings =>
+{
+    settings.Name = "PdfView";
+    settings.CallbackRouteValues = new
+    {
+        Controller = "PdfViewer",
+        Action = "PdfViewPartial"
+    };
+    settings.SettingsTableLayout.RowsPerPage = 1;
+    settings.SettingsTableLayout.ColumnCount = 1;
+    settings.PagerSettings.ShowNumericButtons = true;
+    settings.PagerSettings.AllButton.Visible = false;
+    settings.PagerSettings.Summary.Visible = false;
+    settings.PagerSettings.PageSizeItemSettings.Visible = true;
+    settings.PagerSettings.PageSizeItemSettings.ShowAllItem = true;
+
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    //settings.Height = 500;
+    settings.SetItemTemplateContent(c =>
+    {
+        PdfPageModel pageModel = c.DataItem as PdfPageModel;
+        Html.DevExpress().BinaryImage(imageSettings =>
+        {
+            imageSettings.Name = "bimPdfPage" + pageModel.PageNumber;
+            //imageSettings.Height = Unit.Percentage(50);
+        }).Bind(pageModel.GetPageImageBytes()).Render();
+    });
+}).Bind(Model).GetHtml()
+

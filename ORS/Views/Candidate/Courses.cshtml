@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "Courses";
+}
+
+<script type="text/javascript">
+    function CourseButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Courses</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home") |
+    @Html.ActionLink("New Course", "CreateCourse")
+</div>
+
+@Html.Action("gvCoursePartial")
+

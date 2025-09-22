@@ -1,0 +1,21 @@
+﻿@{
+    ViewBag.Title = "Download Attachment";
+}
+<div id="titlePanel" style="padding-left:20px; width:700px">
+    <h4>Download Attachment</h4>
+</div>
+<div id="linkPanel" style="padding-left:20px; width:700px">    
+    @Html.ActionLink("Memo Details", "Details","Memo", new { id = ViewBag.MemoID }, new { }) 
+</div>
+
+@using (Html.BeginForm("DownloadFile", "MemoAttach", FormMethod.Post))
+{
+
+    
+        @Html.Action("FileManagerPartial")
+    
+
+}
+
+
+

@@ -1,0 +1,70 @@
+﻿@model ORS.Models.ResponseSummaryVM
+
+@{
+    ViewBag.Title = "Summary";
+}
+
+<style>
+    table.custom {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 70%;
+    }
+
+    td.custom, th.custom {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 10px;
+    }
+
+    tr.custom:nth-child(even) {
+        background-color: #dddddd;
+    }
+</style>
+
+<p>
+    @Html.ActionLink("Home", "Index", "Home")
+</p>
+
+
+<div class="message-horizontal" style="padding-left:20px;">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+    <hr />
+</div>
+<h4>Response Summary</h4>
+@{ var incomplete = Model.TotalQuestions - Model.TotalResponses;}
+<table class="custom">
+    <tr class="custom">
+        <td class="custom">Respondent</td>
+        <td class="custom">@Model.Respondent</td>
+    </tr>
+    <tr class="custom">
+        <td class="custom">Number of Responses Completed</td>
+        <td class="custom">@Model.TotalResponses</td>
+    </tr>
+    <tr class="custom">
+        <td class="custom">Pending Responses</td>
+        <td class="custom">@incomplete</td>
+    </tr>
+</table>
+@if (incomplete == 0)
+{
+    <p>You have complete all the questions! We profoundly appreciate your precious time and thank you for your feedback!</p>
+}
+else
+{
+    <p>You have not completed some of the responses that need your feedback!</p>
+    <p>We profoundly appreciate your precious time and thank you for your feedback! Please find a few more minutes to complete the pending items</p>
+}
+
+
+
+
+

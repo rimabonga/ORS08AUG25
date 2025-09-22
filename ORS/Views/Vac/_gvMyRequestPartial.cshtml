@@ -1,0 +1,111 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvRequest";
+        /*settings.SetContent(() =>
+        {
+            ViewContext.Writer.Write(Html.AntiForgeryToken().ToHtmlString());
+        });
+        */
+
+        settings.CallbackRouteValues = new { Controller = "Vac", Action = "gvRequestPartial" };
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Vac", Action = "gvRequestPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+        settings.SettingsBehavior.AllowFocusedRow = true;
+
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "RequestID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        //settings.Columns.Add("RequestorID").Caption = "ID";
+        settings.Columns.Add("RequestorName");
+        settings.Columns.Add("DepartmentName");
+        settings.Columns.Add("PositionCode");
+        settings.Columns.Add("PositionName");
+        settings.Columns.Add("Job");
+        settings.Columns.Add("VacantPositions");
+        //settings.Columns.Add("PublishDate").Caption = "Publication Date";
+
+        var col1 = settings.Columns.Add("RequestDate", MVCxGridViewColumnType.DateEdit);
+        col1.Caption = "Request Date";
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        //settings.Columns.Add("EndDate").Caption = "End Date";
+
+        var col2 = settings.Columns.Add("DateRequired", MVCxGridViewColumnType.DateEdit);
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties2.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col3 = settings.Columns.Add("RequestorID", MVCxGridViewColumnType.ComboBox);
+        col3.Caption = "Verifier";
+        var dtProperties3 = col3.PropertiesEdit as ComboBoxProperties;
+        dtProperties3.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        dtProperties3.ValueType = typeof(int);
+        dtProperties3.TextField = "FullName";
+        dtProperties3.ValueField = "UserID";
+
+
+
+        //settings.Columns.Add("Comments");
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton VerifyBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "VerifyBtn",
+            Text = "Verify"
+        };
+        settings.CommandColumn.CustomButtons.Add(VerifyBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ RequestButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditRequest", "Vac"), Url.Action("VerifyRequest", "Vac"));
+        //string.Format("function(s, e) {{ EmplmtButtonClick(s, e, '{0};{1}'); }}", Url.Action("EmplmtDetail", "Candidate"), Url.Action("EditCandidateEmplmt", "Candidate"));
+
+        //settings.ClientSideEvents.SelectionChanged = "Vacjs.Index_UserListPartial_OnSelectionChanged";
+        //settings.ClientSideEvents.FocusedRowChanged = "UserController.Index_UserListPartial_SelectPageRow";
+        /*
+        settings.SetEditFormTemplateContent(c =>
+        {
+            string[] stKeyField = { "VacID" };
+            //var Position = c.TreeList.FindNodeByKeyValue(c.NodeKey).DataItem;
+            //Html.RenderPartial("PositionEditPartial", Position);
+            //var Vacancy = c.Grid.GetRow(c.Grid.FocusedRowIndex);
+            var intVacID = c.Grid.GetRowValues(c.Grid.FocusedRowIndex, stKeyField);
+            Html.RenderPartial("Edit", ORS.Models.ORSDataProvider.GetVacancy((int)intVacID));
+
+
+        });
+        */
+    });
+
+
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

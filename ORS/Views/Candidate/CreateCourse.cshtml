@@ -1,0 +1,78 @@
+﻿@model ORS.Models.ListOfValueVM
+@{
+    ViewBag.Title = "Create Course";
+}
+<div class="pageTitles">
+    <h4>New Course</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home") |
+    @Html.ActionLink("Back","Courses")
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    
+   <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCreateCode";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 1;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+
+    groupItem.Items.Add(m => m.LOVType).ClientVisible = false;
+    groupItem.Items.Add(m => m.LOVDetail1, s =>
+    {
+        s.Caption = "Academic Level";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInstitutionCategories();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+    groupItem.Items.Add(m => m.LOVCode).Caption = "Course";
+    groupItem.Items.Add(m => m.LOVDescription).Caption = "Description";
+
+    groupItem.Items.Add(m => m.LOVDetail2).ClientVisible = false;
+    groupItem.Items.Add(m => m.SystemDefined).ClientVisible = false;
+
+
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+
+}
+
+</div>

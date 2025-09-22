@@ -1,0 +1,70 @@
+﻿@model ORS.Models.VacAdvertVM
+@{
+    ViewBag.Title = "Schedules";
+}
+
+<h4>Schedules</h4>
+<p>
+    @Html.ActionLink("Home","Index","Home") | 
+    @Html.ActionLink("Back","Index","Vac")
+</p>
+
+@Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flVacancyDetails";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Vacancy Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 4;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.VacRef);
+    groupItem.Items.Add(m => m.Description);
+    groupItem.Items.Add(m => m.Purpose);
+    groupItem.Items.Add(m => m.AvailableSlots);
+    groupItem.Items.Add(m => m.ReportingTo);
+    groupItem.Items.Add(m => m.Grade);
+    groupItem.Items.Add(m => m.DutyStation);
+    groupItem.Items.Add(m => m.SalaryScale);
+    groupItem.Items.Add(m => m.MinimumWorkExperience);
+    groupItem.Items.Add(m => m.MinimumAge);
+    groupItem.Items.Add(m => m.MaximumAge);
+    groupItem.Items.AddEmptyItem();
+    //groupItem.Items.AddEmptyItem();
+    //groupItem.Items.Add(m => m.PublishDate);
+    groupItem.Items.Add(m => m.PublishDate, item =>
+    {
+        item.Caption = "Date Published";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+    //groupItem.Items.Add(m => m.EndDate);
+    groupItem.Items.Add(m => m.EndDate, item =>
+    {
+        item.Caption = "End Date";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+
+}).GetHtml()
+
+@Html.Action("gvVacSchedulePartial", new { id = ViewBag.VacID })
+
+

@@ -1,0 +1,173 @@
+﻿@model ORS.Models.UserEditViewModel
+
+@{
+    ViewBag.Title = "Edit User";
+}
+<div class="pageTitles">
+    <h4>Edit User</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "Users")
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+           
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddUser";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.UserID).ClientVisible = false;
+    groupItem.Items.Add(m => m.UserName).ClientVisible = false;
+
+    groupItem.Items.Add(m => m.FirstName, s =>
+    {
+        s.Caption = "First Name";
+    });
+
+    groupItem.Items.Add(m => m.Surname, s =>
+    {
+        s.Caption = "Last Name";
+    });
+
+    //groupItem1.Items.AddEmptyItem();
+
+    groupItem.Items.Add(m => m.Gender, s =>
+    {
+        s.Visible = true;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGender();
+
+
+    });
+
+    groupItem.Items.Add(m => m.EmailAddress, s =>
+    {
+        s.Visible = true;
+    });
+    groupItem.Items.Add(m => m.EmployeeNo, s =>
+    {
+        s.Caption = "Employee Number";
+    });
+
+    groupItem.Items.Add(m => m.Phone, s =>
+    {
+        s.Visible = true;
+    });
+
+    groupItem.Items.Add(m => m.Organization, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Departments");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+    var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Account Profile";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem3.Items.Add(m => m.UserType, s =>
+    {
+        s.Caption = "Account Type";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUserTypes();
+
+
+    });
+
+    groupItem3.Items.Add(m => m.Active);
+    groupItem3.Items.Add(m => m.Locked);
+    groupItem3.Items.Add(m => m.AllowPasswordExpiry);
+    groupItem3.Items.Add(m => m.InActiveAfter, item =>
+    {
+        item.Caption = "Inactive After";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+    var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Initial Login Credentials";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem4.Items.Add(m => m.NewPassword, s =>
+    {
+        s.Caption = "Password";
+        s.Visible = true;
+    });
+
+    groupItem4.Items.Add(m => m.ConfirmPassword, s =>
+    {
+        s.Caption = "Confirm Password";
+        s.Visible = true;
+    });
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+
+    </div>
+</div>
+}
+
+</div>
+
+
+
+

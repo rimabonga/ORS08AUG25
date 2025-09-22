@@ -1,0 +1,188 @@
+﻿
+@model ORS.Models.SelectUserRoleVM
+
+@{
+    ViewBag.Title = "User Roles";
+}
+
+<script type="text/javascript">
+    function UserButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+        var url4 = res[3];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "ScheduleBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewerBtn") {
+            var destUrl1 = url3 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "ScoresheetBtn") {
+            var destUrl1 = url4 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+
+    function gvUserRole_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+            UserID.SetValue(m);
+            document.getElementById("AssignLink").setAttribute("href", "../../Authorzn/AddUserRole/" + m);
+            document.getElementById("EnableLink").setAttribute("href", "../../Account/ChangeAccountStatus/" + m);
+        }
+    }
+
+</script>
+<div class="pageTitles">
+    <h4>User Roles</h4>
+</div>
+<div class="linkPanel">
+
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "AssignLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Assign Role";
+
+    }).GetHtml() |
+
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+    settings.Name = "EnableLink";
+    settings.NavigateUrl = "http://";
+    settings.Properties.Text = "Enable/Disable";
+    }).GetHtml()
+
+    </p>
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+    }
+    else
+    {
+        <p style="color:green"><b>@ViewBag.ErrorMessage</b></p>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flUserRole";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Assignment Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.UserID).ClientVisible = true;
+    groupItem.Items.Add(m => m.RoleID, s =>
+    {
+        s.Caption = "Role";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetRoles();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "RoleName";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "RoleID";
+    });
+
+    groupItem.Items.Add(m => m.StartDate, item =>
+    {
+        item.Caption = "Start Date";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+    groupItem.Items.Add(m => m.InActiveAfter, item =>
+    {
+        item.Caption = "Inactive After";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+    groupItem.Items.Add(m => m.Active);
+
+}).GetHtml()
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        <input type="submit" value="Save" class="editbtns" />
+    </div>
+</div>
+</div>
+}
+
+</div>
+
+
+<div class="formBody">
+    @Html.Action("gvUserRolePartial")
+</div>
+
+
+
+
+
+
+
+

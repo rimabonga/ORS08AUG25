@@ -1,0 +1,20 @@
+﻿@model IEnumerable<ORS.Models.AppnQfnList>
+@{
+    ViewBag.Title = "Export";
+}
+<div class="pageTitles">
+    <h4>Export Applications</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.Partial("_ExportPartial", Model)
+    }
+

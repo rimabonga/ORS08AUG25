@@ -1,0 +1,127 @@
+﻿@model ORS.Models.Interview
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h4>Delete</h4>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Interview Task</h4>
+    <hr />
+    
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flDetailInterview";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Interview Plan";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.InterviewID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.InterviewID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+
+    groupItem.Items.Add(m => m.PlanID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewPlans();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+    groupItem.Items.Add(m => m.TaskOrder);
+
+    groupItem.Items.Add(m => m.VacID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetPublishedVacancies();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+    });
+
+    groupItem.Items.Add(m => m.Description);
+
+    groupItem.Items.Add(m => m.Type, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Interview Types");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+    groupItem.Items.Add(m => m.SlotType, s =>
+    {
+        s.Caption = "Slot Type";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSlotTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.MinimumScore, item =>
+    {
+        item.Caption = "Pass Mark";
+    });
+
+    groupItem.Items.Add(m => m.ScoreTemplateID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetScoringTemplates();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+    groupItem.Items.Add(m => m.TotalSectionScore);
+
+    groupItem.Items.Add(m => m.InvitationDate, item =>
+    {
+        item.Caption = "Invitation Date";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem.Items.Add(m => m.Duration);
+    groupItem.Items.Add(m => m.Interval);
+    groupItem.Items.Add(m => m.AutoProgress);
+
+    groupItem.Items.Add(m => m.AssessmentType, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAssessmentTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem.Items.Add(m => m.Enabled);
+    groupItem.Items.Add(m => m.InterviewStatus);
+
+}).GetHtml()
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "ViewInterviews", new { id = Model.PlanID })
+        </div>
+    }
+</div>

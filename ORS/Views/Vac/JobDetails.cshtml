@@ -1,0 +1,159 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.VacVM
+
+@{
+    ViewBag.Title = "Vacancy Details";
+}
+
+<h4>Vacancy Details</h4>
+<p>
+    @Html.ActionLink("Back to List", "Jos","Home", new { }, new { }) 
+</p>
+
+<div>
+
+    <hr />
+    @Html.DevExpress().FormLayout(settings =>
+  {
+      settings.Name = "flVacancyDetails1";
+
+      var groupItem = settings.Items.AddGroupItem(groupSettings =>
+      {
+          groupSettings.Caption = "Job Description";
+          groupSettings.ShowCaption = DefaultBoolean.True;
+          groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+          groupSettings.ColumnCount = 2;
+      });
+
+      groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+      groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+      groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+      groupItem.Items.Add(m => m.VacRef);
+      groupItem.Items.Add(m => m.Description);
+      groupItem.Items.Add(m => m.Grade);
+      groupItem.Items.Add(m => m.ReportingTo);
+      groupItem.Items.Add(m => m.Purpose);
+
+      var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+      {
+          groupSettings.Caption = "Location and Salary";
+          groupSettings.ShowCaption = DefaultBoolean.True;
+          groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+          groupSettings.ColumnCount = 2;
+      });
+
+      groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+      groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+      groupItem4.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+      groupItem4.Items.Add(m => m.AvailableSlots);
+
+      groupItem4.Items.Add(m => m.DutyStation);
+      groupItem4.Items.Add(m => m.SalaryScale);
+      groupItem4.Items.Add(m => m.SalaryRange).ClientVisible = false;
+
+      var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+      {
+          groupSettings.Caption = "Eligibility Criteria";
+          groupSettings.ShowCaption = DefaultBoolean.True;
+          groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+          groupSettings.ColumnCount = 3;
+      });
+
+      groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+      groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+      groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+      groupItem1.Items.Add(m => m.MinimumAge);
+      groupItem1.Items.Add(m => m.MaximumAge);
+      groupItem1.Items.Add(m => m.MinimumWorkExperience);
+
+
+
+      var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+      {
+          groupSettings.Caption = "Publication Details";
+          groupSettings.ShowCaption = DefaultBoolean.True;
+          groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+          groupSettings.ColumnCount = 3;
+      });
+
+      groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+      groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+      groupItem3.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+      groupItem3.Items.Add(m => m.PublishDate, item =>
+      {
+          item.Caption = "Publish Date";
+      });
+      groupItem3.Items.Add(m => m.EndDate, item =>
+      {
+          item.Caption = "End Date";
+      });
+
+
+
+
+  }).GetHtml()
+
+
+</div>
+
+<div id="mfs" style="padding-left:20px;width:950px">
+    <table>
+        <tr>
+            <td>
+                @Html.DevExpress().MemoFor(m => m.Responsibilities, settings =>
+        {
+            settings.Name = "mfResponsibilities";
+            settings.Properties.Caption = "Responsibilities";
+            settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+            settings.Width = Unit.Pixel(300);
+            settings.Height = Unit.Pixel(50);
+        }).GetHtml()
+            </td>
+            <td>
+                @Html.DevExpress().MemoFor(m => m.ExpectedOutputs, settings =>
+                    {
+                        settings.Name = "mfExpectedOutputs";
+                        settings.Properties.Caption = "Expected Outputs";
+                        settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+                        settings.Width = Unit.Pixel(300);
+                        settings.Height = Unit.Pixel(50);
+                    }).GetHtml()
+            </td>
+
+        </tr>
+        <tr>
+            <td>
+                @Html.DevExpress().MemoFor(m => m.AdditionalInfo, settings =>
+    {
+    settings.Name = "mfAddInfo";
+    settings.Properties.Caption = "Additional Information";
+    settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+    settings.Width = Unit.Pixel(300);
+    settings.Height = Unit.Pixel(50);
+    }).GetHtml()
+            </td>
+            <td></td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+
+
+
+
+
+

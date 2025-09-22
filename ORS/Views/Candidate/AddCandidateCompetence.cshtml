@@ -1,0 +1,89 @@
+﻿@model ORS.Models.CompetenceVM
+
+@{
+    ViewBag.Title = "Add Competence";
+}
+
+<h4>Competence</h4>
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddCompetence";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Group Caption";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.CandidateID, s =>
+    {
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CandidateID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.Competence1, s =>
+    {
+        s.Caption = "Competence";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Competences");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+
+    });
+
+    groupItem.Items.Add(m => m.Proficiency, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Proficiency");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+
+    });
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back", "Edit", new { id = Model.CandidateID}, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}
+

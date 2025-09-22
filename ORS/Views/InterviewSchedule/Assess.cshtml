@@ -1,0 +1,171 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ScoreSheetVM
+
+@{
+    ViewBag.Title = "Assessment";
+}
+<div class="pageTitles">
+    <h4>Assessment</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back to List", "InterviewerList", new { id = ViewBag.InterviewID }, new { })
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+        
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAssess";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Assessment";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.InterviewerID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.InterviewerID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+
+    groupItem.Items.Add(m => m.ScheduleID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.ScheduleID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+    groupItem.Items.AddEmptyItem();
+
+    //Section A
+
+    if (Model.ShowSectionA)
+    {
+        var groupItemA = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section A";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemA.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemA.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemA.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemA.Items.Add(m => m.SectionADesc);
+        groupItemA.Items.Add(m => m.SectionAMax);
+        groupItemA.Items.Add(m => m.SectionAScore);
+    }
+
+
+    //section B
+    if (Model.ShowSectionB)
+    {
+        var groupItemB = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section B";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemB.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemB.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemB.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+        groupItemB.Items.Add(m => m.SectionBDesc);
+        groupItemB.Items.Add(m => m.SectionBMax);
+        groupItemB.Items.Add(m => m.SectionBScore);
+    }
+
+
+    //section C
+    if (Model.ShowSectionC)
+    {
+        var groupItemC = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section C";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemC.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemC.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemC.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+        groupItemC.Items.Add(m => m.SectionCDesc);
+        groupItemC.Items.Add(m => m.SectionCMax);
+        groupItemC.Items.Add(m => m.SectionCScore);
+    }
+
+
+    //Section D
+    if (Model.ShowSectionD)
+    {
+        var groupItemD = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section D";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemD.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemD.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemD.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+        groupItemD.Items.Add(m => m.SectionDDesc);
+        groupItemD.Items.Add(m => m.SectionDMax);
+        groupItemD.Items.Add(m => m.SectionDScore);
+    }
+
+
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}

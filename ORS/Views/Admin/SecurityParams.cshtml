@@ -1,0 +1,99 @@
+﻿@model ORS.Models.SecurityParamVM
+@{
+    ViewBag.Title = "Security Paramaters";
+}
+<div class="pageTitles">
+    <h4>Security Parameters</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home") 
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+ 
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSecurityParams";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Password Settings";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+
+    groupItem.Items.Add(m => m.PwdMinLength).Caption = "Minimum Length";
+    groupItem.Items.Add(m => m.PwdExpiryPeriod).Caption = "Expiry Period(days)";
+    groupItem.Items.Add(m => m.PwdMinHistory).Caption = "Minimum History";
+    groupItem.Items.Add(m => m.PwdStrength).Caption = "Strength";
+    groupItem.Items.Add(m => m.PwdWarningDays).Caption = "Warning Days";
+    groupItem.Items.Add(m => m.AllowPwdChange).Caption = "Allow User Change";
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Login Settings";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+
+    groupItem1.Items.Add(m => m.PwdMaxLoginAttempts).Caption = "Maximum Login Attempts";
+    groupItem1.Items.Add(m => m.MaximumLoginAfterPwdExpiry).Caption = "Manimum Password Life";
+    groupItem1.Items.Add(m => m.PwdChangeOnFirstLogin).Caption = "Change Password on First Login";
+    groupItem1.Items.Add(m => m.AllowConcurrentLogins).Caption = "Allow Concurrent Logins";
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Other Settings";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.Items.Add(m => m.AllowMultipleGroups).Caption = "Allow Multiple Roles for User";
+    groupItem2.Items.Add(m => m.SessionTimeout).Caption = "Session Timeout";
+    groupItem2.Items.Add(m => m.UnlockAccountBy).Caption = "Unlock Accounts";
+    groupItem2.Items.Add(m => m.ID).ClientVisible = false;
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+
+</div>
+
+}
+
+</div>
+

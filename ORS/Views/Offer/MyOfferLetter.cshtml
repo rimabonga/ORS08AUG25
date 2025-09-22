@@ -1,0 +1,28 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "My Offer Letter";
+}
+<div class="pageTitles">
+    <h4>My Offer Letter</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "MyOffer") |
+    </p>
+</div>
+
+
+<div>
+
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+

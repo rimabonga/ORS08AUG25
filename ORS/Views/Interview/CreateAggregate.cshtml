@@ -1,0 +1,120 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.InteviewAggregateVM
+
+@{
+    ViewBag.Title = "Aggregates";
+}
+
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Aggregates</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "ViewScores","Interview", new { id = Model.InterviewID }, new { }) 
+    </p>
+    <hr />
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAggregate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Aggreagate Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.SelectedAction, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.HelpText = "This allows you to select the action to perform on the aggregates. The default action is 'View' which will list the aggregates if already created.";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAggregateScoreActions();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+    });
+
+    if (Model.SelectedAction == "Approve" || Model.SelectedAction == "Notify" || Model.SelectedAction == "Notify Unsuccessful" || Model.SelectedAction == "Schedule")
+    {
+        groupItem.Items.Add(m => m.VacID, s =>
+        {
+            s.Caption = "Vacancy";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllPublishedVacancies(Model.InterviewID);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+
+        });
+    }
+
+    groupItem.Items.Add(m => m.InterviewID).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Submit" class="editbtns" />
+            <button type="button" onclick="submitPage()" class="editbtns">Submit</button>
+        </div>
+
+    </div>
+</div>
+}
+
+</div>
+
+
+     

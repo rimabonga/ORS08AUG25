@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ORS.Models.VacProfQualfn>
+
+@{
+    ViewBag.Title = "Vacancy Professional Qualifications";
+}
+
+<script type="text/javascript">
+    function VacProfQualfnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Vacancy Professional Qualifications</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Add a Professional Qualification", "AddVacancyProfQualfn", new { id = ViewBag.VacID }) |
+        @Html.ActionLink("Vacancy Details", "Details", new { id = ViewBag.VacID }) |
+        @Html.ActionLink("Vacancy Listing", "Index")
+    </p>
+</div>
+<div class="formBody">
+    <p><b style="width:50px">Vacancy ID:</b> @ViewBag.VacID</p>
+    <p><b style="width:50px">Vacancy Ref:</b> @ViewBag.VacRef</p>
+    <p><b style="width:50px">Vacancy &nbsp;&nbsp;&nbsp;&nbsp;:</b> @ViewBag.VacDescription</p>
+
+    @Html.Action("gvVacProfQualfnPartial", new { id = ViewBag.VacID })
+ </div>

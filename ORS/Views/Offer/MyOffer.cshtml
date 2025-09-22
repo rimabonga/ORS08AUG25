@@ -1,0 +1,53 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.Offer>
+
+@{
+    ViewBag.Title = "My Offers";
+}
+
+
+<script type="text/javascript">
+    function ResponseButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "ResponseBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>My Offers</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home")
+    <hr />
+</div>
+@if (ViewBag.OfferID == null)
+{
+    @Html.Action("gvMyOfferPartial")
+}
+else
+{
+    @Html.Action("gvMyOfferPartial", new { id = ViewBag.OfferID})
+}
+
+

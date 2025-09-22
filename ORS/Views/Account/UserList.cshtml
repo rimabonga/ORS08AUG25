@@ -1,0 +1,59 @@
+﻿@{
+    if (!(bool)ViewBag.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+
+
+}
+
+@model IEnumerable<ORS.Models.wzUser>
+
+@{
+    ViewBag.Title = "User List";
+}
+
+<script type="text/javascript">
+    function UserListButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "StatusBtn") {
+            var destUrl1 = url3 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+</script>
+<div class="pageTitles">
+    <h4>User List</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("New User", "CreateUser")
+    </p>
+</div>
+
+<div style="width:inherit;">
+
+    @Html.Action("UserListPartial")
+</div>
+
+
+
+

@@ -1,0 +1,146 @@
+﻿@model EMAPP.Models.User
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Are you sure you want to delete this account?</h2>
+<div id="flDet" style="width:inherit">
+    @Html.DevExpress().FormLayout(settings =>
+{
+
+    settings.Name = "ViewUserFormLayout";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Identifiers";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 1;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+
+
+    groupItem.Items.Add(m => m.EmployeeNo, s =>
+    {
+        s.Caption = "Employee Number";
+    });
+
+    groupItem.Items.Add(m => m.UserID, s =>
+    {
+        s.Caption = "Login Name";
+    });
+
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Biodata";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.Items.Add(m => m.NamePrefix, s =>
+    {
+        s.Caption = "Name Prefix";
+        s.Visible = true;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.GetNamePrefixes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "NamePrefix";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "NamePrefix";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem1.Items.AddEmptyItem();
+
+    groupItem1.Items.Add(m => m.FirstName, s =>
+    {
+        s.Caption = "First Name";
+    });
+
+    groupItem1.Items.Add(m => m.LastName, s =>
+    {
+        s.Caption = "Last Name";
+    });
+
+    groupItem1.Items.AddEmptyItem();
+
+    groupItem1.Items.Add(m => m.Gender, s =>
+    {
+        s.Visible = true;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.GetGender();
+
+
+    });
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contacts";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem2.Items.Add(m => m.Email, s =>
+    {
+        s.Visible = true;
+    });
+
+    groupItem2.Items.Add(m => m.Phone, s =>
+    {
+        s.Visible = true;
+    });
+
+    var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Account Profile";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem3.Items.Add(m => m.Status, s =>
+    {
+        s.Caption = "Account Status";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.GetStatus();
+
+    });
+
+}).GetHtml()
+</div>
+
+<div id="buttonPanel" style="width:700px">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div id="delButton" style="float:right;  width:120px; height:40px; ">
+            <input type="submit" value="Delete" class="editbtns" />
+        </div>
+    }
+
+    <div id="backButton" style="float:right;  width:120px; height:30px; ">
+        @Html.ActionLink("Back to List", "UserList", new { }, new { @class = "navbtn" })
+    </div>
+
+
+
+
+</div>
+
+    
+

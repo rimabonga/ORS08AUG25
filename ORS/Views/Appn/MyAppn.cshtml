@@ -1,0 +1,67 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.Appn>
+
+@{
+    ViewBag.Title = "My Applications";
+}
+
+<script type="text/javascript">
+    function gvMyAppn_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            document.getElementById("DeleteLink").setAttribute("href", "../../Appn/CancelMyAppn/" + m);
+        }
+    }
+
+
+    function gvUser_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+
+            document.getElementById("AssignLink").setAttribute("href", "../../Authorzn/SelectRoles/" + m);
+            document.getElementById("ResetLink").setAttribute("href", "../../Account/AdminResetPassword/" + m);
+            document.getElementById("EditLink").setAttribute("href", "../../Account/EditUser/" + m);
+            document.getElementById("LockLink").setAttribute("href", "../../Account/LockAccount/" + m);
+            document.getElementById("EnableLink").setAttribute("href", "../../Account/ChangeAccountStatus/" + m);
+        }
+    }
+</script>
+<div class="pageTitles">
+    <h4>My Applications</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Jobs", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("New Application", "ApplyForJob") |
+        @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "DeleteLink";
+            settings.NavigateUrl = "http://";
+            settings.Properties.Text = "Cancel Application";
+        }).GetHtml()
+
+    </p>
+</div>
+
+
+
+
+
+<div style="width:100%">
+    @Html.Action("gvMyAppnPartial", new { id = ViewBag.Username })
+
+</div>

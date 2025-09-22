@@ -1,0 +1,5 @@
+
+@{ 
+    var grid = Html.DevExpress().GridView(GridViewHelper.MyExportGridViewSettings);
+}
+@grid.Bind(Model).GetHtml()

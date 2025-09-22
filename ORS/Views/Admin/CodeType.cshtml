@@ -1,0 +1,94 @@
+﻿@model ORS.Models.CodeTypeVM
+@{
+    ViewBag.Title = "Code Type";
+}
+
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Code Type</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home") |
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.DevExpress().FormLayout(settings =>
+        {
+           settings.Name = "flCodeType";
+
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Code Type";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+               groupSettings.ColumnCount = 3;
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+
+           //groupItem.Items.Add(m => m.CodeType).Caption = "Code Type";
+
+           groupItem.Items.Add(m => m.CodeType, item =>
+           {
+               item.Caption = "Select Code Type";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCodeTypes();
+               ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+               ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+           });
+            groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+
+        }).GetHtml()
+
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                    <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Continue" />
+                </div>
+            </div>
+        </div>
+
+    }
+
+</div>
+
+@if (Model.CodeType != null)
+            {
+<div class="formBody">
+    @Html.ActionLink("New Code", "CreateCode", new { id = Model.CodeType })
+    @Html.Action("gvLOVPartial", new { id = Model.CodeType })
+</div>
+    
+            }

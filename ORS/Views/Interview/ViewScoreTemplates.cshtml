@@ -1,0 +1,67 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.ScoreTemplateVM>
+
+@{
+    ViewBag.Title = "Score Templates";
+}
+
+<script type="text/javascript">
+    function ScoreTemplateButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Score Templates</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Add Score Template", "CreateScoreTemplate")
+    </p>
+    <hr />
+</div>
+
+<div class="formBody">
+    @Html.Action("gvScoreTemplatePartial")
+</div>
+
+
+
+
+
+
+
+

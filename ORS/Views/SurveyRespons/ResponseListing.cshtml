@@ -1,0 +1,9 @@
+﻿
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h4>Responses</h4>
+
+@Html.Action("gvResponsePartial", "SurveyRespons", new { id = ViewBag.SurveyID })

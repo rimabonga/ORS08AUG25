@@ -1,0 +1,146 @@
+﻿@model IEnumerable<ORS.Models.SurveyResponsVM>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+    <table class="table">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    
+
+                    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "fl" + item.ResponseID.ToString();
+
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Survey";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 4;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+
+    groupItem.Items.Add(s =>
+    {
+        s.Name = "lblQuestion" + item.ResponseID.ToString();
+        
+        s.Caption = "Question";
+        s.ColumnSpan = 3;
+        s.Width = Unit.Percentage(100);
+        s.ShowCaption = DefaultBoolean.False;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).Text = item.QuestionLabel;
+
+    });
+    //groupItem.Items.Add(m => m.QuestionID).ClientVisible = false;
+
+    if (ORS.Models.ORSDataProvider.GetAnswerType(item.QuestionID) != null)
+    {
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "txtAnswerOption" + item.ResponseID.ToString();
+            s.ShowCaption = DefaultBoolean.False;
+            s.ColumnSpan = 4;
+            s.Width = Unit.Percentage(100);
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.RadioButtonList;
+
+            if (item.Alignment == "Horizontal")
+            {
+                ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.RepeatDirection = RepeatDirection.Horizontal;
+                ((RadioButtonListSettings)s.NestedExtensionSettings).Width = Unit.Percentage(100);
+                ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.ItemSpacing = Unit.Pixel(130);
+            }
+            else
+            {
+                ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.RepeatDirection = RepeatDirection.Vertical;
+            }
+
+            ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAnswerOptions(ORS.Models.ORSDataProvider.GetAnswerType(item.QuestionID));
+            ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+
+
+
+            if (item.DisplayType == "Text and Image")
+            {
+                ((RadioButtonListSettings)s.NestedExtensionSettings).Properties.ImageUrlField = "ImageUrl";
+            }
+
+        });
+        if (ORS.Models.ORSDataProvider.GetIncludeComment(item.QuestionID))
+        {
+            groupItem.Items.Add(s =>
+            {
+                s.Name = "lblComment" + item.ResponseID.ToString();
+                s.ShowCaption = DefaultBoolean.False;
+                s.ColumnSpan = 3;
+                s.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+                ((LabelSettings)s.NestedExtensionSettings).Text = item.CommentLabel;
+
+            });
+            groupItem.Items.AddEmptyItem();
+
+            groupItem.Items.Add(s =>
+            {
+                s.Name = "txtCommentText" + item.ResponseID.ToString();
+                s.Caption = "Comment";
+                s.ColumnSpan = 3;
+                s.Width = Unit.Percentage(100);
+                s.ShowCaption = DefaultBoolean.False;
+
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+                ((MemoSettings)s.NestedExtensionSettings).Properties.MaxLength = ORS.Models.ORSDataProvider.GetCommentMaxLength(item.QuestionID);
+                ((MemoSettings)s.NestedExtensionSettings).Properties.Columns = 110;
+                ((MemoSettings)s.NestedExtensionSettings).Properties.Height = Unit.Pixel(300);
+
+
+            });
+            groupItem.Items.AddEmptyItem();
+        }
+
+    }
+    else
+    {
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "txtAnswerText" + item.ResponseID.ToString();
+            s.Caption = "Response";
+            s.ColumnSpan = 4;
+            s.Width = Unit.Percentage(100);
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+            ((MemoSettings)s.NestedExtensionSettings).Properties.MaxLength = ORS.Models.ORSDataProvider.GetCommentMaxLength(item.QuestionID);
+
+        });
+    }
+
+
+
+
+}).GetHtml()
+                </td>
+            </tr>
+        }
+
+    </table>
+
+}

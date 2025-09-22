@@ -1,0 +1,90 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvUserRole";
+        settings.CallbackRouteValues = new { Controller = "Authorzn", Action = "gvUserRolePartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Authorzn", Action = "gvUserRolePartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Authorzn", Action = "gvUserRolePartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Authorzn", Action = "gvUserRolePartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "UserRoleID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        /*
+        GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(detailBtn);
+        */
+
+
+        settings.ClientSideEvents.CustomButtonClick =
+        //string.Format("function(s, e) {{ UserRoleButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditUserRole", "Authorzn"), Url.Action("UserRoleDetail", "Authorzn"));
+        string.Format("function(s, e) {{ UserRoleButtonClick(s, e, '{0}'); }}", Url.Action("EditUserRole", "Authorzn"));
+
+
+        var col4 = settings.Columns.Add("UserID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties4 = col4.PropertiesEdit as ComboBoxProperties;
+        cmbProperties4.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        cmbProperties4.TextField = "Fullname";
+        cmbProperties4.ValueField = "UserID";
+        cmbProperties4.ValueType = typeof(int);
+
+
+        var col5 = settings.Columns.Add("RoleID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties5 = col5.PropertiesEdit as ComboBoxProperties;
+        cmbProperties5.DataSource = ORS.Models.ORSDataProvider.GetRoles();
+        cmbProperties5.TextField = "RoleName";
+        cmbProperties5.ValueField = "RoleID";
+        cmbProperties5.ValueType = typeof(int);
+
+
+        var col1 = settings.Columns.Add("StartDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col2 = settings.Columns.Add("InactiveAfter", MVCxGridViewColumnType.DateEdit);
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+
+        var col3 = settings.Columns.Add("Enabled", MVCxGridViewColumnType.CheckBox);
+        col3.Caption = "Enabled";
+        var dtProperties3 = col3.PropertiesEdit as CheckBoxProperties;
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

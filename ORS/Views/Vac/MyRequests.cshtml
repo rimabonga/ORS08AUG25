@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "My Requests";
+}
+
+<script type="text/javascript">
+    function RequestButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "VerifyBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>View Requests</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("New Request", "CreateRequest")
+    </p>
+</div>
+<div class="formBody">
+    @Html.Action("gvMyRequestPartial")
+</div>
+
+
+

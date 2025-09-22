@@ -1,0 +1,15 @@
+﻿@model IEnumerable<ORS.Models.wzAuditTrail>
+@{
+    ViewBag.Title = "Export";
+}
+
+<h4>Export Audit Trail</h4>
+<p>
+    @Html.ActionLink("Home","Index","Home") |
+    @Html.ActionLink("Back","Index","Audit")
+</p>
+
+@using (Html.BeginForm())
+{
+    @Html.Partial("_ExportPartial", Model)
+}

@@ -1,0 +1,73 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvSecurityVettingOffer";
+        settings.CallbackRouteValues = new { Controller = "Offer", Action = "gvSecurityVettingOffersPartial" };
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "OfferID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("VacRef");
+        settings.Columns.Add("Description");
+        settings.Columns.Add("Applicant");
+        settings.Columns.Add("Grade");
+
+
+        settings.Columns.Add("EmploymentTerms").Caption = "Terms";
+        settings.Columns.Add("ReportingTo");
+
+        var col2 = settings.Columns.Add("Department", MVCxGridViewColumnType.ComboBox);
+        var dtProperties2 = col2.PropertiesEdit as ComboBoxProperties;
+        dtProperties2.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Departments");
+        dtProperties2.ValueType = typeof(string);
+        dtProperties2.ValueField = "Code";
+        dtProperties2.TextField = "Description";
+
+        settings.Columns.Add("DutyStation");
+        settings.Columns.Add("Status");
+
+        settings.Columns.Add("OfferResponse").Caption = "Response";
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton DetailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Report"
+        };
+        settings.CommandColumn.CustomButtons.Add(DetailBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ OfferButtonClick(s, e, '{0};{1}'); }}", Url.Action("SecurityVet", "Offer"), Url.Action("SecurityReport", "Offer"));
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

@@ -1,0 +1,107 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvInterview";
+        settings.CallbackRouteValues = new { Controller = "Interview", Action = "gvInterviewPartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Interview", Action = "gvInterviewPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "InterviewID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSelectSingleRowOnly = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.ClientSideEvents.SelectionChanged = "gvInterview_OnSelectionChanged";
+
+        //settings.Columns.Add("TaskOrder");
+        //var col4 = settings.Columns.Add("PrevInterviewID", MVCxGridViewColumnType.ComboBox);
+        //col4.Caption = "Predecessor";
+        //var cmbProperties4 = col4.PropertiesEdit as ComboBoxProperties;
+        //cmbProperties4.DataSource = ORS.Models.ORSDataProvider.GetInterviews();
+        //cmbProperties4.TextField = "Description";
+        //cmbProperties4.ValueField = "InterviewID";
+        //cmbProperties4.ValueType = typeof(int);
+
+        var col2 = settings.Columns.Add("VacID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties2 = col2.PropertiesEdit as ComboBoxProperties;
+        cmbProperties2.DataSource = ORS.Models.ORSDataProvider.GetVacancies();
+        cmbProperties2.TextField = "Description";
+        cmbProperties2.ValueField = "VacID";
+        cmbProperties2.ValueType = typeof(int);
+
+        settings.Columns.Add("Description");
+        settings.Columns.Add("Type");
+        settings.Columns.Add("SlotType");
+
+
+
+        var col3 = settings.Columns.Add("InvitationDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col1 = settings.Columns.Add("ScoreTemplateID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetScoringTemplates();
+        cmbProperties1.TextField = "Description";
+        cmbProperties1.ValueField = "Code";
+        cmbProperties1.ValueType = typeof(int);
+
+        settings.Columns.Add("InterviewStatus");
+        /*
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton scheduleBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "ScheduleBtn",
+            Text = "Schedules"
+        };
+        settings.CommandColumn.CustomButtons.Add(scheduleBtn);
+
+        GridViewCommandColumnCustomButton interviewerBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "InterviewerBtn",
+            Text = "Interviewers"
+        };
+        settings.CommandColumn.CustomButtons.Add(interviewerBtn);
+
+        GridViewCommandColumnCustomButton scoresheetBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "ScoresheetBtn",
+            Text = "Score Sheets"
+        };
+        settings.CommandColumn.CustomButtons.Add(scoresheetBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ InterviewButtonClick(s, e, '{0};{1};{2};{3}'); }}", Url.Action("Edit", "Interview"), Url.Action("ViewSchedule", "InterviewSchedule"), Url.Action("InterviewerList", "Interviewer"), Url.Action("CreateAssessmentSheet", "InterviewSchedule"));
+*/
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

@@ -1,0 +1,103 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.UploadParams
+@{
+    ViewBag.Title = "Attach Document";
+}
+
+
+
+<script type="text/javascript">
+    function OnFilesUploadComplete(s, e) {
+        var data = e.callbackData.split('|');
+        for (var i = 0; i < data.length; i += 2) {
+            var file = data[i];
+            var url = data[i + 1];
+            var link = document.createElement('A');
+            link.innerHTML = file;
+            link.setAttribute('href', url);
+            link.setAttribute('target', '_blank');
+            var fileContainer = document.getElementById('fileContainer');
+            fileContainer.appendChild(link);
+            fileContainer.appendChild(document.createElement('BR'));
+        }
+    }
+</script>
+
+@Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+@Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.DestinationID }, new { })
+<hr />
+
+<div style="padding-left:50px; padding-top:20px;">
+    <p>Select the files to upload and click the Upload button</p>
+    @using (Html.BeginForm("UploadControlUpload", "Util", FormMethod.Post))
+    {
+
+        @Html.DevExpress().UploadControl(settings =>
+   {
+       settings.Name = "UploadControl";
+       settings.CallbackRouteValues = new { Controller = "Util", Action = "UploadControlUpload" };
+       settings.ShowUploadButton = true;
+       settings.ShowProgressPanel = true;
+       settings.AdvancedModeSettings.EnableMultiSelect = Model.AllowMultipleUploads;
+       settings.AdvancedModeSettings.EnableFileList = true;
+       settings.AdvancedModeSettings.EnableDragAndDrop = true;
+       settings.UploadMode = DevExpress.Web.UploadControlUploadMode.Advanced;
+
+       ORS.Controllers.UtilControllerAttachmentUploadSettings.UploadValidationSettings.AllowedFileExtensions = Model.AllowedFileExtensions;
+       ORS.Controllers.UtilControllerAttachmentUploadSettings.UploadValidationSettings.MaxFileSize = Model.FileMaximumSize;
+
+       /*
+       if ((string)Session["DocumentType"] == "CV")
+       {
+           ORS.Controllers.UtilControllerAttachmentUploadSettings.allowedFileExtensions = new string[] { ".pdf", ".PDF" };
+           ORS.Controllers.UtilControllerAttachmentUploadSettings.maxFileSize = 4194304;
+
+}
+       else
+       {
+           ORS.Controllers.UtilControllerAttachmentUploadSettings.allowedFileExtensions = new string[] { ".jpg", ".jpeg" };
+           ORS.Controllers.UtilControllerAttachmentUploadSettings.maxFileSize = 4194304;
+           //settings.ValidationSettings.Assign(ORS.Controllers.UtilControllerAttachmentUploadSettings.ImageUploadValidationSettings);
+       }
+
+       */
+       settings.ValidationSettings.Assign(ORS.Controllers.UtilControllerAttachmentUploadSettings.UploadValidationSettings);
+       settings.ClientSideEvents.FilesUploadComplete = "OnFilesUploadComplete";
+   }).GetHtml()
+    }
+</div>
+<div style="padding-left:50px; padding-top:10px;">
+    <h4>File Upload Constraints</h4>
+    @Html.DevExpress().Label(settings =>
+    {
+        settings.Name = "lblAllowebMimeType";
+    settings.Text = "Allowed file types: " + string.Join(", ", ORS.Controllers.UtilControllerAttachmentUploadSettings.UploadValidationSettings.AllowedFileExtensions);
+    settings.ControlStyle.Font.Size = System.Web.UI.WebControls.FontUnit.Point(8);
+}).GetHtml()
+    <br />
+    @Html.DevExpress().Label(settings =>
+    {
+        settings.Name = "lblMaxFileSize";
+        settings.Text = "Maximum file size: " + ORS.Controllers.UtilControllerAttachmentUploadSettings.UploadValidationSettings.MaxFileSize / 1048576 + "Mb";
+        settings.ControlStyle.Font.Size = System.Web.UI.WebControls.FontUnit.Point(8);
+    }).GetHtml()
+    <br />
+</div>
+<div style="padding-left:50px; padding-top:10px; ">
+
+    <br />
+    @Html.DevExpress().RoundPanel(settings =>
+    {
+        settings.Name = "RoundPanel";
+        settings.HeaderText = "Uploaded Files";
+        settings.SetContent(() => { ViewContext.Writer.Write("<div id='fileContainer'/>"); });
+    }).GetHtml()
+
+</div>
+

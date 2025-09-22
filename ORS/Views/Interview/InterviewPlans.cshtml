@@ -1,0 +1,64 @@
+﻿@model ORS.Models.PlanVM
+@{
+    ViewBag.Title = "Interview Plans";
+}
+
+<script type="text/javascript">
+    function PlanButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+       // if (e.buttonID === "DetailBtn") {
+            //var destUrl = url1 + "/" + memoID;
+       //     var destUrl = url + "/" + res3;
+
+       //     window.location.href = destUrl;
+       // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewBtn") {
+            var destUrl2 = url2 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+
+    }
+
+    function GetSelectedVacanciesAndSave() {
+        var items = lbxVacList.GetSelectedItems();
+        var lst = "";
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            if (lst.length == 0) {
+                lst = items[i].value + ";";
+            }
+            else {
+                lst = items[i].value + ";" + lst;
+            }
+        }
+
+        VacList.SetValue(lst);
+        document.getElementById("btnSubmit").click();
+    }
+
+    </script>
+<div class="pageTitles">
+    <h4>Interview Plans</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Add New Plan","AddPlan")
+    </p>
+</div>
+
+
+@Html.Action("gvPlanPartial")
+

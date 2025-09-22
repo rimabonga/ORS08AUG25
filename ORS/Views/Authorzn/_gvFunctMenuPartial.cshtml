@@ -1,0 +1,44 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvFunctMenu";
+        settings.CallbackRouteValues = new { Controller = "Authorzn", Action = "gvFunctMenuPartial" };
+
+                settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctMenuPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctMenuPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctMenuPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "MenuID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+                settings.Columns.Add("MenuID");
+                settings.Columns.Add("MenuCode");
+                settings.Columns.Add("MenuText");
+                settings.Columns.Add("ParentMenuID");
+                settings.Columns.Add("MenuType");
+                settings.Columns.Add("FunctID");
+                settings.Columns.Add("NavigationUrl");
+                settings.Columns.Add("Visible");
+                settings.Columns.Add("Enabled");
+            });
+        if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

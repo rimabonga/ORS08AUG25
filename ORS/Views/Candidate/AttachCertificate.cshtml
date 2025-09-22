@@ -1,0 +1,40 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Attach Certificate";
+}
+
+<p>
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", "Edit", "Candidate", new { id = ViewBag.CandidateID }, new { })
+</p>
+
+<div style="padding-left:50px; padding-top:20px;">
+    <p>Select the files to upload and click the Upload button</p>
+    @using (Html.BeginForm("UploadControlUpload", "Candidate", FormMethod.Post))
+    {
+
+        @Html.DevExpress().UploadControl(settings =>
+   {
+       settings.Name = "UploadControl";
+       settings.CallbackRouteValues = new { Controller = "Candidate", Action = "UploadControlUpload" };
+       settings.ShowUploadButton = true;
+       settings.ShowProgressPanel = true;
+       settings.AdvancedModeSettings.EnableMultiSelect = true;
+       settings.AdvancedModeSettings.EnableFileList = true;
+       settings.AdvancedModeSettings.EnableDragAndDrop = true;
+       settings.UploadMode = DevExpress.Web.UploadControlUploadMode.Advanced;
+
+       settings.ValidationSettings.Assign(ORS.Controllers.UploadControlHelper.UploadValidationSettings);
+       //settings.ClientSideEvents.FilesUploadComplete = "OnFilesUploadComplete";
+   }).GetHtml()
+    }
+</div>
+
+

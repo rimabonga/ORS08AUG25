@@ -1,0 +1,102 @@
+﻿@model ORS.Models.OverrideVM
+@{
+    ViewBag.Title = "Override Profile Duplicate";
+}
+<div class="pageTitles">
+    <h4>Override Profile Duplicate</h4>
+</div>
+
+<script type="text/javascript">
+    function OverrideButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { })
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flOverrideDuplicateProfile";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    if (Model.OverrideID == 0)
+    {
+        groupItem.Items.Add(m => m.Email);
+    }
+    else
+    {
+        groupItem.Items.Add(m => m.Email, item =>
+    {
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    }
+    
+    groupItem.Items.Add(m => m.Reason);
+    groupItem.Items.Add(m => m.AllowDuplicate, item =>
+    {
+        item.Caption = "Allow Profile";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+    });
+    groupItem.Items.Add(m => m.OverrideID).ClientVisible = false;
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+
+    </div>
+
+
+</div>
+}
+
+<div class="formBody">
+    @Html.Action("gvOverridePartial")
+</div>

@@ -1,0 +1,113 @@
+﻿@model ORS.Models.InstnMajorsVM
+
+@{
+    ViewBag.Title = "Edit Courser";
+}
+
+<h4>Edit Couse and Major</h4>
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+<p>
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", "Edit", new { id = ViewBag.CandidateID }) |
+    @Html.ActionLink("Equivalents", "Equivalents", new { id = Model.MajorID }, new {  })
+</p>
+
+<div class="instructions">
+    <p>Caution: Please enter the course name <em>EXACTLY</em> as it appears on your academic papers. Changing the name of the course and/or misspelling it may disadvantage your application for a job!</p>
+</div>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flEditInstnMajor";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        settings.Name = "flEditMajor";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.Items.Add(m => m.MajorID).ClientVisible = false;
+
+    groupItem.Items.Add(m => m.Course, item =>
+    {
+        item.Caption = "Course";
+        item.ColumnSpan = 2;
+        item.HelpText = "Enter the course exactly as it appears on your transcript or result slip";
+    });
+
+    groupItem.Items.Add(m => m.AcademicLevel, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem.Items.Add(m => m.StartDate, item =>
+    {
+        item.Caption = "Start Date";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem.Items.Add(m => m.EndDate, item =>
+    {
+        item.Caption = "End Date";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+    groupItem.Items.Add(m => m.InstnID, s =>
+    {
+        s.ClientVisible = false;
+        s.Caption = "Institution ID";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.InstnID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+    groupItem.Items.Add(m => m.Credits).ClientVisible = false;
+    groupItem.Items.Add(m => m.FinalScore).ClientVisible = false;
+    groupItem.Items.Add(m => m.Major).ClientVisible = false;
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+

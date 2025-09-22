@@ -1,0 +1,131 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvWF";
+        settings.CallbackRouteValues = new { Controller = "Util", Action = "gvWFPartial" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Util", Action = "gvWFPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+        settings.CommandColumn.ShowClearFilterButton = true;
+
+
+        settings.KeyFieldName = "WFID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowDragDrop = false;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton DetailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(DetailBtn);
+        /*
+        GridViewCommandColumnCustomButton CertBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "CertBtn",
+            Text = "Certificate"
+        };
+        settings.CommandColumn.CustomButtons.Add(CertBtn);
+        */
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ WFButtonClick(s, e, '{0};{1}'); }}", Url.Action("CreateWF", "Util"), Url.Action("ViewWFDetails", "Util"));
+
+
+        settings.Columns.Add("WFType").Caption = "Type";
+        settings.Columns.Add("WFProcess").Caption = "Process";
+        settings.Columns.Add("WFStatus").Caption = "Status";
+
+        settings.Columns.Add("PreparerName").Caption = "Initiator";
+        var col1 = settings.Columns.Add("SubmitDate", MVCxGridViewColumnType.DateEdit);        
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+        
+
+        settings.Columns.Add("ApproverName").Caption = "Approver";
+        settings.Columns.Add("Approved");
+        var col0 = settings.Columns.Add("ApproverDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties0 = col0.PropertiesEdit as DateEditProperties;
+        dtProperties0.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("CurrentOwnerName").Caption = "Current WF Owner";
+
+        /*
+            settings.Columns.Add("WFVerifier1").Caption = "First Verifier";
+            settings.Columns.Add("Verifier1Comment").Caption = "First Verifier Comments";
+            var col2 = settings.Columns.Add("Verifier1Date", MVCxGridViewColumnType.DateEdit);
+            var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+
+
+
+            settings.Columns.Add("WFVerifier2").Caption = "Second Verifier";
+            settings.Columns.Add("Verifier2Comment").Caption = "Second Verifier Comments";
+            var col3 = settings.Columns.Add("Verifier1Date", MVCxGridViewColumnType.DateEdit);
+            var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+            dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+
+            settings.Columns.Add("WFVerifier3").Caption = "Third Verifier";
+            settings.Columns.Add("Verifier3Comment").Caption = "Third Verifier Comments";
+            var col4 = settings.Columns.Add("Verifier1Date", MVCxGridViewColumnType.DateEdit);
+            var dtProperties4 = col4.PropertiesEdit as DateEditProperties;
+            dtProperties4.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        */
+
+        settings.CustomJSProperties = (s, e) =>
+        {
+            var lgrid = s as MVCxGridView;
+            e.Properties["cpVisibleRowCount"] = lgrid.VisibleRowCount;
+            e.Properties["cpFilteredRowCountWithoutPage"] = GetFilteredRowCountWithoutPage(lgrid);
+        };
+
+        //settings.ClientSideEvents.Init = "OnInit";
+        //settings.ClientSideEvents.SelectionChanged = "OnSelectionChanged";
+        //settings.ClientSideEvents.BeginCallback = "OnBeginCallback";
+        //settings.ClientSideEvents.EndCallback = "OnEndCallback";
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+
+
+
+@functions {
+    int GetFilteredRowCountWithoutPage(MVCxGridView lgrid)
+    {
+        int selectedRowsOnPage = 0;
+        foreach (var key in lgrid.GetCurrentPageRowValues("WFID"))
+        {
+            if (lgrid.Selection.IsRowSelectedByKey(key))
+                selectedRowsOnPage++;
+        }
+        return lgrid.Selection.FilteredCount - selectedRowsOnPage;
+    }
+}

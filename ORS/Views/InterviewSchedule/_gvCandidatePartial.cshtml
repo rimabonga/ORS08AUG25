@@ -1,0 +1,84 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvCandidate";
+        settings.CallbackRouteValues = new { Controller = "InterviewSchedule", Action = "gvCandidatePartial" };
+
+
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+
+        settings.KeyFieldName = "CandidateID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowDragDrop = false;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+
+        settings.Columns.Add("Name");
+
+
+        var col3 = settings.Columns.Add("InterviewDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("MinScore");
+        settings.Columns.Add("MaxScore");
+        settings.Columns.Add("SDScore").Caption = "Standard Deviation";
+        settings.Columns.Add("AverageScore");
+        settings.Columns.Add("Ranking");
+        settings.Columns.Add("Assessment");
+
+        settings.CustomJSProperties = (s, e) =>
+        {
+            var lgrid = s as MVCxGridView;
+            e.Properties["cpVisibleRowCount"] = lgrid.VisibleRowCount;
+            e.Properties["cpFilteredRowCountWithoutPage"] = GetFilteredRowCountWithoutPage(lgrid);
+        };
+
+
+        settings.ClientSideEvents.Init = "OnInit";
+        settings.ClientSideEvents.SelectionChanged = "OnSelectionChanged";
+        settings.ClientSideEvents.BeginCallback = "OnBeginCallback";
+        settings.ClientSideEvents.EndCallback = "OnEndCallback";
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+
+
+
+@functions {
+    int GetFilteredRowCountWithoutPage(MVCxGridView lgrid)
+    {
+        int selectedRowsOnPage = 0;
+        foreach (var key in lgrid.GetCurrentPageRowValues("CandidateID"))
+        {
+            if (lgrid.Selection.IsRowSelectedByKey(key))
+                selectedRowsOnPage++;
+        }
+        return lgrid.Selection.FilteredCount - selectedRowsOnPage;
+    }
+}

@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Contact List";
+}
+
+<script type="text/javascript">
+    function SupplierButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Supplier Listing</h4>
+</div>
+
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Supplier Organizations", "Index", "Supplier") |
+    @Html.ActionLink("New Contact", "CreateContact", new { id = ViewBag.OrgID })
+</div>
+
+<div class="formBody">
+    @Html.Action("gvSupplierPartial", new { id = ViewBag.OrgID})
+</div>

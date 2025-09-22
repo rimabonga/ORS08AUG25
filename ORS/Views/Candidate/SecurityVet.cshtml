@@ -1,0 +1,96 @@
+﻿@model ORS.Models.SecurityVetVM
+@{
+    ViewBag.Title = "Security Vetting";
+}
+
+<h4>Security Vetting</h4>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSecurityVet";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Security Vetting";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    //groupItem.Items.Add(m => m.SecurityAdmin);
+
+    groupItem.Items.Add(m => m.SecurityAdmin, s =>
+    {
+        s.Caption = "Administrator";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+
+    });
+
+
+    groupItem.Items.Add(m => m.SecurityVetted);
+    //groupItem.Items.Add(m => m.SecurityVettedBy);
+
+    groupItem.Items.Add(m => m.SecurityVettedBy, s =>
+    {
+        s.Caption = "Vetted By";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSuppliers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Name";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "SupplierID";
+
+    });
+    //groupItem.Items.Add(m => m.SecurityVetDate);
+
+    groupItem.Items.Add(m => m.SecurityVetDate, item =>
+    {
+        item.Caption = "Date of Vetting";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+    groupItem.Items.Add(m => m.OfferID).ClientVisible = false;
+
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Continue" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back to List", "Index", new { }, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}
+

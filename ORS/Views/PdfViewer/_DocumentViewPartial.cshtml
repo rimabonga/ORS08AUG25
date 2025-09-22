@@ -1,0 +1,28 @@
+@using ORS.Models;
+@model List<PdfPageModel>
+
+
+@Html.DevExpress().DataView(settings =>
+{
+    settings.Name = "DocumentView";
+    settings.CallbackRouteValues = new
+    {
+        Controller = "PdfViewer",
+        Action = "PdfViewPartial"
+    };
+    settings.SettingsTableLayout.RowsPerPage = 1;
+    settings.SettingsTableLayout.ColumnCount = 1;
+    settings.PagerSettings.AllButton.Visible = true;
+
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.Height = 500;
+    settings.SetItemTemplateContent(c =>
+    {
+        PdfPageModel pageModel = c.DataItem as PdfPageModel;
+        Html.DevExpress().BinaryImage(imageSettings =>
+        {
+            imageSettings.Name = "bimPdfPage" + pageModel.PageNumber;
+        }).Bind(pageModel.GetPageImageBytes()).Render();
+    });
+}).Bind(Model).GetHtml()
+

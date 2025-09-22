@@ -1,0 +1,30 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Offer
+
+@{
+    ViewBag.Title = "Offer Letter";
+}
+<div class="pageTitles">
+    <h4>Offer Letter</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "Edit", "Offer", new { id = Model.OfferID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "Offer Letter", id = Model.OfferID }, new { })
+    </p>
+</div>
+
+
+<div>
+
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+

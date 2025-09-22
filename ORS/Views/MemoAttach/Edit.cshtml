@@ -1,0 +1,85 @@
+﻿@model EMAPP.Models.MemoAttach
+
+@{
+    ViewBag.Title = "Edit Attachment";
+}
+
+<h4>Edit Attachment Description</h4>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings => {
+    settings.Name = "Attachment";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings => {
+        groupSettings.Caption = "Readonly Values";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.MemoID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.ListInt(Model.MemoID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+    groupItem.Items.Add(m => m.AttachmentID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.ListInt(Model.AttachmentID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.Add(m => m.DocumentType, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.ListString(Model.DocumentType);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.FileName, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = EMAPP.Models.EMDataProvider.ListString(Model.FileName);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    //groupItem.Items.Add(m => m.DocumentDescription);
+
+
+}).GetHtml()
+
+    @Html.DevExpress().MemoFor(m => m.DocumentDescription, settings => {
+    settings.Properties.Caption = "Document Description:";
+    settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+    settings.Width = Unit.Pixel(300);
+    settings.Height = Unit.Pixel(50);
+}).GetHtml()
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Create" class="btn btn-default" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

@@ -1,0 +1,110 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvInterviewer";
+        settings.CallbackRouteValues = new { Controller = "Interviewer", Action = "gvInterviewerPartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Interviewer", Action = "gvInterviewerPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "InterviewerID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.BeforeGetCallbackResult = (s, e) =>
+        {
+            if (ViewData["EditError"] != null)
+            {
+                MVCxGridView gridView = (MVCxGridView)s;
+                gridView.Settings.ShowFooter = true;
+            }
+        };
+
+
+        var col2 = settings.Columns.Add("InterviewID", MVCxGridViewColumnType.ComboBox);
+        col2.Caption = "Interview";
+        var cmbProperties2 = col2.PropertiesEdit as ComboBoxProperties;
+        cmbProperties2.DataSource = ORS.Models.ORSDataProvider.GetInterviews();
+        cmbProperties2.TextField = "Description";
+        cmbProperties2.ValueField = "InterviewID";
+        cmbProperties2.ValueType = typeof(int);
+
+        var col1 = settings.Columns.Add("SupplierID", MVCxGridViewColumnType.ComboBox);
+        col1.Caption = "Interviewer";
+        var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetSuppliers();
+        cmbProperties1.TextField = "Name";
+        cmbProperties1.ValueField = "SupplierID";
+        cmbProperties1.ValueType = typeof(int);
+
+        /*
+        var col5 = settings.Columns.Add("Alternate", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties5 = col5.PropertiesEdit as ComboBoxProperties;
+        cmbProperties5.DataSource = ORS.Models.ORSDataProvider.GetSuppliers();
+        cmbProperties5.TextField = "Name";
+        cmbProperties5.ValueField = "SupplierID";
+        cmbProperties5.ValueType = typeof(int);
+        */
+
+        var col3 = settings.Columns.Add("StartDate", MVCxGridViewColumnType.DateEdit);
+        col3.Caption = "Start Date";
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col4 = settings.Columns.Add("EndDate", MVCxGridViewColumnType.DateEdit);
+        col4.Caption = "End Date";
+        var dtProperties4 = col4.PropertiesEdit as DateEditProperties;
+        dtProperties4.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+        /*
+                GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+                {
+                    ID = "DetailBtn",
+                    Text = "Schedules"
+                };
+                settings.CommandColumn.CustomButtons.Add(detailBtn);
+        */
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ InterviewerButtonClick(s, e, '{0}'); }}", Url.Action("Edit", "Interviewer"));
+        /*
+        settings.PreRender = (sender, e) =>
+        {
+            ((MVCxGridView)sender).StartEdit(-1);
+        };
+        */
+        if (ViewData["EditError"] != null)
+        {
+            //grid.SetEditErrorText((string)ViewData["EditError"]);
+            settings.SetFooterRowTemplateContent(c =>
+            {
+                Html.ViewContext.Writer.Write("<b style=\"color:red;\">" + ViewData["EditError"] + "</b>");
+            });
+        }
+    });
+
+}
+@grid.Bind(Model).GetHtml()

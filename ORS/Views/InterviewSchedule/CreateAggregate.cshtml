@@ -1,0 +1,127 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.AggregateScoreVM
+
+@{
+    ViewBag.Title = "Create Aggregate";
+}
+<div class="pageTitles">
+    <h4>Create Aggregate</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "ViewSchedule", new { id = ViewBag.InterviewID }, new {  })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+
+<div class="formBody">
+    @using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAggregate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Aggreagate Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.InterviewID, s =>
+    {
+        s.Caption = "Interview Task";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.InterviewID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+
+    groupItem.Items.Add(m => m.ScheduleID, s =>
+    {
+        s.Caption = "Schedule";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.ScheduleID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.Add(m => m.AverageScore, s =>
+    {
+
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListDecimal((decimal)Model.AverageScore);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(decimal);
+    });
+
+    groupItem.Items.Add(m => m.MinScore, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListDecimal((decimal)Model.MinScore);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(decimal);
+    });
+
+    groupItem.Items.Add(m => m.MaxScore, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListDecimal((decimal)Model.MaxScore);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(decimal);
+    });
+
+
+    groupItem.Items.Add(m => m.SDScore, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListDecimal((decimal)Model.SDScore);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(decimal);
+    });
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+</div>
+
+

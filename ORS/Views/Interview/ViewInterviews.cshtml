@@ -1,0 +1,150 @@
+﻿
+@model ORS.Models.SelectInterviewVM
+
+@{
+    ViewBag.Title = "Interview Tasks";
+}
+
+<script type="text/javascript">
+    function InterviewButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+        var url4 = res[3];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "ScheduleBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewerBtn") {
+            var destUrl1 = url3 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "ScoresheetBtn") {
+            var destUrl1 = url4 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+
+    function gvInterview_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+            document.getElementById("InterviewerLink").setAttribute("href", "../../Interviewer/InterviewerList/" + m);
+            document.getElementById("ScheduleLink").setAttribute("href", "../../InterviewSchedule/ViewSchedule/" + m);
+            document.getElementById("InitiateLink").setAttribute("href", "../../InterviewSchedule/InitiateAll/" + m);
+            document.getElementById("CreateAssessmentLink").setAttribute("href", "../../InterviewSchedule/CreateAssessmentSheet/" + m);
+            document.getElementById("ScoreLink").setAttribute("href", "../../Interview/ViewScores/" + m);
+            document.getElementById("EditLink").setAttribute("href", "../../Interview/Edit/" + m);
+            document.getElementById("CompleteLink").setAttribute("href", "../../Interview/Complete/" + m);
+            document.getElementById("DeleteLink").setAttribute("href", "../../Interview/Delete/" + m);
+        }
+    }
+
+
+
+</script>
+<div class="pageTitles">
+    <h4>Interview Tasks</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Plans", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Add Interview", "Create", new { id = ViewBag.PlanID }) |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "EditLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Edit Interview";
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "DeleteLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Delete Interview";
+    }).GetHtml() |
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "InterviewerLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Interviewers";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "ScheduleLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Schedules";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+    settings.Name = "InitiateLink";
+    settings.NavigateUrl = "http://";
+    settings.Properties.Text = "Initiate";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "CreateAssessmentLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Score Sheets";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+{
+settings.Name = "ScoreLink";
+settings.NavigateUrl = "http://";
+settings.Properties.Text = "Interview Scores";
+}).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+    settings.Name = "CompleteLink";
+    settings.NavigateUrl = "http://";
+    settings.Properties.Text = "Complete";
+    }).GetHtml()
+    </p>
+
+</div>
+
+<div class="formBody">
+    @Html.Action("gvInterviewPartial", new { id = ViewBag.PlanID })
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

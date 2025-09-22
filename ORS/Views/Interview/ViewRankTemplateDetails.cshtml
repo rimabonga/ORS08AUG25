@@ -1,0 +1,54 @@
+﻿@model IEnumerable<ORS.Models.RankingTemplateDetailVM>
+@{
+    ViewBag.Title = "Ranking Template Details";
+}
+
+<script type="text/javascript">
+    function RankDetailButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        /*
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        */
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Ranking Templates</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "ViewRankingTemplates") |
+        @Html.ActionLink("Add Detail", "CreateRankingDetail", new { id = ViewBag.RankTemplateID })
+    </p>
+    <hr />
+</div>
+
+<div class="formBody">
+    @Html.Action("gvRankingTemplateDetailPartial")
+</div>
+
+
+
+
+

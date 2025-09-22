@@ -1,0 +1,105 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvUser";
+        settings.CallbackRouteValues = new { Controller = "Account", Action = "gvUserPartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Account", Action = "gvUserPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "UserID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSelectSingleRowOnly = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.ClientSideEvents.SelectionChanged = "gvUser_OnSelectionChanged";
+
+        //settings.Columns.Add("UserID");
+        settings.Columns.Add("UserType");
+        settings.Columns.Add("UserName");
+        settings.Columns.Add("EmployeeNo");
+        settings.Columns.Add("EmailAddress");
+        settings.Columns.Add("FirstName");
+        settings.Columns.Add("Surname");
+        settings.Columns.Add("Phone");
+        //settings.Columns.Add("Organization");
+
+        var colQualfn = settings.Columns.Add("Organization", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties1 = colQualfn.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Departments");
+        cmbProperties1.TextField = "Description";
+        cmbProperties1.ValueField = "Code";
+        cmbProperties1.ValueType = typeof(string);
+        
+
+        settings.Columns.Add("Locked");
+        settings.Columns.Add("Active");
+        //settings.Columns.Add("CreateDate");
+        var col3 = settings.Columns.Add("CreateDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties3 = col3.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        //settings.Columns.Add("InactiveAfter");
+        var col4 = settings.Columns.Add("InactiveAfter", MVCxGridViewColumnType.DateEdit);
+        var dtProperties4 = col4.PropertiesEdit as DateEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+
+        /*
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton scheduleBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "ScheduleBtn",
+            Text = "Schedules"
+        };
+        settings.CommandColumn.CustomButtons.Add(scheduleBtn);
+
+        GridViewCommandColumnCustomButton interviewerBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "InterviewerBtn",
+            Text = "Interviewers"
+        };
+        settings.CommandColumn.CustomButtons.Add(interviewerBtn);
+
+        GridViewCommandColumnCustomButton scoresheetBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "ScoresheetBtn",
+            Text = "Score Sheets"
+        };
+        settings.CommandColumn.CustomButtons.Add(scoresheetBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ InterviewButtonClick(s, e, '{0};{1};{2};{3}'); }}", Url.Action("Edit", "Interview"), Url.Action("ViewSchedule", "InterviewSchedule"), Url.Action("InterviewerList", "Interviewer"), Url.Action("CreateAssessmentSheet", "InterviewSchedule"));
+*/
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Equivalents";
+}
+
+<div class="pageTitles">
+    <h4>Course Equivalents</h4>
+</div>
+
+
+<script type="text/javascript">
+    function EquivalentButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+
+        /*
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "InvitationBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        */
+
+    }
+</script>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "EditCandidateInstn", new { id = ViewBag.InstnID }) |
+        @Html.ActionLink("Add Course Equivalent", "ProposeCourseEquivalent", new { id = ViewBag.MajorID })
+    </p>
+</div>
+
+
+
+@Html.Action("gvEquivalentPartial", "Candidate", new { id = ViewBag.Course })

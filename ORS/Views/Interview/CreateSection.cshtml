@@ -1,0 +1,95 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ScoreSectionVM
+
+@{
+    ViewBag.Title = "Create Score Section";
+}
+<div class="pageTitles">
+    <h4>Create Score Section</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "ScoreSections", new { id = ViewBag.TemplateID }, new {  })
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.DevExpress().FormLayout(settings =>
+       {
+           settings.Name = "flScoreSection";
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Score Section";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+               groupSettings.ColumnCount = 2;
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+           groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+           groupItem.Items.Add(m => m.SectionNumber, item =>
+           {
+               item.Caption = "Section Number";
+               item.CaptionStyle.CssClass = "ctlCaption";
+           });
+
+           groupItem.Items.Add(m => m.Description, item =>
+           {
+               item.Caption = "Description";
+               item.CaptionStyle.CssClass = "ctlCaption";
+           });
+
+           groupItem.Items.Add(m => m.SectionScore, item =>
+           {
+               item.Caption = "Section Score";
+               item.CaptionStyle.CssClass = "ctlCaption";
+           });
+           groupItem.Items.Add(m => m.TemplateID).ClientVisible = false;
+
+
+
+
+       }).GetHtml()
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                    <input type="submit" value="Save" class="editbtns" />
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+

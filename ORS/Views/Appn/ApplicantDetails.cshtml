@@ -1,0 +1,307 @@
+﻿@model ORS.Models.AppnVM
+@{
+    ViewBag.Title = "Applicant Details";
+}
+
+<script type="text/javascript">
+    function EmplmtButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+       // if (e.buttonID === "DetailBtn") {
+            //var destUrl = url1 + "/" + memoID;
+       //     var destUrl = url + "/" + res3;
+
+       //     window.location.href = destUrl;
+       // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url2 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+
+    function InstnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "MajorBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+    function QualfnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+        var url4 = res[3];
+
+        var res3 = key;
+
+        // if (e.buttonID === "DetailBtn") {
+        //var destUrl = url1 + "/" + memoID;
+        //     var destUrl = url + "/" + res3;
+
+        //     window.location.href = destUrl;
+        // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "TranscriptBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "CertBtn") {
+            var destUrl2 = url3 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+        else if (e.buttonID == "EquivalentBtn") {
+            var destUrl3 = url4 + "/" + res3;
+            window.location.href = destUrl3;
+        }
+
+
+        //alert("Key Value is " + key);
+
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+        */
+        
+    }
+
+    function CompetenceButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Applicant Details</h4>
+</div>
+
+<div class="linkPanel">
+
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("NID Front", "NIDFront", new { id = Model.AppnID }) |
+    @Html.ActionLink("NID Back", "NIDBack", new { id = Model.AppnID }) |
+    @Html.ActionLink("Passport", "Passport", new { id = Model.AppnID }) |
+    @Html.ActionLink("Birth Certificate", "BirthCertificate", new { id = Model.AppnID }) |
+
+    @{
+        List<int> appList = (List<int>)Session["ViewApplicants"];
+        int nextIndex;
+        int prevIndex;
+        int curIndex = (int)Session["ViewIndex"];
+        if (appList.Count - 1 > curIndex)
+        {
+            nextIndex = curIndex + 1;
+        }
+        else
+        {
+            nextIndex = curIndex;
+        }
+
+        if (curIndex > 0)
+        {
+            prevIndex = curIndex - 1;
+        }
+        else
+        {
+            prevIndex = curIndex;
+        }
+
+    }
+    @Html.ActionLink("Previous", "ApplicantDetails", new { id = appList[prevIndex] }) |
+    @Html.ActionLink("Next", "ApplicantDetails", new { id = appList[nextIndex] }) 
+
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+       
+<div class="formBody">
+    @using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCandidate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "General";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.CandidateID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+
+
+    groupItem.Items.Add(m => m.Gender, s =>
+    {
+
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+
+    groupItem.Items.Add(m => m.BirthDate, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem.Items.Add(m => m.Surname, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem.Items.Add(m => m.FirstName, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem.Items.Add(m => m.MiddleName, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    //groupItem.Items.AddEmptyItem();
+
+
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contacts";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem2.Items.Add(m => m.Email, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.Phone, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+
+
+
+    groupItem2.Items.Add(m => m.ResidentialAddress, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.PostalAddress, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.City, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.NationalID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.PassportNo, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+    groupItem2.Items.Add(m => m.Nationality, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+    });
+
+}).GetHtml()
+
+
+    </div>
+}
+</div>
+
+<div class="formBody">
+    <h4>Institutions</h4>
+    @Html.Action("gvInstnPartial", new { id = Model.AppnID })
+
+    <h4>Qualifications</h4>
+    @Html.Action("gvQualfnPartial", new { id = Model.AppnID })
+
+    <h4>Publications</h4>
+    @Html.Action("gvPublicationPartial", new { id = Model.AppnID })
+
+    <h4>Employment History</h4>
+    @Html.Action("gvEmplmtDetailPartial", new { id = Model.AppnID })
+
+    <h4>Referees</h4>
+    @Html.Action("gvRefereePartial", new { id = Model.AppnID })
+
+</div>
+
+

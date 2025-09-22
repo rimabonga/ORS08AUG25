@@ -1,0 +1,26 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@{
+    ViewBag.Title = "Scores";
+}
+<div class="pageTitles">
+    <h4>Scores</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Interviews", "ViewInterviews", "Interview", new { id = ViewBag.InterviewID }, new { })
+    </p>
+    <hr />
+</div>
+<div class="formBody">
+    @Html.Action("gvScoresPartial", new { id = ViewBag.InterviewID })
+</div>
+
+
+

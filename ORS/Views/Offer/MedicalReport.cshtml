@@ -1,0 +1,30 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Offer
+
+@{
+    ViewBag.Title = "Medical Report";
+}
+<div class="pageTitles">
+    <h4>Medical Report</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "MedicalCheck", "Offer", new { id = Model.OfferID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "Medical Report", id = Model.OfferID }, new { })
+    </p>
+</div>
+
+
+<div>
+
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+

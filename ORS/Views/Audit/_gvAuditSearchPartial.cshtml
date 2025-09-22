@@ -1,0 +1,90 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvAudit";
+        settings.CallbackRouteValues = new { Controller = "Audit", Action = "gvAuditSearchPartial" };
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        //settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+        settings.CommandColumn.SelectAllCheckboxMode = ViewBag.SelectAllCheckBoxMode;
+
+        settings.KeyFieldName = "AuditID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowDragDrop = false;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("AuditDate").Caption = "Date";
+        settings.Columns.Add("AuditEvent").Caption = "Event";
+        settings.Columns.Add("AuditObject").Caption = "Object";
+        settings.Columns.Add("AuditDetail").Caption = "Details";
+        settings.Columns.Add("UserID");
+        settings.Columns.Add("UserName");
+        //settings.Columns.Add("UserRoleID").Caption = "Role ID";
+
+        var col1 = settings.Columns.Add("UserRoleID", MVCxGridViewColumnType.ComboBox);
+        col1.Caption = "Role ID";
+        var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetRoles();
+        cmbProperties1.TextField = "RoleName";
+        cmbProperties1.ValueField = "RoleID";
+        cmbProperties1.ValueType = typeof(int);
+
+        settings.Columns.Add("IPAddress").Caption = "IP Address";
+
+        
+
+        settings.CustomJSProperties = (s, e) =>
+        {
+            var lgrid = s as MVCxGridView;
+            e.Properties["cpVisibleRowCount"] = lgrid.VisibleRowCount;
+            e.Properties["cpFilteredRowCountWithoutPage"] = GetFilteredRowCountWithoutPage(lgrid);
+        };
+
+
+        settings.ClientSideEvents.Init = "OnInit";
+        settings.ClientSideEvents.SelectionChanged = "OnSelectionChanged";
+        settings.ClientSideEvents.BeginCallback = "OnBeginCallback";
+        settings.ClientSideEvents.EndCallback = "OnEndCallback";
+
+
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+
+
+
+@functions {
+    int GetFilteredRowCountWithoutPage(MVCxGridView lgrid)
+    {
+        int selectedRowsOnPage = 0;
+        foreach (var key in lgrid.GetCurrentPageRowValues("AuditID"))
+        {
+            if (lgrid.Selection.IsRowSelectedByKey(key))
+                selectedRowsOnPage++;
+        }
+        return lgrid.Selection.FilteredCount - selectedRowsOnPage;
+    }
+}

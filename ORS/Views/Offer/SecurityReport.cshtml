@@ -1,0 +1,30 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Offer
+
+@{
+    ViewBag.Title = "Security Report";
+}
+<div class="pageTitles">
+    <h4>Security Report</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "SecurityVet", "Offer", new { id = Model.OfferID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "Security Report", id = Model.OfferID }, new { })
+    </p>
+</div>
+
+
+<div>
+
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+

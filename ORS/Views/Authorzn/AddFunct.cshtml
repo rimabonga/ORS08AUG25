@@ -1,0 +1,79 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.wzFunctVM
+
+@{
+    ViewBag.Title = "Add Function";
+}
+<div class="pageTitles">
+    <h4>Add Function</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "Functs")
+</div>
+<div class="messagePanel">
+
+</div>
+<div class="formBody">
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddFunct";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.ControllerName);
+
+    groupItem.Items.Add(m => m.ActionName);
+
+    groupItem.Items.Add(m => m.FunctName);
+
+    groupItem.Items.Add(m => m.Description);
+    groupItem.Items.Add(m => m.Argument);
+    groupItem.Items.Add(m => m.Tooltip);
+
+
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+
+    </div>
+</div>
+}
+
+
+</div>
+

@@ -1,0 +1,30 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Candidate
+
+@{
+    ViewBag.Title = "Birth Certificate";
+}
+
+
+<p>
+    @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { })
+</p>
+
+<div>
+
+    @Html.DevExpress().BinaryImage(settings =>
+    {
+
+    settings.Name = "BirthCertificate";
+    settings.Properties.ImageSizeMode = ImageSizeMode.FitProportional;
+    settings.Properties.ImageHeight = Unit.Pixel(50);
+    settings.ContentBytes = (Model.BirthCertificate).ToArray();
+    }).GetHtml()
+</div>
+

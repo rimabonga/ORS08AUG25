@@ -1,0 +1,15 @@
+@using ORS.Controllers;
+
+@Html.DevExpress().HtmlEditor(settings => {
+settings.Name = "HtmlEditor";
+settings.CallbackRouteValues = new { Controller = "Candidate", Action = "HtmlEditorPartial" };
+settings.Width = 500;
+settings.ToolbarMode = HtmlEditorToolbarMode.None;
+
+
+settings.Settings.AllowDesignView = false;
+    settings.Settings.AllowHtmlView = false;
+    settings.Settings.AllowPreview = true;
+settings.Html = "<h3 style = 'color:red;'> Oracle Technology Network License Agreement</h3>";
+
+    }).GetHtml()

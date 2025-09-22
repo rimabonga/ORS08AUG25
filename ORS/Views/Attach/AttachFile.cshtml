@@ -1,0 +1,93 @@
+﻿@model ORS.Models.UploadParams
+@{
+    ViewBag.Title = "Attach Files";
+}
+
+<script type="text/javascript">
+    function OnFilesUploadComplete(s, e) {
+        var data = e.callbackData.split('|');
+        for (var i = 0; i < data.length; i += 2) {
+            var file = data[i];
+            var url = data[i + 1];
+            var link = document.createElement('A');
+            link.innerHTML = file;
+            link.setAttribute('href', url);
+            link.setAttribute('target', '_blank');
+            var fileContainer = document.getElementById('fileContainer');
+            fileContainer.appendChild(link);
+            fileContainer.appendChild(document.createElement('BR'));
+        }
+    }
+</script>
+
+
+<div id="titlePanel" style="padding-left:20px; width:700px">
+    <h4>Attach Files</h4>
+</div>
+<div>
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red;"><b>@ViewBag.ProcessMessage</b></p>
+    }
+    else
+    {
+        <p style="color:green;"><b>@ViewBag.ProcessMessage</b></p>
+    }
+
+</div>
+<div id="linkPanel" style="padding-left:20px; width:700px">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", Model.CallAction, Model.CallController,Model.ObjectRouteValues, new { })
+</div>
+<div style="padding-left:50px; padding-top:20px;">
+    <p>Select the files to upload and click the Upload button</p>
+    @using (Html.BeginForm("UploadControlUpload", "Attach", FormMethod.Post))
+    {
+
+        @Html.DevExpress().UploadControl(settings => {
+       settings.Name = "UploadControl";
+       settings.CallbackRouteValues = new { Controller = "Attach", Action = "UploadControlUpload" };
+       settings.ShowUploadButton = true;
+       settings.ShowProgressPanel = true;
+       settings.AdvancedModeSettings.EnableMultiSelect = Model.AllowMultipleUploads;
+       settings.AdvancedModeSettings.EnableFileList = Model.EnableFileList;
+       settings.AdvancedModeSettings.EnableDragAndDrop = Model.EnableDragAndDrop;
+       settings.UploadMode = Model.UploadMode;
+
+       ORS.Controllers.AttachControllerAttachmentUploadSettings.UploadValidationSettings.AllowedFileExtensions = Model.AllowedFileExtensions;
+       ORS.Controllers.AttachControllerAttachmentUploadSettings.UploadValidationSettings.MaxFileSize = Model.FileMaximumSize;
+
+       settings.ValidationSettings.Assign(ORS.Controllers.AttachControllerAttachmentUploadSettings.UploadValidationSettings);
+       settings.ClientSideEvents.FilesUploadComplete = "OnFilesUploadComplete";
+   }).GetHtml()
+    }
+</div>
+<div style="padding-left:50px; padding-top:10px;">
+    <h4>File Upload Constraints</h4>
+    @Html.DevExpress().Label(settings => {
+    settings.Name = "lblAllowebMimeType";
+    settings.Text = "Allowed file types: " + string.Join(", ", ORS.Controllers.MemoAttachControllerAttachmentUploadSettings.UploadValidationSettings.AllowedFileExtensions);
+    settings.ControlStyle.Font.Size = System.Web.UI.WebControls.FontUnit.Point(8);
+}).GetHtml()
+    <br />
+    @Html.DevExpress().Label(settings => {
+        settings.Name = "lblMaxFileSize";
+        settings.Text = "Maximum file size: " + ORS.Controllers.MemoAttachControllerAttachmentUploadSettings.UploadValidationSettings.MaxFileSize / 1048576 + "Mb";
+        settings.ControlStyle.Font.Size = System.Web.UI.WebControls.FontUnit.Point(8);
+    }).GetHtml()
+    <br />
+</div>
+<div style="padding-left:50px; padding-top:10px; ">
+
+    <br />
+    @Html.DevExpress().RoundPanel(settings => {
+        settings.Name = "RoundPanel";
+        settings.HeaderText = "Uploaded Files";
+        settings.SetContent(() => { ViewContext.Writer.Write("<div id='fileContainer'/>"); });
+    }).GetHtml()
+
+</div>
+
+
+
+

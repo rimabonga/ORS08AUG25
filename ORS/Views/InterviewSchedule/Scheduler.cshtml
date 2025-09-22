@@ -1,0 +1,322 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.AppnSearchVM
+
+@{
+    ViewBag.Title = "Schedule Applications";
+}
+
+
+<script type="text/javascript">
+    var selectedIDs;
+
+    function onSelectAllClick() {
+        gvApplicant.SelectRows();
+    }
+    function onClearSelectionClick() {
+        gvApplicant.UnselectRows();
+    }
+
+    function OnInit() {
+        UpdateTitlePanel();
+    }
+    function OnSelectionChanged() {
+        UpdateTitlePanel();
+    }
+    function OnBeginCallback(s, e) {
+        e.customArgs["selectAllMode"] = selectAllMode.GetText();
+        //e.customArgs["selectedAllIDs"] = selectedIDs;
+    }
+    function OnEndCallback() {
+        UpdateTitlePanel();
+    }
+    function GetSelectedFieldValuesCallback(values) {
+        if (values != null) {
+            selectedIDs = values.join();
+        }
+        else {
+            selectedIDs = "";
+        }
+
+    }
+
+    function UpdateTitlePanel() {
+
+        var selectedFilteredRowCount = GetSelectedFilteredRowCount();
+        var text = "Total rows selected: <b>" + gvApplicant.GetSelectedRowCount() + "</b>. ";
+
+
+
+        var hiddenSelectedRowCount = gvApplicant.GetSelectedRowCount() - GetSelectedFilteredRowCount();
+        if (hiddenSelectedRowCount > 0)
+            text += "Selected rows hidden by the applied filter: <b>" + hiddenSelectedRowCount + "</b>.";
+        text += "<br />";
+        lblInfo.SetText(text);
+        //var selectedID = gvApplicant.GetSelectedKeysOnPage().join();
+        gvApplicant.GetSelectedFieldValues("CandidateID", GetSelectedFieldValuesCallback);
+        //if (selectedIDs.length > 0) {
+        //    selectedID = selectedIDs;
+        //}
+
+        SelectedCandidateID.SetValue(selectedIDs);
+        var isAllPages = selectAllMode.GetText() == "AllPages";
+        SetElementVisibility(lnkSelectAllRows, !isAllPages && gvApplicant.cpVisibleRowCount > selectedFilteredRowCount);
+        SetElementVisibility(lnkClearSelection, !isAllPages && gvApplicant.GetSelectedRowCount() > 0);
+        /*
+
+*/
+    }
+
+    function SetElementVisibility(id, visible) {
+        visible ? id.SetVisible(true) : id.SetVisible(false)
+    }
+
+    function GetSelectedFilteredRowCount() {
+        return gvApplicant.cpFilteredRowCountWithoutPage + gvApplicant.GetSelectedKeysOnPage().length;
+    }
+
+    function refreshPage() {
+        SubmitPage.SetValue(0);
+        document.getElementById("btnSubmit").click();
+    }
+    function submitPage() {
+        SubmitPage.SetValue(1);
+        document.getElementById("btnSubmit").click();
+    }
+    /*
+    function OnBeginCallback(s, e) {
+        //pass all selected keys to GridView call back action
+        e.customArgs["selectedIDs"] = selectedIDs;
+    }
+    */
+
+
+</script>
+<div class="pageTitles">
+    <h4>Schedule Applications</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Schedules", "ViewSchedule", new { id = Model.InterviewID })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @Html.DevExpress().FormLayout(settings =>
+       {
+           settings.Name = "flScheduleApplicants";
+
+
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Search Criteria";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+               groupSettings.ColumnCount = 2;
+
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+           groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+               groupItem.Items.Add(m => m.VacRef, s =>
+               {
+                   s.Caption = "Vacancy";
+                   s.CaptionStyle.CssClass = "ctlCaption";
+                   s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                   ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllPublishedVacancies(Model.InterviewID);
+                   ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+                   ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+                   ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacRef";
+                   ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+
+               });
+
+               
+
+
+           //groupItem.Items.Add(m => m.NewSchedules, s =>
+           //{
+           //    s.CaptionStyle.CssClass = "ctlCaption";
+           //    s.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+           //    ((CheckBoxSettings)s.NestedExtensionSettings).Properties.ValueChecked = "true";
+           //    ((CheckBoxSettings)s.NestedExtensionSettings).Properties.ValueUnchecked = "false";
+           //    ((CheckBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.CheckedChanged = "refreshPage";
+           //});
+
+           groupItem.Items.Add(m => m.CreateNewSchedules, s =>
+           {
+               s.CaptionStyle.CssClass = "ctlCaption";
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.SpinEdit;
+               ((SpinEditSettings)s.NestedExtensionSettings).Properties.Increment = 1;
+               ((SpinEditSettings)s.NestedExtensionSettings).Properties.MaxValue = 1;
+               ((SpinEditSettings)s.NestedExtensionSettings).Properties.MinValue = 0;
+               ((SpinEditSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.ValueChanged = "refreshPage";
+           });
+
+           //groupItem.Items.Add(m => m.CreateNewSchedules, s =>
+           //{
+           //    s.Caption = "Create New Schedules";
+           //    s.HelpText = "Please enter 1 for Yes and 0 for No";
+           //    s.CaptionStyle.CssClass = "ctlCaption";
+           //});
+
+           if (!Model.NewSchedules)
+           {
+               groupItem.Items.Add(m => m.InterviewDate, s =>
+               {
+                   s.CaptionStyle.CssClass = "ctlCaption";
+               });
+               groupItem.Items.Add(m => m.StartTime, s =>
+               {
+                   s.CaptionStyle.CssClass = "ctlCaption";
+                   s.NestedExtensionType = FormLayoutNestedExtensionItemType.TimeEdit;
+                   ((TimeEditSettings)s.NestedExtensionSettings).Properties.DisplayFormatString = "{0:hh:mm}";
+               });
+               groupItem.Items.Add(m => m.Duration, s =>
+               {
+                   s.CaptionStyle.CssClass = "ctlCaption";
+               });
+               groupItem.Items.Add(m => m.Venue, s =>
+               {
+                   s.CaptionStyle.CssClass = "ctlCaption";
+               });
+
+           }
+
+
+           var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Search Criteria";
+               groupSettings.ShowCaption = DefaultBoolean.False;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+               groupSettings.ColumnCount = 4;
+
+           });
+
+           groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+           groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+           groupItem1.Items.Add(m => m.SelectedAction, s =>
+           {
+               s.CaptionStyle.CssClass = "ctlCaption";
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetScheduleActions();
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+           });
+           groupItem1.Items.AddEmptyItem();
+           groupItem1.Items.Add(m => m.SelectedCandidateID).ClientVisible = true;
+           groupItem1.Items.AddEmptyItem();
+
+           groupItem1.Items.Add(s =>
+           {
+               s.Name = "selectAllMode1";
+               s.Caption = "Select All Mode1";
+               s.CaptionStyle.CssClass = "ctlCaption";
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = Enum.GetValues(typeof(GridViewSelectAllCheckBoxMode));
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(GridViewSelectAllCheckBoxMode);
+
+               ((ComboBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+               {
+                   MVCxComboBox cmbBox = (MVCxComboBox)sender;
+                   cmbBox.Value = @ViewBag.SelectAllCheckBoxMode;
+               };
+
+
+           });
+
+           groupItem1.Items.Add(s =>
+           {
+               s.Name = "lblInfo";
+               s.Caption = "Label Info1";
+               s.ShowCaption = DefaultBoolean.False;
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)s.NestedExtensionSettings).Properties.EnableClientSideAPI = true;
+           });
+
+           groupItem1.Items.Add(s =>
+           {
+               s.Name = "lnkSelectAllRows";
+               s.ShowCaption = DefaultBoolean.False;
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.HyperLink;
+               ((HyperLinkSettings)s.NestedExtensionSettings).ControlStyle.Cursor = "Pointer";
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.EnableClientSideAPI = true;
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.Text = "Select all rows";
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.Click = "onSelectAllClick";
+
+           });
+
+           groupItem1.Items.Add(s =>
+           {
+               s.Name = "lnkClearSelection";
+               s.ShowCaption = DefaultBoolean.False;
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.HyperLink;
+               ((HyperLinkSettings)s.NestedExtensionSettings).ControlStyle.Cursor = "Pointer";
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.EnableClientSideAPI = true;
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.Text = "Clear selection";
+               ((HyperLinkSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.Click = "onClearSelectionClick";
+
+           });
+
+           groupItem1.Items.Add(m => m.InterviewID).ClientVisible = false;
+           groupItem1.Items.Add(m => m.SubmitPage).ClientVisible = false;
+           groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+           //groupItem1.Items.Add(m => m.SubmitForm, s =>
+           //{
+           //    s.ClientVisible = false;
+           //    s.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+           //    ((CheckBoxSettings)s.NestedExtensionSettings).Properties.ValueChecked = "true";
+           //    ((CheckBoxSettings)s.NestedExtensionSettings).Properties.ValueUnchecked = "false";
+           //});
+
+       }).GetHtml()
+
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right; width:100px; height:30px; ">
+                    <input id="btnSubmit" style="visibility:hidden;" type="submit" value="Submit" class="editbtns" />
+                </div>
+                <div id="editButton" style="float:right; width:100px; height:30px; ">
+                    <button type="button" onclick="submitPage()" class="editbtns">Submit</button>
+                </div>
+            </div>
+
+        </div>
+
+
+    }
+
+</div>
+
+<div class="formBody">
+    @Html.Action("gvApplicantPartial")
+
+</div>
+
+

@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "Preview Document";
+}
+
+
+<div id="linkPanel" class="divMain">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { })
+
+    <hr />
+</div>
+
+<div>
+    @if ((string)ViewBag.ViewMessage != null)
+    {
+
+        if (!(bool)ViewBag.ProcessResult)
+        {
+            <p style="color:red;"><b>@ViewBag.ViewMessage</b></p>
+        }
+        else
+        {
+            <p style="color:green;"><b>@ViewBag.ViewMessage</b></p>
+        }
+    }
+</div>
+<div style="height:700px; width:50%; float:left; padding-left:50px; overflow:auto;">
+    @Html.Action("PdfViewPartial")
+</div>
+

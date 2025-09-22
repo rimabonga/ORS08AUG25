@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Role Listing";
+}
+
+
+<div class="pageTitles">
+    <h4>Role Listing</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvRoles";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.RoleListingReport())).GetHtml()

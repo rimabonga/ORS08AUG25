@@ -1,0 +1,100 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.NotificationDetailVM
+
+@{
+    ViewBag.Title = "Notification Details";
+}
+ 
+<div class="pageTitles">
+    <h4>Notification Detail</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index","Home", new { }, new { })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flDetNotification";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Notification Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+    groupItem.Items.Add(m => m.Sender, item =>
+    {
+        item.Caption = "From";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.Receiver, item =>
+    {
+        item.Caption = "To";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.Subject, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.ColumnSpan = 2;
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.Message, item => {
+        item.ColumnSpan = 2;
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 65;
+    });
+
+}).GetHtml()
+
+
+</div>
+}
+
+
+</div>
+

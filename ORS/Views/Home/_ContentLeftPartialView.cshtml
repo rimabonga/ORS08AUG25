@@ -1,0 +1,63 @@
+@model ORS.Models.VMenuCollection
+<div class="leftPanel">
+    @* DXCOMMENT: Configure the left panel's menu
+        @Html.DevExpress().NavBar(settings =>
+        {
+            settings.Name = "LeftNavBar";
+            settings.AutoCollapse = true;
+            settings.EnableAnimation = true;
+            settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+            settings.ControlStyle.Border.BorderWidth = System.Web.UI.WebControls.Unit.Pixel(0);
+            settings.ControlStyle.Paddings.Padding = System.Web.UI.WebControls.Unit.Pixel(0);
+        }).BindToXML(HttpContext.Current.Server.MapPath("~/App_Data/SideMenu.xml"), "/menu/*").GetHtml()
+    *@
+    @{
+        var tv = Html.DevExpress().TreeView(settings =>
+        {
+            settings.Name = "tvMenu";
+            settings.AllowSelectNode = false;
+
+
+            settings.NameField = "ItemName";
+            settings.NavigateUrlField = "NavigateUrl";
+            settings.TextField = "NodeName";
+
+            settings.PreRender = (sender, e) =>
+            {
+                ASPxTreeView treeView = (ASPxTreeView)sender;
+                treeView.ExpandToDepth(2);
+            };
+        });
+
+
+            tv.Bind(Model).GetHtml();
+        
+
+    }
+
+    @*
+
+           @Html.DevExpress().TreeView(settings =>
+        {
+            settings.Name = "tvMenu";
+            settings.AllowSelectNode = false;
+
+
+            settings.NameField = "ItemName";
+            settings.NavigateUrlField = "NavigateUrl";
+            settings.TextField = "NodeName";
+
+            settings.PreRender = (sender, e) =>
+            {
+                ASPxTreeView treeView = (ASPxTreeView)sender;
+                treeView.ExpandToDepth(2);
+            };
+        }).Bind(ORS.Models.ORSDataProvider.GetMenuRootCategories()).GetHtml()
+
+    *@
+
+
+
+
+
+</div>

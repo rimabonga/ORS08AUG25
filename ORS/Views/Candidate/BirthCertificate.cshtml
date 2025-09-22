@@ -1,0 +1,49 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Candidate
+
+@{
+    ViewBag.Title = "Birth Certificate";
+}
+<div class="pageTitles">
+    <h4>Birth Certificate</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { }) |
+        @Html.ActionLink("Upload", "UploadDocument", "Util", new { docType = "BirthCertificate", id = Model.CandidateID }, new { })
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+
+
+<div class="formBody">
+    @Html.Action("PdfViewPartial", "PdfViewer")
+</div>
+@*
+        @Html.DevExpress().BinaryImage(settings =>
+    {
+
+    settings.Name = "BirthCertificate";
+    settings.Properties.ImageSizeMode = ImageSizeMode.FitProportional;
+    settings.Properties.ImageHeight = Unit.Pixel(50);
+    settings.ContentBytes = (Model.BirthCertificate).ToArray();
+    }).GetHtml()
+*@

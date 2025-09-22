@@ -1,0 +1,48 @@
+﻿@{
+    ViewBag.Title = "Employment Detail";
+}
+
+<script type="text/javascript">
+    function EmplmtDetailButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Employment Detail</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home","Index","Home") |
+        @Html.ActionLink("Back", "Edit", new { id = ViewBag.CandidateID }) |
+        @Html.ActionLink("New Employment Detail", "AddEmplmtDetail", new { id = ViewBag.EmplmtID })
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+    
+<div class="formBody">
+    @Html.Action("gvEmplmtDetailPartial", new { id = ViewBag.EmplmtID })
+</div>   
+
+
+    

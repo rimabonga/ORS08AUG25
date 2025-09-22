@@ -1,0 +1,99 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ConfirmVM
+@{
+    ViewBag.Title = "Initiate Schedule";
+}
+
+<style>
+    .msglabel{
+        color:maroon;
+        word-wrap:break-word;
+        white-space:normal;
+        
+    }
+</style>
+
+<script type="text/javascript">
+    function cancelForm() {
+        ConfirmAction.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+    function confirmForm() {
+        ConfirmAction.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+
+</script>
+<div class="pageTitles">
+    <h4>Initiate Schedule</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back", "ViewSchedule", new { id = Model.InterviewID }, new {  })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <p class="msglabel">@ViewBag.MessagePrompt</p>
+
+            @Html.DevExpress().TextBoxFor(m => m.InterviewID, settings =>
+            {
+                settings.Name = "InterviewID";
+                settings.Width = Unit.Percentage(50);
+                settings.ClientVisible = false;
+                        }).GetHtml()
+            @Html.DevExpress().TextBoxFor(m => m.ScheduleID, settings =>
+        {
+        settings.Name = "ScheduleID";
+        settings.Width = Unit.Percentage(50);
+        settings.ClientVisible = false;
+                }).GetHtml()
+
+
+            @Html.DevExpress().CheckBoxFor(m => m.ConfirmAction, settings =>                                   
+           {
+               settings.ClientVisible = false;
+               settings.Name = "ConfirmAction";
+               settings.Width = Unit.Percentage(50);
+                       }).GetHtml()
+
+        <div id="buttonPanel" style="width:700px">
+
+            <div id="editButton" style="float:right;  width:100px; height:30px; ">
+                <button type="button" onclick="confirmForm()" class="editbtns">OK</button>
+            </div>
+            <div id="editButton" style="float:right;  width:100px; height:30px; ">
+                <button type="button" onclick="cancelForm()" class="editbtns">Cancel</button>
+            </div>
+            <div id="editButton" style="float:right;  width:100px; height:30px; ">
+                <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Save" class="editbtns" />
+            </div>
+        </div>
+        </div>
+    }
+
+</div>

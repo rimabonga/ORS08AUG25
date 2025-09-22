@@ -1,0 +1,123 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvCandidateQualfn";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvQualfnPartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Candidate", Action = "gvQualfnPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Candidate", Action = "gvQualfnPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Candidate", Action = "gvQualfnPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "QualfnID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        //settings.Columns.Add("AcademicLevel").Caption = "Academic Level";
+        var col2 = settings.Columns.Add("AcademicLevel", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties2 = col2.PropertiesEdit as ComboBoxProperties;
+        cmbProperties2.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+        cmbProperties2.TextField = "Description";
+        cmbProperties2.ValueField = "Code";
+        cmbProperties2.ValueType = typeof(string);
+
+        settings.Columns.Add("Instn").Caption = "Institution";
+        settings.Columns.Add("Course");
+        //settings.Columns.Add("AwardDate").Caption = "Date of Award";
+
+        var col1 = settings.Columns.Add("AwardDate", MVCxGridViewColumnType.DateEdit);
+        col1.Caption = "Date of Award";
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("GPA").Caption = "Score";
+        settings.Columns.Add("Award").Caption = "Class/Grade";
+        settings.Columns.Add("AwardInstn").Caption = "Awarding Authority";
+
+        settings.Columns.Add(m =>
+        {
+            m.Caption = "Certificate";
+            m.SetDataItemTemplateContent(container =>
+            {
+                Html.DevExpress().HyperLink(hyperlink =>
+                {
+                    var visibleIndex = container.VisibleIndex;
+                    var keyValue = container.KeyValue;
+                    hyperlink.Name = "cert" + keyValue.ToString();
+                    hyperlink.Properties.Text = "Certificate";
+                    hyperlink.NavigateUrl = Url.Action("Certificate", "Candidate", new { id = keyValue });
+                    hyperlink.Properties.ImageUrl = @"~\Content\Images\attachment.png";
+                }).Render();
+            });
+        });
+
+        settings.Columns.Add(m =>
+        {
+            m.Caption = "Transcript";
+            m.SetDataItemTemplateContent(container =>
+            {
+                Html.DevExpress().HyperLink(hyperlink =>
+                {
+                    var visibleIndex = container.VisibleIndex;
+                    var keyValue = container.KeyValue;
+                    hyperlink.Name = "trans" + keyValue.ToString();
+                    hyperlink.Properties.Text = "Transcript";
+                    hyperlink.NavigateUrl = Url.Action("Transcript", "Candidate", new { id = keyValue });
+                    hyperlink.Properties.ImageUrl = @"~\Content\Images\attachment.png";
+                }).Render();
+            });
+        });
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+        /*
+        GridViewCommandColumnCustomButton TranscriptBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "TranscriptBtn",
+            Text = "Transcript"
+        };
+        settings.CommandColumn.CustomButtons.Add(TranscriptBtn);
+
+        GridViewCommandColumnCustomButton CertBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "CertBtn",
+            Text = "Certificate"
+        };
+        settings.CommandColumn.CustomButtons.Add(CertBtn);
+        */
+        GridViewCommandColumnCustomButton EquivalentBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EquivalentBtn",
+            Text = "Equivalent"
+        };
+        settings.CommandColumn.CustomButtons.Add(EquivalentBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ QualfnButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditInstnQualfn", "Candidate"), Url.Action("QualfnEquivalent", "Candidate"));
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

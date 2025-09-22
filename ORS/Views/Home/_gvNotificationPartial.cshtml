@@ -1,0 +1,107 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvNotification";
+        settings.CallbackRouteValues = new { Controller = "Home", Action = "gvNotificationPartial" };
+
+
+        //settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Home", Action = "gvNotificationPartialAddNew" };
+        //settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Home", Action = "gvNotificationPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Home", Action = "gvNotificationPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+
+        settings.KeyFieldName = "Id";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        GridViewCommandColumnCustomButton ArchiveBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "ArchiveBtn",
+            Text = "Archive"
+        };
+        settings.CommandColumn.CustomButtons.Add(ArchiveBtn);
+
+        GridViewCommandColumnCustomButton DetailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(DetailBtn);
+
+
+
+        GridViewCommandColumnCustomButton RecallBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "RecallBtn",
+            Text = "Recall"
+        };
+        settings.CommandColumn.CustomButtons.Add(RecallBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ NotificationButtonClick(s, e, '{0};{1};{2}'); }}", Url.Action("Archive", "Notification"), Url.Action("Details", "Notification"), Url.Action("Recall", "Notification"));
+
+        /*
+        
+            var col0 = settings.Columns.Add("MessageType");
+    col0.Caption = "Message Type";
+    col0.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col0.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+
+    var col1 = settings.Columns.Add("Message");
+    col1.Caption = "Message";
+    col1.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col1.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+
+    var col2 = settings.Columns.Add("Subject");
+    col2.Caption = "Subject";
+    col2.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col2.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+
+    var col3 = settings.Columns.Add("NotificationDate");
+    col3.Caption = "Date";
+    col3.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col3.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+
+    var col4 = settings.Columns.Add("CreatedBy");
+    col4.Caption = "From";
+    col4.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col4.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+
+    var col5 = settings.Columns.Add("Username");
+    col5.Caption = "To";
+    col5.HeaderStyle.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+    col5.HeaderStyle.ForeColor = System.Drawing.Color.Black;
+        */
+
+        settings.Columns.Add("MessageType");
+
+        settings.Columns.Add("Message");
+        //settings.Columns.Add("ReadStatus");
+        settings.Columns.Add("Subject");
+        settings.Columns.Add("NotificationDate");
+        settings.Columns.Add("CreatedBy").Caption = "From";
+        settings.Columns.Add("Username").Caption = "To";
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

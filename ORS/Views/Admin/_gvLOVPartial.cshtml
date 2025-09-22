@@ -1,0 +1,45 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvLOV";
+        settings.CallbackRouteValues = new { Controller = "Admin", Action = "gvLOVPartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Admin", Action = "gvLOVPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Admin", Action = "gvLOVPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Admin", Action = "gvLOVPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = true;
+
+        settings.KeyFieldName = "Id";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("LOVType");
+        settings.Columns.Add("LOVCode");
+        settings.Columns.Add("LOVDescription");
+        settings.Columns.Add("LOVDetail1");
+        settings.Columns.Add("LOVDetail2");
+        settings.Columns.Add("LOVDetail3");
+        settings.Columns.Add("LOVDetail4");
+        settings.Columns.Add("SystemDefined");
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

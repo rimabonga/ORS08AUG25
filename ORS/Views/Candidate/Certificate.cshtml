@@ -1,0 +1,46 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.Qualfn
+
+@{
+    ViewBag.Title = "Certificate";
+}
+
+
+<p>
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { }) |
+    @Html.ActionLink("Upload Certificate", "AttachCertificate", "Candidate", new { id = Model.QualfnID }, new { })
+</p>
+
+<div style="width:80%; overflow:auto;margin-left:20px;">
+    @if (Model.CertificateType == null)
+            {
+        <p>There is no uploaded certificate</p>
+            }
+    else if (Model.CertificateType == ".jpg" || Model.CertificateType == ".jpeg")
+    {
+        @Html.DevExpress().BinaryImage(settings =>
+    {
+
+    settings.Name = "Certificate";
+    settings.Properties.ImageSizeMode = ImageSizeMode.FitProportional;
+    settings.Properties.ImageHeight = Unit.Pixel(50);
+    settings.ContentBytes = (Model.QualfnCopy).ToArray();
+    }).GetHtml()
+    }
+    else if (Model.CertificateType == ".pdf")
+    {
+
+    @Html.Action("PdfViewPartial", "PdfViewer")
+
+        
+    }
+
+</div>
+

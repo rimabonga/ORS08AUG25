@@ -1,0 +1,105 @@
+﻿@model ORS.Models.VacCompetenceVM
+
+@{
+    ViewBag.Title = "Edit Vacancy Competence";
+}
+<div class="pageTitles">
+    <h4>Edit Vacancy Competence</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Create a New Competence", "CreateACode", "Admin", new { id = "Competences", returnUrl = Request.Url }, new { })
+    </p>
+</div>
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flEditVacCompetence";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.CompId, s =>
+    {
+        s.ClientVisible = false;
+        s.Caption = "ID";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CompId);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.Add(m => m.VacID, s =>
+    {
+        s.ClientVisible = false;
+        s.Caption = "Vacancy ID";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.VacID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.AddEmptyItem();
+
+    groupItem.Items.Add(m => m.CompetenceType, s =>
+    {
+        s.Caption = "Type";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCompetenceTypes();
+    });
+
+    groupItem.Items.Add(m => m.Competence, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Competence");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+
+}).GetHtml()
+<div style="padding-left:20px">
+    @Html.DevExpress().MemoFor(m => m.Description, settings =>
+  {
+      settings.Name = "Description";
+      settings.Properties.Caption = "Description";
+      settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+      settings.Width = Unit.Pixel(300);
+      settings.Height = Unit.Pixel(50);
+  }).GetHtml()
+</div>
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="width:500px; height:30px; ">
+            @Html.ActionLink("Back", "VacancyCompetence", new { id = Model.VacID }, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}
+

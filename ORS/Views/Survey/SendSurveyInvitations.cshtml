@@ -1,0 +1,300 @@
+﻿@model ORS.Models.RespondentInvitationVM
+
+@{
+    ViewBag.Title = "Survey Respondents";
+}
+
+<div class="pageTitles">
+    <h4>Select Respondents</h4>
+</div>
+<div id="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", "SurveyInvitations", new { id = ViewBag.SurveyID }) 
+</div>
+
+
+
+<script type="text/javascript">
+
+    function MoveSelectedUserItems() {
+        lbxUserSelect.BeginUpdate();
+        lbxCopy.BeginUpdate();
+        var items = lbxUserSelect.GetSelectedItems();
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            var itemValue = "E_" + items[i].value;
+            lbxCopy.AddItem(items[i].text, itemValue);
+            lbxUserSelect.RemoveItem(items[i].index);
+            AddToSelectedList(itemValue);
+
+        }
+        lbxUserSelect.EndUpdate();
+        lbxCopy.EndUpdate();
+
+    }
+
+    function MoveSelectedApplicantItems() {
+        lbxApplicantSelect.BeginUpdate();
+        lbxCopy.BeginUpdate();
+        var items = lbxApplicantSelect.GetSelectedItems();
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            var itemValue = "C_" + items[i].value;
+            lbxCopy.AddItem(items[i].text, itemValue);
+            lbxApplicantSelect.RemoveItem(items[i].index);
+            AddToSelectedList(itemValue);
+
+        }
+        lbxApplicantSelect.EndUpdate();
+        lbxCopy.EndUpdate();
+    }
+
+    function ReturnSelectedItems() {
+
+        lbxCopy.BeginUpdate();
+        lbxUserSelect.BeginUpdate();
+        lbxApplicantSelect.BeginUpdate()
+        var items = lbxCopy.GetSelectedItems();
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            var item = items[i].value;
+            var vType = item.substring(0, 1);
+            var itemValue = item.substring(2);
+            if (vType == "E") {
+                lbxUserSelect.AddItem(items[i].text, itemValue);
+            }
+            else if (vType == "C") {
+                lbxApplicantSelect.AddItem(items[i].text, itemValue);
+            }
+
+            lbxCopy.RemoveItem(items[i].index);
+            RemoveFromSelectedList(items[i].value);
+
+        }
+        lbxCopy.EndUpdate();
+        lbxUserSelect.EndUpdate();
+        lbxApplicantSelect.EndUpdate();
+    }
+
+    function AddToSelectedList(item) {
+        if (item != null) {
+            //search the list for this item
+            lst = Respondents.GetText();
+            if (lst.length == 0) {
+                lst = item;
+            }
+            else {
+                if (lst.indexOf(item) < 0) {
+                    lst = lst + ";" + item;
+                }
+            }
+            Respondents.SetText(lst);
+            //document.getElementById("selectedIDs").innerHTML = lst;
+
+        }
+    }
+
+    function RemoveFromSelectedList(item) {
+        if (item != null) {
+            lst = Respondents.GetText();
+
+            if (lst.length > 0) {
+                var lstArray = lst.split(";");
+                var pos = -1;
+                for (var i = 0; i < lstArray.length; i++) {
+                    if (lstArray[i] == item) {
+                        pos = i;
+                        break;
+                    }
+                }
+
+                if (pos > -1) {
+                    lstArray.splice(pos, 1);
+                }
+                lst = lstArray.join(";");
+            }
+            Respondents.SetText(lst);
+            //document.getElementById("selectedIDs").innerHTML = lst;
+
+
+        }
+    }
+
+    function CreateSelectedList() {
+
+        document.getElementById("selectedIDView").innerHTML = "Waiting for selection..." + lbxCopy.GetItemCount();
+
+        lbxCopy.SelectAll();
+        var items = lbxCopy.GetSelectedItems();
+        var lst = "";
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            if (lst.length == 0) {
+                lst = items[i].value;
+            }
+            else {
+                lst = lst + ";" + items[i].value;
+            }
+
+
+        }
+        lbxCopy.UnselectAll();
+        document.getElementById("selectedIDView").innerHTML = lst;
+        
+    }
+
+    function CopySelectedItems(srcListBox, dstListBox) {
+        srcListBox.BeginUpdate();
+        dstListBox.BeginUpdate();
+        var items = srcListBox.GetSelectedItems();
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            dstListBox.AddItem(items[i].text, items[i].value);
+        }
+        srcListBox.EndUpdate();
+        dstListBox.EndUpdate();
+    }
+    function OnListBoxInit(s, e) {
+        AdjustListBoxHeight();
+        ASPxClientUtils.AttachEventToElement(window, "resize", function (evt) {
+            AdjustListBoxHeight();
+        });
+    }
+
+    function AdjustListBoxHeight(lb) {
+        var windowHeight = $(window).height();
+        var headerPanelHeight = headerPanel.GetHeight();
+        var toolbarHeight = pageToolbar.GetHeight();
+        var footerHeight = $(footerWrapper).height();
+        //document.getElementById("lstblock").clientHeight;
+        listBox.SetHeight(windowHeight - headerPanelHeight - toolbarHeight - footerHeight);
+        //listBox.SetHeight(document.getElementById("lstblock").clientHeight);
+    }
+</script>
+<div class="messagePanel">
+
+</div>
+@if (!(bool)ViewBag.BulkProcessResult)
+            {
+    
+using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSelectEmployees";
+    
+    settings.SettingsItems.ShowCaption = DefaultBoolean.True;
+    settings.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Top;
+    settings.ColumnCount = 2;
+    settings.Width = Unit.Pixel(680);
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "lbxUserSelect";
+        s.Caption = "Available Users";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+        s.NestedExtensionSettings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsersByEmail();
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.Multiple;
+
+    });
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "lbxCopy";
+        s.RowSpan = 3;
+        s.Caption = "Selected Respondents";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+        s.NestedExtensionSettings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+        s.NestedExtensionSettings.Height = System.Web.UI.WebControls.Unit.Percentage(100);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.Multiple;
+
+    });
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "btnEmps";
+        s.ShowCaption = DefaultBoolean.False;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+        ((ButtonSettings)s.NestedExtensionSettings).ClientEnabled = true;
+        s.SetNestedContent("<input type='button' style='border-radius:5px; padding:5px; border-color:rgb(199, 198, 206); background-color:rgb(199, 198, 206);  width:125px;margin:5px 3px 5px 10px' value='Select Users' onclick='MoveSelectedUserItems()' />");
+    });
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "lbxApplicantSelect";
+        s.Caption = "Available Applicants";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+        s.NestedExtensionSettings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetShortlistedApplicantsByEmail();
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.Multiple;
+
+    });
+
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "btnCust";
+        s.ShowCaption = DefaultBoolean.False;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+        ((ButtonSettings)s.NestedExtensionSettings).ClientEnabled = true;
+        s.SetNestedContent("<input type='button' style='border-radius:5px; padding:5px; border-color:rgb(199, 198, 206); background-color:rgb(199, 198, 206);  width:125px;margin:5px 3px 5px 10px' value='Select Applicants' onclick='MoveSelectedApplicantItems()' />");
+    });
+
+    settings.Items.Add(s =>
+    {
+        s.Name = "btnReturn";
+        s.ShowCaption = DefaultBoolean.False;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Button;
+        ((ButtonSettings)s.NestedExtensionSettings).ClientEnabled = true;
+        s.SetNestedContent("<input type='button' style='border-radius:5px; padding:5px; border-color:rgb(199, 198, 206); background-color:rgb(199, 198, 206);  width:125px;margin:5px 3px 5px 10px' value='Return' onclick='ReturnSelectedItems()' />");
+    });
+
+    settings.Items.Add(m => m.Respondents, s=> 
+    {
+        s.Name = "Respondents";
+        s.ClientVisible = false;
+    
+    });
+    settings.Items.Add(m => m.SurveyID).ClientVisible = false;
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+    if (!(bool)ViewBag.ProcessResult)
+    {
+<b style="color:red">@ViewBag.ProcessMessage</b>
+    }
+    else
+    {
+<b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+            }
+            else
+            {
+
+            }
+

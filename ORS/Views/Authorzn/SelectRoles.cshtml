@@ -1,0 +1,245 @@
+﻿
+@model ORS.Models.SelectRolesVM
+
+@{
+    ViewBag.Title = "Select Roles";
+}
+
+<script type="text/javascript">
+    var selectedIDs;
+
+    function onSelectAllClick() {
+        gvSelectRole.SelectRows();
+    }
+    function onClearSelectionClick() {
+        gvSelectRole.UnselectRows();
+    }
+
+    function OnInit() {
+        UpdateTitlePanel();
+    }
+    function OnSelectionChanged() {
+        UpdateTitlePanel();
+    }
+    function OnBeginCallback(s, e) {
+        e.customArgs["selectAllMode"] = selectAllMode.GetText();
+        //e.customArgs["selectedAllIDs"] = selectedIDs;
+    }
+    function OnEndCallback() {
+        UpdateTitlePanel();
+    }
+
+    function UpdateTitlePanel() {
+
+        var selectedFilteredRowCount = GetSelectedFilteredRowCount();
+        var text = "Total rows selected: <b>" + gvSelectRole.GetSelectedRowCount() + "</b>. ";
+
+
+        var hiddenSelectedRowCount = gvSelectRole.GetSelectedRowCount() - GetSelectedFilteredRowCount();
+        if (hiddenSelectedRowCount > 0)
+            text += "Selected rows hidden by the applied filter: <b>" + hiddenSelectedRowCount + "</b>.";
+        text += "<br />";
+        lblInfo.SetText(text);
+        var selectedID = gvSelectRole.GetSelectedKeysOnPage().join();
+        selectedIDs = selectedID;
+        SelectedRoles.SetValue(selectedID);
+        var isAllPages = selectAllMode.GetText() == "AllPages";
+        SetElementVisibility(lnkSelectAllRows, !isAllPages && gvSelectRole.cpVisibleRowCount > selectedFilteredRowCount);
+        SetElementVisibility(lnkClearSelection, !isAllPages && gvSelectRole.GetSelectedRowCount() > 0);
+
+    }
+
+    function SetElementVisibility(id, visible) {
+        visible ? id.SetVisible(true) : id.SetVisible(false)
+    }
+
+    function GetSelectedFilteredRowCount() {
+        return gvSelectRole.cpFilteredRowCountWithoutPage + gvSelectRole.GetSelectedKeysOnPage().length;
+    }
+
+
+
+
+</script>
+
+<div class="pageTitles">
+    <h4>Select Roles</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back To List", "Users", "Account")
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+    <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+    <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+            @Html.DevExpress().FormLayout(settings =>
+       {
+           settings.Name = "flSelectRoles";
+
+
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "User";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+               groupSettings.ColumnCount = 3;
+
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+           groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+           groupItem.Items.Add(m => m.UserName);
+           groupItem.Items.Add(m => m.FullName);
+           groupItem.Items.Add(m => m.UserID).ClientVisible = false;
+           //groupItem.Items.AddEmptyItem();
+
+           groupItem.Items.Add(m => m.StartDate, item =>
+           {
+               item.Caption = "Start Date";
+               item.Visible = true;
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+           });
+
+           groupItem.Items.Add(m => m.InactiveAfter, item =>
+           {
+               item.Caption = "Inactive After";
+               item.Visible = true;
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+               ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+           });
+
+           groupItem.Items.Add(m => m.Enabled, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+
+           });
+
+           groupItem.Items.Add(m => m.ConfirmAction, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+
+           });
+
+       }).GetHtml()
+
+
+            <div style="width: 1000px; padding-left: 20px; padding-top: 20px; padding-bottom: 20px; ">
+
+                <table style="width:100%">
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%">
+                            @Html.DevExpress().TextBoxFor(m => m.SelectedRoles, settings =>
+                                               {
+                                                   //settings.Properties.Caption = "Selected Applications:";
+                                                   settings.ClientVisible = false;
+                                               }).GetHtml()
+                        </td>
+                        <td style="width:25%"> </td>
+                        <td style="width:25%"></td>
+                        <td style="width:25%"></td>
+                    </tr>
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%">
+                            @Html.DevExpress().ComboBox(settings =>
+        {
+        settings.Name = "selectAllMode";
+        settings.Properties.Caption = "Select All Mode:";
+        settings.Properties.ClientSideEvents.SelectedIndexChanged = "function(s,e) { gvSelectRole.PerformCallback(); }";
+        settings.Properties.ValueType = typeof(GridViewSelectAllCheckBoxMode);
+        }).BindList(Enum.GetValues(typeof(GridViewSelectAllCheckBoxMode))).Bind(ViewBag.SelectAllCheckBoxMode).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().Label(settingslbl =>
+        {
+            settingslbl.Name = "lblInfo";
+        settingslbl.Properties.EnableClientSideAPI = true;
+        }).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "lnkSelectAllRows";
+            settings.Properties.Text = "Select all rows.";
+            settings.ControlStyle.Cursor = "Pointer";
+            settings.Properties.EnableClientSideAPI = true;
+            settings.ClientVisible = true;
+            settings.Properties.ClientSideEvents.Click = "onSelectAllClick";
+        }).GetHtml()
+                        </td>
+                        <td style="width:25%">
+                            @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "lnkClearSelection";
+            settings.Properties.Text = "Clear selection.";
+            settings.ControlStyle.Cursor = "Pointer";
+            settings.Properties.EnableClientSideAPI = true;
+            settings.ClientVisible = true;
+            settings.Properties.ClientSideEvents.Click = "onClearSelectionClick";
+        }).GetHtml()
+                        </td>
+
+                    </tr>
+                    <tr style="padding-bottom:10px">
+                        <td style="width:25%"></td>
+                        <td style="width:25%"></td>
+                        <td style="width:25%">
+                            
+                        </td>
+                        <td style="width:25%">
+                            <div id="editButton" style="width:150px; height:30px; ">
+                                <input type="submit" value="Assign" class="editbtns" />
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+
+    }
+
+</div>
+
+
+
+
+<div style="width:100%">
+    @Html.Action("gvSelectRolePartial")
+
+</div>
+
+

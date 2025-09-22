@@ -1,0 +1,108 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script type="text/javascript">
+    function VacButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+    function gvVacList_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+            document.getElementById("AppnLink").setAttribute("href", "../../Vac/Applications/" + m);
+            document.getElementById("ScheduleLink").setAttribute("href", "../../Vac/Schedules/" + m);
+            //document.getElementById("ExtendLink").setAttribute("href", "../../Vac/ExtendVacancy/" + m);
+            //document.getElementById("CancelLink").setAttribute("href", "../../Vac/CancelVacancy/" + m);
+            document.getElementById("EditLink").setAttribute("href", "../../Vac/Edit/" + m);
+            //document.getElementById("SubmitLink").setAttribute("href", "../../Vac/SubmitVacancy/" + m);
+            //document.getElementById("WithdrawLink").setAttribute("href", "../../Vac/WithdrawVacancy/" + m);
+            document.getElementById("DetailLink").setAttribute("href", "../../Vac/Details/" + m);
+            //document.getElementById("PublishLink").setAttribute("href", "../../Vac/Details/" + m);
+        }
+    }
+
+    
+
+</script>
+<div class="pageTitles">
+    <h4>Vacancy Listing</h4>
+</div>
+<div class="linkPanel">
+
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("New Vacancy", "Create") |
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "AppnLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Applications";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "ScheduleLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Schedules";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "EditLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Edit Vacancy";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "DetailLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Vacancy Details";
+
+    }).GetHtml()
+
+    </p>
+
+</div>
+
+<div class="formBody">
+    @Html.Action("gvVacListPartial")
+</div>
+
+
+
+
+
+

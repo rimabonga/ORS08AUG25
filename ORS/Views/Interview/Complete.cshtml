@@ -1,0 +1,182 @@
+﻿@model ORS.Models.CompleteInterviewVM
+@{
+    ViewBag.Title = "Complete";
+}
+
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function SubmitPage() {
+        SubmitForm.SetValue(1 == 1);
+        ConfirmAction.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+    function CancelAction() {
+        ConfirmAction.SetValue(1 == 0);
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Complete</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+    <hr />
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCompleteInterview";
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Interview Summary";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem1.Items.Add(m => m.TotalScheduled, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalAssessed, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalCanceled, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalPending, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalPassed, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalFailed, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.TotalApproved, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Action";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    if (ORS.Models.ORSDataProvider.CountOfNextInterviews(Model.InterviewID) > 0)
+    {
+        groupItem.Items.Add(m => m.NextInterviewID, s =>
+        {
+            s.Caption = "Next Interview";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.ClientVisible = true;
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetNextInterview(Model.InterviewID);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+
+        });
+    }
+
+    groupItem.Items.Add(m => m.SelectedAction, s =>
+    {
+        s.Caption = "Select Action";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewCompleteActions();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+
+
+    groupItem.Items.Add(m => m.ConfirmAction).ClientVisible = false;
+    groupItem.Items.Add(m => m.InterviewID).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+    groupItem.Items.Add(m => m.PlanID).ClientVisible = false;
+
+
+
+
+}).GetHtml()
+
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <input id="btnSubmit" style="visibility:hidden;" type="submit" value="Continue" class="editbtns" />
+    </div>
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <button type="button" onclick="SubmitPage()" class="editbtns">Continue</button>
+    </div>
+    <div id="editButton" style="float:right;  width:100px; height:30px; ">
+        <button type="button" onclick="CancelAction()" class="editbtns">Cancel</button>
+    </div>
+</div>
+</div>
+}
+
+</div>
+
+

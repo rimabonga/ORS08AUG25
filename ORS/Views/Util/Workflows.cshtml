@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "Workflows";
+}
+
+<script type="text/javascript">
+    function WFButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Workflows</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("New Workflow", "CreateWF", "Util")
+    </p>
+    <hr />
+</div>
+
+<div class="formBody">
+    @Html.Action("gvWFPartial")
+</div>
+

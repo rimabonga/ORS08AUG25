@@ -1,0 +1,435 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@model ORS.Models.AppnShortVM
+
+@{
+    ViewBag.Title = "Shortlisted Applications";
+}
+
+<script type="text/javascript">
+    var selectedIDs = "";
+    var curIDs;
+
+    function onSelectAllClick() {
+        gvShortlistedAppn.SelectRows();
+    }
+    function onClearSelectionClick() {
+        gvShortlistedAppn.UnselectRows();
+    }
+
+    function OnInit() {
+        UpdateTitlePanel();
+    }
+    function OnSelectionChanged() {
+        UpdateTitlePanel();
+    }
+    function OnBeginCallback(s, e) {
+        e.customArgs["selectAllMode"] = selectAllMode.GetText();
+        //e.customArgs["selectedAllIDs"] = selectedIDs;
+    }
+    function OnEndCallback() {
+        UpdateTitlePanel();
+    }
+
+    function GetSelectedFieldValuesCallback(values) {
+        if (values != null) {
+            selectedIDs = values.join();
+        }
+        else {
+            selectedIDs = "";
+        }
+        
+    }
+
+    function GetUniqueList(lst) {
+        var array = [];
+        var outputArray = [];
+        //alert("inside uniquelist");
+        array = lst.split(',');
+        // Count variable is used to add the
+        // new unique value only once in the
+        // outputArray.
+        var count = 0;
+
+        // Start variable is used to set true
+        // if a repeated duplicate value is
+        // encontered in the output array.
+        var start = false;
+
+        for (j = 0; j < array.length; j++) {
+            for (k = 0; k < outputArray.length; k++) {
+                if (array[j] == outputArray[k]) {
+                    start = true;
+                }
+            }
+            count++;
+            if (count == 1 && start == false) {
+                if (array[j].length > 0)
+                outputArray.push(array[j]);
+            }
+            start = false;
+            count = 0;
+        }
+        
+        return outputArray.join();
+    }
+
+    function UpdateTitlePanel() {
+
+        var text = "";
+        lblInfo.SetText(text);
+        var selectedKeysOnPage = gvShortlistedAppn.GetSelectedKeysOnPage();
+        
+        curIDs = SelectedAppnID.GetValue();
+        selectedIDs = selectedKeysOnPage;
+
+        if (curIDs == null) {
+            SelectedAppnID.SetValue(selectedIDs);
+        }
+        else {
+            var tempID = selectedIDs + "," + curIDs;
+            var cc = GetUniqueList(tempID);
+            SelectedAppnID.SetValue(cc);
+        }
+        
+    }
+
+    function SetElementVisibility(id, visible) {
+        visible ? id.SetVisible(true) : id.SetVisible(false)
+    }
+
+    function GetSelectedFilteredRowCount() {
+        return gvShortlistedAppn.cpFilteredRowCountWithoutPage + gvShortlistedAppn.GetSelectedKeysOnPage().length;
+    }
+    function refreshPage() {
+        //SubmitForm.SetValue(1 == 0);
+        AllowSubmission.SetValue(0);
+        document.getElementById("btnSubmit").click();
+    }
+    function submitPage() {
+        
+        //SubmitForm.SetValue(1 == 1);
+        AllowSubmission.SetValue(1);
+        document.getElementById("btnSubmit").click();
+    }
+    /*
+    function OnBeginCallback(s, e) {
+        //pass all selected keys to GridView call back action
+        e.customArgs["selectedIDs"] = selectedIDs;
+    }
+    */
+
+
+</script>
+<div class="pageTitles">
+    <h4>Shortlisted Applicatons</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home")
+    @if (Model.VacID != null)
+    {
+        <span>|</span>
+        @Html.ActionLink("Vacancy Details", "Details", "Vac", new { id = Model.VacID }, new { })
+    }
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+    <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+    <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @Html.DevExpress().FormLayout(settings =>
+   {
+       settings.Name = "flSearchAppn";
+
+
+       var groupItem = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Search Criteria";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+           groupSettings.ColumnCount = 4;
+
+
+       });
+
+       groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+       groupItem.Items.Add(m => m.VacRef, s =>
+       {
+           s.Caption = "Vacancy Reference";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllPublishedVacRefs();
+           //((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+           //((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+           //((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+           //((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+       });
+
+
+       groupItem.Items.Add(m => m.Gender, s =>
+       {
+           s.Caption = "Gender";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGender();
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+       });
+
+       groupItem.Items.Add(m => m.MinAge, item =>
+       {
+           item.Caption = "Minimum Age";
+       });
+
+       groupItem.Items.Add(m => m.MaxAge, item =>
+       {
+           item.Caption = "Maximum Age";
+       });
+       groupItem.Items.Add(m => m.Experience);
+       groupItem.Items.Add(m => m.AcademicLevel, s =>
+       {
+           s.Caption = "Academic Level";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllAcademicLevels();
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+       });
+
+       if (Model.AcademicLevel == null)
+       {
+           groupItem.Items.Add(m => m.Course, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses();
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "CourseDescription";
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CourseCode";
+           });
+
+
+           groupItem.Items.Add(m => m.Award, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Award Types");
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+           });
+
+       }
+       else
+       {
+           groupItem.Items.Add(m => m.Course, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses(Model.AcademicLevel);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "CourseDescription";
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CourseCode";
+           });
+
+
+           groupItem.Items.Add(m => m.Award, s =>
+           {
+               s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Award Types", Model.AcademicLevel);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+               ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+           });
+       }
+
+       groupItem.Items.Add(m => m.MinGPA, item =>
+       {
+           item.Caption = "Minimum GPA";
+       });
+
+
+       if (Model.AcademicLevel == "SS")
+       {
+           groupItem.Items.Add(m => m.Distinctions);
+           groupItem.Items.Add(m => m.Credits);
+       }
+
+       if (Model.AcademicLevel == "HS")
+       {
+           groupItem.Items.Add(m => m.PrincipalPasses);
+       }
+       
+       if (Model.SelectedAction == "Notify")
+       {
+           groupItem.Items.Add(m => m.Subject);
+           groupItem.Items.Add(m => m.Message);
+       }
+
+
+       groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+       //groupItem.Items.Add(m => m.Competence).ClientVisible = false;
+       //groupItem.Items.Add(m => m.Major).ClientVisible = false;
+       //groupItem.Items.Add(m => m.SubmitForm);
+       groupItem.Items.Add(m => m.AllowSubmission).ClientVisible = false;
+       groupItem.Items.Add(m => m.TempSelectedID).ClientVisible = false;
+       /*
+       groupItem.Items.Add(m => m.SelectedAction, s =>
+       {
+           s.Caption = "Select Action";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSelectionActions();
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+       });
+
+       groupItem.Items.Add(m => m.SelectedOperand, s =>
+       {
+           s.Caption = "Boolean Operand";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSelectionOperands();
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+       });
+       groupItem.Items.Add(m => m.SelectedAppnID, s =>
+       {
+           s.Height = Unit.Pixel(10);
+           s.BackColor = System.Drawing.Color.Red;
+           //s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+       });
+
+       */
+   }).GetHtml()
+
+
+        <div style="width: 1000px; padding-left: 20px; padding-top: 20px; padding-bottom: 20px; ">
+
+            <table style="width:100%">
+                <tr style="padding-bottom:10px">
+                    <td style="width:25%">
+
+
+                        @Html.DevExpress().ComboBoxFor(m => m.SelectedAction, settings =>
+                   {
+                       settings.Properties.Caption = "Selected Action:";
+                       settings.Properties.IncrementalFilteringMode = IncrementalFilteringMode.StartsWith;
+                       settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+                       settings.Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+                   }).BindList(ORS.Models.ORSDataProvider.GetSelectionActions()).GetHtml()
+
+                    </td>
+                    <td style="width:25%">
+
+
+                        @Html.DevExpress().ComboBoxFor(m => m.SelectedOperand, settings =>
+                   {
+                       settings.Properties.Caption = "Selected Operand:";
+                       settings.Properties.IncrementalFilteringMode = IncrementalFilteringMode.StartsWith;
+                       settings.Properties.DropDownStyle = DropDownStyle.DropDown;
+
+                   }).BindList(ORS.Models.ORSDataProvider.GetSelectionOperands()).GetHtml()
+                    </td>
+                    <td style="width:25%">
+
+                        @Html.DevExpress().TextBoxFor(m => m.SelectedAppnID, settings =>
+                   {
+                       //settings.Properties.Caption = "Selected Applications:";
+                       settings.ClientVisible = false;
+                   }).GetHtml()
+
+                    </td>
+                    <td style="width:25%"></td>
+                </tr>
+                <tr style="padding-bottom:10px">
+                    <td style="width:25%">
+                        @Html.DevExpress().ComboBox(settings =>
+    {
+    settings.Name = "selectAllMode";
+    settings.Properties.Caption = "Select All Mode:";
+    settings.Properties.ClientSideEvents.SelectedIndexChanged = "function(s,e) { gvShortlistedAppn.PerformCallback(); }";
+    settings.Properties.ValueType = typeof(GridViewSelectAllCheckBoxMode);
+    }).BindList(Enum.GetValues(typeof(GridViewSelectAllCheckBoxMode))).Bind(ViewBag.SelectAllCheckBoxMode).GetHtml()
+                    </td>
+                    <td style="width:25%">
+                        @Html.DevExpress().Label(settingslbl =>
+    {
+        settingslbl.Name = "lblInfo";
+    settingslbl.Properties.EnableClientSideAPI = true;
+    }).GetHtml()
+                    </td>
+                    <td style="width:25%">
+                        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "lnkSelectAllRows";
+        settings.Properties.Text = "Select all rows.";
+        settings.ControlStyle.Cursor = "Pointer";
+        settings.Properties.EnableClientSideAPI = true;
+        settings.ClientVisible = true;
+        settings.Properties.ClientSideEvents.Click = "onSelectAllClick";
+    }).GetHtml()
+                    </td>
+                    <td style="width:25%">
+                        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "lnkClearSelection";
+        settings.Properties.Text = "Clear selection.";
+        settings.ControlStyle.Cursor = "Pointer";
+        settings.Properties.EnableClientSideAPI = true;
+        settings.ClientVisible = true;
+        settings.Properties.ClientSideEvents.Click = "onClearSelectionClick";
+    }).GetHtml()
+                    </td>
+
+                </tr>
+                <tr style="padding-bottom:10px">
+                    <td style="width:25%"></td>
+                    <td style="width:25%">
+                        <div id="backButton" style="width:150px; height:30px; ">
+                            <input id="btnSubmit" style="visibility:hidden;" type="submit" value="Search" class="editbtns" />
+                        </div>
+                    </td>
+                    <td style="width:25%">
+                        <div id="backButton" style="width:150px; height:30px; ">
+                            @Html.ActionLink("Clear Search", "ClearSearch", "Appn", new { id = "Shortlisted"}, new { @class = "navbtn" })
+                        </div>
+                    </td>
+                    <td style="width:25%">
+                        <div id="editButton" style="width:150px; height:30px; ">                            
+                            <button type="button" class="editbtns" onclick="submitPage()">Submit</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+
+}
+
+<div style="width:100%">
+    @Html.Action("gvShortlistedAppnPartial")
+
+</div>
+
+

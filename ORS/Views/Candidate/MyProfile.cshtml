@@ -1,0 +1,14 @@
+﻿@model IEnumerable<ORS.Models.Candidate>
+
+@{
+    ViewBag.Title = "My Profile";
+}
+
+<h4>You need to login first to create a profile</h4>
+
+<p>
+    @Html.ActionLink("Login", "Login", "Account", new { }, new { })
+</p>
+
+
+

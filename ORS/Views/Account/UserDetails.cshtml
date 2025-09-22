@@ -1,0 +1,152 @@
+﻿@model ORS.Models.UserDetailVM
+
+@{
+    ViewBag.Title = "User Account Details";
+}
+<div class="pageTitles">
+    <h4>User Account Details</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "UserList") |
+    @Html.ActionLink("Edit", "Edit", new { id = Model.UserID })
+</div>
+
+<div id="flDet" style="width:inherit">
+    @Html.DevExpress().FormLayout(settings =>
+   {
+
+       settings.Name = "ViewUserFormLayout";
+
+       var groupItem = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Identifiers";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 1;
+       });
+
+       groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+
+
+       groupItem.Items.Add(m => m.EmployeeNo, s =>
+       {
+           s.Caption = "Employee Number";
+       });
+
+       groupItem.Items.Add(m => m.UserID, s =>
+       {
+           s.Caption = "Login Name";
+       });
+
+
+       var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Biodata";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem1.Items.Add(m => m.Prefix, s =>
+       {
+           s.Caption = "Name Prefix";
+           s.Visible = true;
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetNamePrefixes();
+       });
+
+       groupItem1.Items.AddEmptyItem();
+
+       groupItem1.Items.Add(m => m.FirstName, s =>
+       {
+           s.Caption = "First Name";
+       });
+
+       groupItem1.Items.Add(m => m.Surname, s =>
+       {
+           s.Caption = "Last Name";
+       });
+
+       groupItem1.Items.AddEmptyItem();
+
+       groupItem1.Items.Add(m => m.Gender, s =>
+       {
+           s.Visible = true;
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGender();
+
+
+       });
+
+
+       var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Contacts";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+       groupItem2.Items.Add(m => m.EmailAddress, s =>
+       {
+           s.Visible = true;
+       });
+
+       groupItem2.Items.Add(m => m.Phone, s =>
+       {
+           s.Visible = true;
+       });
+
+       var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Account Profile";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+       groupItem3.Items.Add(m => m.Active, s =>
+       {
+           s.Caption = "Account Status";
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetStatus();
+
+       });
+
+   }).GetHtml()
+</div>
+<div>
+    <h4>List of roles for this user</h4>
+    @if (ViewBag.RoleNames.Count == 0)
+    {
+        <hr />
+        <p>No roles found for this user.</p>
+    }
+
+    <table class="table">
+
+        @foreach (var item in ViewBag.RoleNames)
+        {
+            <tr>
+                <td>
+                    @item
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+
+
+
+

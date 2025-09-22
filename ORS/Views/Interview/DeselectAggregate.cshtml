@@ -1,0 +1,162 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ScoresListVM
+
+@{
+    ViewBag.Title = "Deselect Aggregate";
+}
+<div class="pageTitles">
+    <h4>Deselect Aggregate</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to Scores", "ViewScores", new { id = Model.InterviewID }, new {  })
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.DevExpress().FormLayout(settings =>
+       {
+           settings.Name = "flDeselectAggregate";
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Score Details";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+               groupSettings.ColumnCount = 2;
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+           groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+           groupItem.Items.Add(m => m.Name, item=> {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.InterviewDate, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.MinScore, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+               item.Caption = "Min";
+           });
+           groupItem.Items.Add(m => m.MaxScore, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+               item.Caption = "Max";
+           });
+           groupItem.Items.Add(m => m.AverageScore, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+               item.Caption = "Average";
+           });
+           groupItem.Items.AddEmptyItem();
+           groupItem.Items.Add(m => m.PrevInterviewScore, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+               item.Caption = "Prev Score";
+           });
+           groupItem.Items.Add(m => m.Contribution, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.FinalAverageScore, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+               item.Caption = "Total";
+           });
+           groupItem.Items.AddEmptyItem();
+           groupItem.Items.Add(m => m.Ranking, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.RankSelected, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.Assessment, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+
+           groupItem.Items.Add(m => m.ApprovalStatus, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.SelectionMethod, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+
+           groupItem.Items.Add(m => m.Selected).ClientVisible = false;
+           groupItem.Items.Add(m => m.Id).ClientVisible = false;
+           groupItem.Items.Add(m => m.InterviewID).ClientVisible = false;
+
+       }).GetHtml()
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                    <input type="submit" value="Deselect" class="editbtns" />
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+

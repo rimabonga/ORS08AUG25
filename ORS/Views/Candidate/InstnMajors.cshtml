@@ -1,0 +1,61 @@
+﻿@model IEnumerable<ORS.Models.InstnMajor>
+
+@{
+    ViewBag.Title = "Course Details";
+}
+
+<script type="text/javascript">
+    function InstnMajorsButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "EquivalentBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+</script>
+
+<div>
+
+    <h4>Course Details</h4>
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+    <p>
+
+        @Html.ActionLink("Back", "Edit", new { id = ViewBag.CandidateID }) |
+        @Html.ActionLink("Add Course", "AddInstnMajor", new { id = ViewBag.InstnID })
+    </p>
+
+
+
+    @Html.Action("gvInstnMajorsPartial", new { id = ViewBag.InstnID })
+
+</div>
+

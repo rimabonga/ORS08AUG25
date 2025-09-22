@@ -1,0 +1,72 @@
+﻿@model ORS.Models.RSAParamVM
+@{
+    ViewBag.Title = "RSA Paramaters";
+}
+
+<div class="pageTitles">
+    <h4>RSA Parameters</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home")
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.DevExpress().FormLayout(settings =>
+            {
+                settings.Name = "flRSAParams";
+
+                var groupItem = settings.Items.AddGroupItem(groupSettings =>
+                {
+                    groupSettings.Caption = "RSA Settings";
+                    groupSettings.ShowCaption = DefaultBoolean.True;
+                    groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+                    groupSettings.ColumnCount = 3;
+                });
+
+
+                groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+                groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+                groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+                groupItem.Items.Add(m => m.ApplySignatures).Caption = "Apply Signatures";
+                groupItem.Items.Add(m => m.ApplySignatureScope).Caption = "Apply Signature Scope";
+                groupItem.Items.Add(m => m.RSAKeysLocation).Caption = "RSA Keys Location";
+                groupItem.Items.Add(m => m.StoreRSAKeysOnDB).Caption = "Store RSA Keys On DB";
+
+
+
+            }).GetHtml()
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                    <input type="submit" value="Save" class="editbtns" />
+                </div>
+            </div>
+        </div>
+
+    }
+
+</div>
+

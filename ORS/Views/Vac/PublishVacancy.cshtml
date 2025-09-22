@@ -1,0 +1,152 @@
+﻿@model ORS.Models.VacPublishVM
+
+@{
+    ViewBag.Title = "Publish Vacancy";
+}
+
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Publish Vacancy</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back", "Details", new { id = Model.VacID })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flPublishVacancy";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Vacancy Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.VacRef, s =>
+    {
+        s.Caption = "Vacancy Ref";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+    });
+
+    groupItem.Items.Add(m => m.Description, s =>
+    {
+        s.Caption = "Description";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+    });
+
+
+    groupItem.Items.Add(m => m.PublishAction, s =>
+    {
+        s.Caption = "Action";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.HelpText = "Select one of the listed actions";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetPublishActions();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+    });
+
+    if (Model.PublishAction == "Publish")
+    {
+
+        groupItem.Items.Add(item =>
+        {
+            item.Caption = "Publish Date";
+            item.CaptionStyle.CssClass = "ctlCaption";
+
+            item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+            ((LabelSettings)item.NestedExtensionSettings).Text = Model.PublishDate.ToString("dd-MMM-yyyy");
+        });
+        groupItem.Items.Add(m => m.PublishDate).ClientVisible = false;
+    }
+
+    if (Model.PublishAction == "Future Publish")
+    {
+
+        groupItem.Items.Add(m => m.PublishDate, item =>
+        {
+            item.Caption = "Publish Date";
+            item.CaptionStyle.CssClass = "ctlCaption";
+        });
+    }
+
+    groupItem.Items.Add(m => m.ValidityPeriodLabel, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem.Items.Add(item =>
+    {
+        item.Caption = "Deadline";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        ((LabelSettings)item.NestedExtensionSettings).Text = Model.EndDate.ToString("dd-MMM-yyyy HH:mm");
+    });
+
+    groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+    groupItem.Items.Add(m => m.ValidityPeriod).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:100px; height:30px; ">
+            <input id="btnSubmit" style="visibility:hidden" type="submit" value="Save" class="editbtns" />
+
+        </div>
+        <div id="editButton" style="float:right;  width:100px; height:30px; ">
+            <button type="button" onclick="submitPage()" class="editbtns">Continue</button>
+        </div>
+    </div>
+    </div>
+}
+
+</div>
+
+

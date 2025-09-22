@@ -1,0 +1,38 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+
+@{
+    ViewBag.Title = "Copy Vacancy";
+}
+<div class="pageTitles">
+    <h4>Copy Vacancy</h4>
+</div>
+
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Back", "Details", "Vac", new { id = ViewBag.OldVacID }, new { }) |
+        @Html.ActionLink("Goto New Vacancy", "Edit", "Vac", new { id = ViewBag.VacID }, new { })
+    </p>
+</div>
+
+
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+    <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+    <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+

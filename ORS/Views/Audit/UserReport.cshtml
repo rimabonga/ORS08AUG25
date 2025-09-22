@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "User Account Listing";
+}
+
+
+<div class="pageTitles">
+    <h4>User Account Listing</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvRolesAndUsers";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.UsersReport())).GetHtml()

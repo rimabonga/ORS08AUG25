@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<menu>
+  <group Text="Vacancy Management">
+    <item Text="Vacancy Lists" NavigateUrl="/Vac/"/>
+    <item Text="Create a Vacancy" NavigateUrl="/Vac/Create" />
+    <item Text="View Vacancy Details" NavigateUrl="/Vac/Details/"/>
+    <item Text="Edit a Vacancy" NavigateUrl="/Vac/Edit/"/>
+    <item Text="Approve a New Vacancy" NavigateUrl="/Vac/VacancyApproval/"/>
+    <item Text="Cancel a Vacancy" NavigateUrl="/Vac/CancelVacancy/"/>
+    <item Text="Publish a Vacancy" NavigateUrl="/Vac/PublishVacancy/"/>
+    <item Text="Extend Vacancy Publication Period" NavigateUrl="/Vac/ExtendVacancy/"/>
+    <item Text="Withdraw a Vacancy" NavigateUrl="/Vac/WithdrawVacancy/"/>
+  </group>
+  <group Text="Candidates">
+    <item Text="Candidate Home" NavigateUrl="/Home/Index/" />
+    <item Text="Candidate Profile"  NavigateUrl="/Candidate/Create/" />
+    <item Text="Candidates" NavigateUrl="/Candidate/Index/" />
+    <item Text="Notifications" NavigateUrl="/Home/Notifications/" />
+    <item Text="Apply for Job" NavigateUrl="/Appn/ApplyForJob/" />
+    <item Text="My Applications" NavigateUrl="/Appn/MyAppn/" />
+  </group>
+  <group Text="Applications">
+    <item Text="Application Lists" NavigateUrl="/Appn/Index/"  />
+    <item Text="Shortlisting"  NavigateUrl="/Appn/Shortlisting/"  />
+    <item Text="Shortlisted"  NavigateUrl="/Appn/Shortlisted/"  />
+    <item Text="Send Notifications"  NavigateUrl="/Appn/SendNotifications/"  />
+  </group>
+  <group Text="Interview Plans">
+    <item Text="Interviews" NavigateUrl="/Interview/Index/"  />
+    <item Text="New Interview Plan"  NavigateUrl="/Interview/Create/"  />
+    <item Text="Edit Interview Plan"  NavigateUrl="/Interview/Edit/"  />
+    <item Text="Score Templates"  NavigateUrl="/Interview/ViewScoreTemplates/"  />
+    <item Text="Create Score Template"  NavigateUrl="/Interview/CreateScoreTemplate/"  />
+    <item Text="Create Aggreates"  NavigateUrl="/Interview/CreateAggregate/"  />
+    <item Text="View Scores"  NavigateUrl="/Interview/ViewScores/"  />
+  </group>
+  <group Text="Interview Schedules">
+    <item Text="Schedules" NavigateUrl="/InterviewSchedule/ViewSchedule/"  />
+    <item Text="New Interview Plan"  NavigateUrl="/Interview/Create/"  />
+    <item Text="Score Templates"  NavigateUrl="/Interview/ViewScoreTemplates/"  />
+    <item Text="Create Score Template"  NavigateUrl="/Interview/CreateScoreTemplate/"  />
+    <item Text="Initiate"  NavigateUrl="/InterviewSchedule/SelectPlan/Initiate"  />
+    <item Text="Create Aggregates"  NavigateUrl="/InterviewSchedule/SelectPlan/Aggregate"  />
+  </group>
+  <group Text="Interviewers">
+    <item Text="Interviewer List" NavigateUrl="/Interviewer/InterviewerList/"  />
+    <item Text="Add Interviewer"  NavigateUrl="/Interviewer/Create/"  />
+    <item Text="Interviewer Schedules"  NavigateUrl="/Interviewer/Schedules/"  />
+    <item Text="Scores"  NavigateUrl="/Interviewer/Scores/"  />
+  </group>
+  <group Text="System Administrator Responsibility">
+    <item Text="Functions"  NavigateUrl="/Authorzn/Functs/" />
+    <item Text="Menus"  NavigateUrl="/Authorzn/MenuListing/"  />
+    <item Text="Roles"  NavigateUrl="/Authorzn/RoleListing/"  />
+    <item Text="User Roles"  NavigateUrl="/Authorzn/UserRoles/"  />
+    <item Text="PHP" />
+  </group>
+</menu>

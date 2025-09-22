@@ -1,0 +1,119 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.SupplierVM
+
+@{
+    ViewBag.Title = "Create Supplier Contact";
+}
+ 
+<div class="pageTitles">
+    <h4>Create Supplier Contact</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back to List", "ContactList", new { id = Model.OrgID })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSupplier";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contact Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    settings.Items.Add(m => m.UserID, s =>
+    {
+
+        s.Caption = "User";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+    groupItem.Items.Add(m => m.ContactName, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.ContactAddress, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.ContactEmail, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.ContactDepartment, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.ContactDesignation, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.ContactPhone, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.Enabled, item => 
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+    });
+
+
+
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+
+</div>
+

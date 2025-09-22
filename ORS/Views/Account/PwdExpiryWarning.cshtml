@@ -1,0 +1,38 @@
+﻿@model ORS.Models.PasswordExpiryWarningModel
+@{
+    
+    ViewBag.Title = "Password Expiry";
+}
+
+<div>
+    
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="form-group">
+        
+        <div class="col-md-10">
+            <div class="checkbox">
+                <p>Your password will expire within @ViewBag.PasswordExpiryDays.  Please arrange to change it before the date of expiry! Do you want to change it now?  @Html.CheckBoxFor(model => model.ShouldChangePassword)</p>
+                
+                @Html.ValidationMessageFor(model => model.ShouldChangePassword, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    @Html.HiddenFor(model => model.ReturnPath)
+    
+
+
+    @*@Html.DevExpress().Button(b => {
+            b.Name = "Button";
+            b.Text = "Continue";
+            b.UseSubmitBehavior = true;
+        }).GetHtml()*@
+
+    <input type="submit" value="Continue" class="editbtns" />
+}

@@ -1,0 +1,344 @@
+﻿@model ORS.Models.CandidateVM
+@{
+    ViewBag.Title = "Edit";
+}
+
+<script type="text/javascript">
+    function EmplmtButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+       // if (e.buttonID === "DetailBtn") {
+            //var destUrl = url1 + "/" + memoID;
+       //     var destUrl = url + "/" + res3;
+
+       //     window.location.href = destUrl;
+       // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url2 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+
+    function InstnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "MajorBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+    function QualfnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        //var res3 = key;
+
+        // if (e.buttonID === "DetailBtn") {
+        //var destUrl = url1 + "/" + memoID;
+        //     var destUrl = url + "/" + res3;
+
+        //     window.location.href = destUrl;
+        // }
+
+
+        //if (e.buttonID === "EditBtn") {
+        //    var destUrl = url1 + "/" + res3;
+        //    window.location.href = destUrl;
+        //}
+        //else if (e.buttonID == "MajorBtn") {
+        //    var destUrl1 = url2 + "/" + res3;
+        //    window.location.href = destUrl1;
+        //}
+
+
+        //alert("Key Value is " + key);
+        
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+        
+    }
+
+    function CompetenceButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+
+<div>
+    @Html.ActionLink("Back to List", "Index") |
+    @Html.ActionLink("Portrait", "MyPortrait", "Candidate", new { id = ViewBag.CandidateID }, new { }) |
+    @Html.ActionLink("NID Front", "NIDFront", "Candidate", new { id = ViewBag.CandidateID }, new { }) |
+    @Html.ActionLink("NID Back", "NIDBack", "Candidate", new { id = ViewBag.CandidateID }, new { }) |
+    @Html.ActionLink("Birth Certificate", "BirthCertificate", "Candidate", new { id = ViewBag.CandidateID }, new { }) |
+    @Html.ActionLink("Delete Profile", "Delete", "Candidate", new { id = ViewBag.CandidateID }, new { })
+</div>
+
+        @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Edit Candidate</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCandidate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "General";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.CandidateID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CandidateID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+
+    groupItem.Items.Add(m => m.Gender, item =>
+    {
+        item.Caption = "Gender";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+    });
+
+    if (Model.BirthDate == null)
+    {
+        groupItem.Items.Add(m => m.BirthDate, item =>
+        {
+            item.Caption = "Birth Date";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.HelpText = "Please take care to enter a vaoid date of birth. This field once saved CANNOT be modified!";
+            item.Visible = true;
+            item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+            ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+            ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+            ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+        });
+    }
+    else
+    {
+        groupItem.Items.Add(m => m.BirthDateString, item =>
+        {
+            item.Caption = "Birth Date";
+            item.HelpText = "This field once saved CANNOT be modified! For any change contact the System Administrator with the relevant supporting documents.";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+            item.Visible = true;
+        });
+    }
+
+
+    groupItem.Items.Add(m => m.Surname, item =>
+    {
+        item.Caption = "Surname";
+    });
+    groupItem.Items.Add(m => m.FirstName, item =>
+    {
+        item.Caption = "First Name";
+    });
+    groupItem.Items.Add(m => m.MiddleName, item =>
+    {
+        item.Caption = "Middle Names";
+    });
+    //groupItem.Items.AddEmptyItem();
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contacts";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem2.Items.Add(m => m.Phone, item =>
+    {
+        item.Caption = "Phone Contact";
+    });
+
+
+
+    groupItem2.Items.Add(m => m.ResidentialAddress, item =>
+    {
+        item.Caption = "Residential Address";
+    });
+    groupItem2.Items.Add(m => m.PostalAddress, item =>
+    {
+        item.Caption = "Postal Address";
+    });
+    groupItem2.Items.Add(m => m.City, item =>
+    {
+        item.Caption = "City";
+    });
+    groupItem2.Items.Add(m => m.NationalID, item =>
+    {
+        item.Caption = "National ID";
+    });
+    groupItem2.Items.Add(m => m.PassportNo, item =>
+    {
+        item.Caption = "Passport No";
+    });
+    groupItem2.Items.Add(m => m.Nationality, item =>
+    {
+        item.Caption = "Nationality";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Nationality");
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+}).GetHtml()
+
+
+
+        <div id="buttonPanel" style="width:900px">
+            <table style="width:100%">
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                            <input type="submit" value="Save" class="editbtns" />
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+            
+
+        </div>
+
+
+
+    </div>
+}
+
+<h4>Institutions</h4>
+<div>
+    @Html.ActionLink("Add an Institution", "AddCandidateInstn", new { id = Model.CandidateID })
+</div>
+
+@Html.Action("gvInstnPartial")
+
+<h4>Qualifications</h4>
+<div>
+    @Html.ActionLink("Add a School Certificate", "AddCandidateQualfn", new { id = Model.CandidateID, level = "School Certificate" }) |
+    @Html.ActionLink("Diploma", "AddCandidateQualfn", new { id = Model.CandidateID, level = "Diploma" }) |
+    @Html.ActionLink("Bachelors", "AddCandidateQualfn", new { id = Model.CandidateID, level = "Bachelors Degree" }) |
+    @Html.ActionLink("Masters", "AddCandidateQualfn", new { id = Model.CandidateID, level = "Masters Degree" }) |
+    @Html.ActionLink("Ph D", "AddCandidateQualfn", new { id = Model.CandidateID, level = "PhD" }) |
+    @Html.ActionLink("Profession Certificate", "AddCandidateQualfn", new { id = Model.CandidateID, level = "Professional Certificate" })
+</div>
+
+@Html.Action("gvQualfnPartial", new { id = Model.CandidateID })
+
+<h4>Publications</h4>
+<div>
+    @Html.ActionLink("Add a Publication", "AddCandidatePublication", new { id = Model.CandidateID })
+</div>
+
+
+@Html.Action("gvPublicationPartial", new { id = Model.CandidateID })
+
+<h4>Employment History</h4>
+<div>
+    @Html.ActionLink("Add an Employer ", "AddCandidateEmplmt", new { id = Model.CandidateID }) |
+</div>
+
+
+@Html.Action("gvEmplmtPartial", new { id = Model.CandidateID })
+
+<h4>Referees</h4>
+<div>
+    @Html.ActionLink("Add a Referee ", "AddCandidateReferee", new { id = Model.CandidateID })
+</div>
+
+@Html.Action("gvRefereePartial", new { id = Model.CandidateID })
+
+
+<div>
+    @Html.ActionLink("Addional Information","EditCandidateAddInfo",new {id = Model.CandidateID})
+</div>
+
+<h4>Competences</h4>
+<div>
+    @Html.ActionLink("Add a Competence","AddCandidateCompetence",new {id = Model.CandidateID})
+</div>
+
+
+@Html.Action("gvCompetencePartial", new { id = Model.CandidateID })
+
+
+

@@ -1,0 +1,80 @@
+﻿@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvEquivalentList";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvEquivalentListPartial" };
+
+        
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "Id";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Approve"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+        /*
+       GridViewCommandColumnCustomButton invitationBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "InvitationBtn",
+           Text = "Invitations"
+       };
+       settings.CommandColumn.CustomButtons.Add(invitationBtn);
+
+       GridViewCommandColumnCustomButton interviewerBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "InterviewerBtn",
+           Text = "Interviewers"
+       };
+       settings.CommandColumn.CustomButtons.Add(interviewerBtn);
+
+       GridViewCommandColumnCustomButton scoresheetBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "ScoresheetBtn",
+           Text = "Score Sheets"
+       };
+       settings.CommandColumn.CustomButtons.Add(scoresheetBtn);
+        string.Format("function(s, e) {{ SurveyQuestionButtonClick(s, e, '{0};{1};{2};{3}'); }}", Url.Action("Edit", "Interview"), Url.Action("ViewSchedule", "InterviewSchedule"), Url.Action("InterviewerList", "Interviewer"), Url.Action("CreateAssessmentSheet", "InterviewSchedule"));
+*/
+        settings.ClientSideEvents.CustomButtonClick =
+       string.Format("function(s, e) {{ EquivalentListButtonClick(s, e, '{0}'); }}", Url.Action("ApproveEquivalent", "Candidate"));
+
+
+        settings.Columns.Add("Item").Caption = "Course";
+        settings.Columns.Add("ItemEquivalent").Caption = "Proposed Equivalent";
+        //settings.Columns.Add("AcademicLevel");
+        var col2 = settings.Columns.Add("AcademicLevel", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties2 = col2.PropertiesEdit as ComboBoxProperties;
+        cmbProperties2.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+        cmbProperties2.TextField = "Description";
+        cmbProperties2.ValueField = "Code";
+        cmbProperties2.ValueType = typeof(string);
+        settings.Columns.Add("Justification");
+        settings.Columns.Add("Status");
+        settings.Columns.Add("Approved");
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

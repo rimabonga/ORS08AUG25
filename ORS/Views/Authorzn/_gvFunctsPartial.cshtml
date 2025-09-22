@@ -1,0 +1,66 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvFuncts";
+        settings.CallbackRouteValues = new { Controller = "Authorzn", Action = "gvFunctsPartial" };
+
+        settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctsPartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctsPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Authorzn", Action = "gvFunctsPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "FunctID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(detailBtn);
+
+
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ FunctButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditFunct", "Authorzn"), Url.Action("FunctDetail", "Authorzn"));
+
+
+
+        settings.Columns.Add("FunctID");
+        settings.Columns.Add("ControllerName");
+        settings.Columns.Add("ActionName");
+        settings.Columns.Add("FunctCode");
+        settings.Columns.Add("FunctName");
+        settings.Columns.Add("Description");
+        settings.Columns.Add("Argument");
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

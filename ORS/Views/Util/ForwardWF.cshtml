@@ -1,0 +1,93 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.WFVM
+
+@{
+    ViewBag.Title = "Forward Workflow";
+}
+
+
+<div class="pageTitles">
+    <h4>Forward Workflow</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "ViewWFDetails", "Util", new { id = Model.WFID })
+    </p>
+</div>
+<div class="messagePanel" >
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessrMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+</div>
+
+<div class="formBody">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flRecallWF";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Workflow Comment";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.WFID).ClientVisible = false;
+    groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.WFComment, s =>
+    {
+        s.Caption = "Comment to Next Approver";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.ColumnSpan = 2;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        s.NestedExtensionSettings.Height = Unit.Pixel(150);
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)s.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)s.NestedExtensionSettings).Properties.Columns = 65;
+    });
+
+}).GetHtml()
+
+
+<div id="editButton" class="button-right">
+    <input type="submit" id="submitBtn" value="Forward" class="editbtns" />
+</div>
+
+</div>
+}
+</div>
+
+
+

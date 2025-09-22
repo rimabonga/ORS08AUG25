@@ -1,0 +1,133 @@
+﻿@model ORS.Models.QualfnVM
+
+@{
+    ViewBag.Title = "Add Qualification";
+}
+
+    <h4>School Certificate</h4>
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddSchoolCertificate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "School Certificate Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.ViewPage).ClientVisible = false;
+    groupItem.Items.Add(m => m.CandidateID, s =>
+    {
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CandidateID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.Add(m => m.AcademicLevel, s =>
+    {
+        s.ClientVisible = false;
+        s.Caption = "Academic Level";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        //((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListString(Model.AcademicLevel);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("AcademicLevels", Model.AcademicLevel);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+
+    groupItem.Items.Add(m => m.AwardInstn, s =>
+    {
+        s.Caption = "Awarding Authority";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem.Items.Add(m => m.Instn, s =>
+    {
+        s.Caption = "Examining Institution";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Secondary School", 1);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem.Items.Add(m => m.Course, s =>
+    {
+        s.Caption = "Name of Certificate";
+        //s.HelpText = "Select the course from the list. If course is not listed enter it in Other Course field, save and try again";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+    groupItem.Items.Add(m => m.Award, s =>
+    {
+        s.Caption = "Grade";
+        //s.HelpText = "Enter the class of certificate awarded";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes("Certificate");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+    groupItem.Items.Add(m => m.GPA, item =>
+    {
+        item.Caption = "Score";
+    });
+
+    groupItem.Items.Add(m => m.AwardDate, item =>
+    {
+        item.Caption = "Date of Award";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back", "Edit","Candidate", new {id = Model.CandidateID }, new { @class = "navbtn" })
+        </div>
+    </div>
+
+
+
+</div>
+}
+

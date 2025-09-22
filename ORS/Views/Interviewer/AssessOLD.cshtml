@@ -1,0 +1,323 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ScoreSheetVM
+
+@{
+    ViewBag.Title = "Assessment";
+}
+
+<h4>Assessment</h4>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+        if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAssess";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Assessment";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.SheetID, s =>
+    {
+        s.ClientVisible = false;
+        s.Width = Unit.Percentage(70);
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.SheetID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+
+    groupItem.Items.Add(m => m.InterviewerID, s =>
+    {
+        s.Width = Unit.Percentage(70);
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.InterviewerID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+
+    groupItem.Items.Add(m => m.ScheduleID, s =>
+    {
+        s.Width = Unit.Percentage(70);
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.ScheduleID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+    //groupItem.Items.AddEmptyItem();
+
+    //Section A
+
+    if (Model.ShowSectionA)
+    {
+        var groupItemA = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section A";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemA.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemA.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemA.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemA.Items.Add(m => m.SectionADesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemA.Items.Add(m => m.SectionAMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemA.Items.Add(m => m.SectionAScore).Caption = "Score";
+
+        
+
+
+    }
+
+
+    //section B
+    if (Model.ShowSectionB)
+    {
+        var groupItemB = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section B";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+
+        });
+
+        groupItemB.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemB.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemB.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemB.Items.Add(m => m.SectionBDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemB.Items.Add(m => m.SectionBMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemB.Items.Add(m => m.SectionBScore).Caption = "Score";
+    }
+
+
+    //section C
+    if (Model.ShowSectionC)
+    {
+        var groupItemC = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section C";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemC.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemC.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemC.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemC.Items.Add(m => m.SectionCDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemC.Items.Add(m => m.SectionCMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemC.Items.Add(m => m.SectionCScore).Caption = "Score";
+    }
+
+
+    //Section D
+    if (Model.ShowSectionD)
+    {
+        var groupItemD = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section D";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemD.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemD.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemD.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemD.Items.Add(m => m.SectionDDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemD.Items.Add(m => m.SectionDMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemD.Items.Add(m => m.SectionDScore).Caption = "Score";
+    }
+
+    //Section E
+    if (Model.ShowSectionE)
+    {
+        var groupItemE = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section E";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemE.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemE.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemE.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemE.Items.Add(m => m.SectionEDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemE.Items.Add(m => m.SectionEMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemE.Items.Add(m => m.SectionEScore).Caption = "Score";
+    }
+
+    //Section F
+    if (Model.ShowSectionF)
+    {
+        var groupItemF = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section F";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemF.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemF.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+        groupItemF.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemF.Items.Add(m => m.SectionFDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemF.Items.Add(m => m.SectionFMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemF.Items.Add(m => m.SectionFScore).Caption = "Score";
+    }
+
+    //Section G
+    if (Model.ShowSectionG)
+    {
+        var groupItemG = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Section G";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItemG.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItemG.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItemG.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItemG.Items.Add(m => m.SectionGDesc, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Description";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+
+        groupItemG.Items.Add(m => m.SectionGMax, s =>
+        {
+            s.Width = Unit.Percentage(70);
+            s.Caption = "Maximum Score";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        });
+        groupItemG.Items.Add(m => m.SectionGScore).Caption = "Score";
+    }
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back", "MySchedules", new { }, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}

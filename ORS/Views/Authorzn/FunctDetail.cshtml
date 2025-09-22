@@ -1,0 +1,77 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.wzFunctVM
+
+@{
+    ViewBag.Title = "Function Details";
+}
+<div class="pageTitles">
+    <h4>Function Details</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Back to List", "Functs", new { }, new { })
+    </p>
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flDetailFunct";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.FunctID);
+
+    groupItem.Items.Add(m => m.ControllerName);
+
+    groupItem.Items.Add(m => m.ActionName);
+
+    groupItem.Items.Add(m => m.FunctName);
+
+    groupItem.Items.Add(m => m.Description);
+    groupItem.Items.Add(m => m.Argument);
+    groupItem.Items.Add(m => m.Tooltip);
+
+
+
+
+}).GetHtml()
+
+</div>
+}
+
+</div>
+
+<div class="formBody">
+    @Html.Action("gvFunctMenuPartial", new { id = ViewBag.FunctID })
+</div>
+
+

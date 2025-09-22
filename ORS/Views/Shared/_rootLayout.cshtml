@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>@ViewBag.Title</title>
+
+    <style>
+        .pageHeader {
+            display: block;
+            width: 100%;
+            height: 10%;
+            min-height: 10px;
+        }
+
+        .buttonHorizontalPanel {
+            display: block;
+            width: 80%;
+            height: 50px;
+            margin-top: 5px;
+            margin-left: 0px;
+        }
+
+        .button-right {
+            float: right;
+            width: 100px;
+            height: 30px;
+        }
+
+        .button-left {
+            margin-left: 30px;
+            width: 100px;
+            height: 30px;
+        }
+
+        .pageTitles {
+            display: block;
+            width: 100%;
+            min-height: 10px;
+            line-height: inherit;
+            text-align: center;
+            line-height: inherit;
+            vertical-align: middle;
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        .linkPanel {
+            display: block;
+            margin-left: 30px;
+            margin-top: 2px;
+            margin-bottom: 2px;
+            padding-top: 0px;
+            padding-bottom: 0px;
+        }
+
+        .messagePanel {
+            margin-left: 30px;
+            margin-top: 2px;
+            margin-bottom: 2px;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            padding-left: 50px;
+        }
+
+        .formBody {
+            width: 90%;
+            margin-left: 50px;
+            margin-top: 10px;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            overflow: auto;
+            min-height: 50%;
+        }
+
+        .instructions {
+            width: 30%;
+            height: 50px;
+            min-height: 20px;
+            border-radius: 8px;
+            color: maroon;
+            background-color: #cec5c5;
+            display: block;
+            text-align: center;
+            line-height: inherit;
+            vertical-align: middle;
+            padding: 3px 20px;
+            margin: auto;
+        }
+
+        a.navbtn:link, a.navbtn:visited {
+            background-color: ButtonShadow;
+            color: black;
+            padding: 9px 5px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            border-style: outset;
+            border-width: thin;
+            border-color: lightgray;
+            width: 100px;
+            min-width: 75px;
+        }
+
+        a.navbtn1:link, a.navbtn:visited {
+            background-color: ButtonShadow;
+            color: black;
+            padding: 9px 5px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            border-style: outset;
+            border-width: thin;
+            border-color: lightgray;
+            width: 120px;
+        }
+
+        .editbtns {
+            background-color: ButtonShadow;
+            color: black;
+            padding: 9px 5px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            border-style: outset;
+            border-width: thin;
+            border-color: lightgray;
+            width: 75px;
+            height: 38px;
+        }
+
+        .btnStyle {
+            float: left;
+            padding: 9px 5px;
+            width: 75px;
+        }
+
+        .buttonPanel {
+            width: 60%;
+            min-width: 400px;
+            padding: 4px 7px 2px 4px;
+            height: 40px;
+        }
+
+        .ctlCaption {
+            color: maroon;
+            font-weight: bold;
+        }
+
+        .lblText {
+            color: blue;
+        }
+    </style>
+
+    <script>
+        setInterval(function () {
+            fetch('/Session/CheckLogout')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.shouldLogout) {
+                        window.location.href = '/Account/LogOff';
+                    }
+                });
+        }, 60000); // Poll every 10 seconds
+
+    </script>
+
+    @Html.DevExpress().GetStyleSheets(
+            new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout, Theme = "DevEx" },
+            new StyleSheet { ExtensionSuite = ExtensionSuite.TreeList, Theme = "DevEx" },
+            new StyleSheet { ExtensionSuite = ExtensionSuite.GridView, Theme = "DevEx" },
+            new StyleSheet { ExtensionSuite = ExtensionSuite.CardView, Theme = "DevEx" },
+            new StyleSheet { ExtensionSuite = ExtensionSuite.Editors, Theme = "DevEx" },
+            new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+        )
+    @Html.DevExpress().GetScripts(
+            new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+            new Script { ExtensionSuite = ExtensionSuite.TreeList },
+            new Script { ExtensionSuite = ExtensionSuite.GridView },
+            new Script { ExtensionSuite = ExtensionSuite.CardView },
+            new Script { ExtensionSuite = ExtensionSuite.Editors },
+            new Script { ExtensionSuite = ExtensionSuite.Report }
+        )
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    @Html.DevExpress().Splitter(settings => {
+        settings.Name = "MainSplitter";
+        settings.AllowResize = false;
+        settings.Orientation = System.Web.UI.WebControls.Orientation.Vertical;
+        settings.FullscreenMode = true;
+        settings.SeparatorVisible = false;
+        settings.Styles.Pane.Border.BorderWidth = System.Web.UI.WebControls.Unit.Pixel(0);
+        settings.Styles.Pane.Paddings.Padding = System.Web.UI.WebControls.Unit.Pixel(0);
+
+        settings.Panes.Add(pane => {
+            pane.Name = "Header";
+            pane.AutoHeight = true;
+            pane.PaneStyle.BorderBottom.BorderWidth = System.Web.UI.WebControls.Unit.Pixel(1);
+            pane.PaneStyle.CssClass = "headerPane";
+            pane.SetContent(() => {
+                Html.RenderPartial("HeaderPartialView");
+            });
+        });
+
+        settings.Panes.Add(pane => {
+            pane.Name = "Content";
+            pane.PaneStyle.CssClass = "mainContentPane";
+            pane.MinSize = System.Web.UI.WebControls.Unit.Pixel(375);
+            pane.PaneStyle.BackColor = System.Drawing.Color.White;
+            pane.PaneStyle.BorderBottom.BorderWidth = System.Web.UI.WebControls.Unit.Pixel(1);
+            pane.ScrollBars = ScrollBars.Vertical;
+            pane.SetContent(RenderBody().ToHtmlString());
+        });
+
+        settings.Panes.Add(pane => {
+            pane.Name = "Footer";
+            pane.Size = System.Web.UI.WebControls.Unit.Pixel(65);
+            pane.PaneStyle.CssClass = "footerPane";
+            pane.SetContent(() => {
+                Html.RenderPartial("FooterPartialView");
+            });
+        });
+    }).GetHtml()
+</body>
+</html>

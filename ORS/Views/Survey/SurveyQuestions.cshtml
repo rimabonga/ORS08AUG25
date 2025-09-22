@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ORS.Models.Survey>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script type="text/javascript">
+    function SurveyQuestionButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+
+        /*
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        */
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Survey Questions</h4>
+</div>
+
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") | @Html.ActionLink("Surveys", "Index", "Survey") | @Html.ActionLink("Add Question", "CreateQuestion")
+</div>
+
+
+@Html.Action("gvSurveyQuestionPartial", "Survey")

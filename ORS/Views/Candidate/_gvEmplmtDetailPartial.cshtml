@@ -1,0 +1,65 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvEmplmtDetail";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvEmplmtDetailPartial" };
+
+        //settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Candidate", Action = "gvEmplmtDetailPartialAddNew" };
+        //settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Candidate", Action = "gvEmplmtDetailPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Candidate", Action = "gvEmplmtDetailPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "DetailID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        //settings.Columns.Add("EmplmtID").Caption = "ID";
+        settings.Columns.Add("Job");
+        settings.Columns.Add("Position");
+        //settings.Columns.Add("Responsibilities");
+
+        var col1 = settings.Columns.Add("EmplmtStartDate", MVCxGridViewColumnType.DateEdit);
+        col1.Caption = "Start Date";
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        //settings.Columns.Add("EmplmtEndDate").Caption = "End Date";
+
+        var col2 = settings.Columns.Add("EmplmtEndDate", MVCxGridViewColumnType.DateEdit);
+        col2.Caption = "End Date";
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties2.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        var col3 = settings.Columns.Add("Responsibilities", MVCxGridViewColumnType.Memo);
+        var dtProperties3 = col3.PropertiesEdit as MemoProperties;
+        dtProperties3.Rows = 3;
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ EmplmtDetailButtonClick(s, e, '{0}'); }}", Url.Action("EditEmplmtDetail", "Candidate"));
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

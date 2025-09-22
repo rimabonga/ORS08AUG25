@@ -1,0 +1,82 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.Notification>
+
+@{
+    ViewBag.Title = "Notifications";
+}
+
+<script type="text/javascript">function OnGetValues(values) {
+        var userSelect = "";
+        for (var i in values) {
+            userSelect = userSelect + values[i] + ";";
+
+        }
+
+        //The "PerformCallback" method passes the string with the selected values
+        //to a server as a Request.Params["selectedValues"] item
+        cvJobs.PerformCallback({ selectedValues: userSelect });
+    }
+
+    function NotificationButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+
+
+        var res3 = key;
+        /*
+        if (e.buttonID === "ArchiveBtn") {
+             var destUrl = url + "/" + res3;
+             window.location.href = destUrl;
+         }
+         */
+
+        if (e.buttonID === "ArchiveBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl2 = url2 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+        else if (e.buttonID == "RecallBtn") {
+            var destUrl3 = url3 + "/" + res3;
+            window.location.href = destUrl3;
+        }
+
+    }</script>
+<div class="pageTitles">
+    <h4>Notifications</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("New Notification","Create","Notification")
+    </p>
+    @if ((bool)ViewBag.IsAdmin)
+    {
+        <p>
+            | @Html.ActionLink("New Notification", "Create", "Notification")
+        </p>
+
+    }
+</div>
+
+
+
+
+<div class="formBody">
+    @Html.Action("gvNotificationPartial")
+</div>
+
+

@@ -1,0 +1,117 @@
+﻿@model ORS.Models.VacProfQualfnVM
+
+@{
+    ViewBag.Title = "Add Vacancy Professional Qualifications";
+}
+
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Add Vacancy Professional Qualifications</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Vacancy Details", "Details", new { id = Model.VacID }) |
+        @Html.ActionLink("Add Professional Course", "CreateACode", "Admin", new { id = "Professional Courses", returnUrl = Request.Url }, new { })
+
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddVacProfQualfn";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.ProfessionalCourse, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Professional Courses");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+    });
+
+    if (Model.ProfessionalCourse == "New Course")
+    {
+        groupItem.Items.Add(m => m.NewCourse, s =>
+        {
+            s.Caption = "New Course";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Enter new course. It will be added to the list of courses";
+            s.ColumnSpan = 2;
+            s.NestedExtensionSettings.Width = Unit.Percentage(100);
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+            ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "refreshPage";
+        });
+    }
+
+    groupItem.Items.Add(m => m.Priority, s =>
+    {
+        s.Caption = "Priority";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetPriorities();
+    });
+    groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+
+}).GetHtml()
+
+  
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Save" class="editbtns" />
+            <button type="button" onclick="submitPage()" class="editbtns">Save</button>
+        </div>
+    </div>
+</div>
+}
+
+</div>
+

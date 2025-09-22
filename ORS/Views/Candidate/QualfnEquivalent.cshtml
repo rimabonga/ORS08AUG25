@@ -1,0 +1,10 @@
+@{
+    ViewBag.Title = "Equivalent";
+}
+
+<p>
+    @Html.ActionLink("Home","Index","Home") |
+    @Html.ActionLink("Candidate Profile","Edit", new { id = ViewBag.CandidateID})
+</p>
+
+<b>@ViewBag.ProcessMessage</b>

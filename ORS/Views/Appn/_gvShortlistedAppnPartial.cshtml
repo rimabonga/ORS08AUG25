@@ -1,0 +1,100 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvShortlistedAppn";
+        settings.CallbackRouteValues = new { Controller = "Appn", Action = "gvShortlistedAppnPartial" };
+
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        //settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+        settings.CommandColumn.SelectAllCheckboxMode = ViewBag.SelectAllCheckBoxMode;
+
+        settings.KeyFieldName = "AppnID";
+
+        settings.SettingsPager.Visible = true;
+        settings.SettingsPager.PageSize = 3;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowDragDrop = false;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+
+        //settings.Columns.Add("AppnID");
+        //settings.Columns.Add("VacID").Caption = "Vac ID";
+        settings.Columns.Add("VacRef").Caption = "Reference";
+        settings.Columns.Add("Description");
+        settings.Columns.Add("Surname");
+        settings.Columns.Add("FirstName").Caption = "First Name";
+        //settings.Columns.Add("BirthDate").Caption = "DOB";
+        //settings.Columns.Add("BirthDate");
+
+        var col1 = settings.Columns.Add("BirthDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+        settings.Columns.Add("SumOfExperience").Caption = "Experience";
+        settings.Columns.Add("Age");
+        //settings.Columns.Add("QualfnList").Caption = "Qualifications";
+
+        //var col2 = settings.Columns.Add("TSelected", MVCxGridViewColumnType.CheckBox);
+        //col2.Caption = "Shortlist";
+        //var dtProperties2 = col2.PropertiesEdit as CheckBoxProperties;
+
+        //var col3 = settings.Columns.Add("FSelected", MVCxGridViewColumnType.CheckBox);
+        //col3.Caption = "Final Shortlist";
+        //var dtProperties3 = col3.PropertiesEdit as CheckBoxProperties;
+
+        settings.CustomJSProperties = (s, e) =>
+        {
+            var lgrid = s as MVCxGridView;
+            e.Properties["cpVisibleRowCount"] = lgrid.VisibleRowCount;
+            e.Properties["cpFilteredRowCountWithoutPage"] = GetFilteredRowCountWithoutPage(lgrid);
+        };
+
+
+        settings.ClientSideEvents.Init = "OnInit";
+        settings.ClientSideEvents.SelectionChanged = "OnSelectionChanged";
+        
+        settings.ClientSideEvents.BeginCallback = "OnBeginCallback";
+        settings.ClientSideEvents.EndCallback = "OnEndCallback";
+
+
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+
+
+
+@functions {
+    int GetFilteredRowCountWithoutPage(MVCxGridView lgrid)
+    {
+        int selectedRowsOnPage = 0;
+        foreach (var key in lgrid.GetCurrentPageRowValues("AppnID"))
+        {
+            if (lgrid.Selection.IsRowSelectedByKey(key))
+                selectedRowsOnPage++;
+        }
+        return lgrid.Selection.FilteredCount - selectedRowsOnPage;
+    }
+}

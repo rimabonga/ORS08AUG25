@@ -1,0 +1,100 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvSchedule";
+        settings.CallbackRouteValues = new { Controller = "InterviewSchedule", Action = "gvSchedulePartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "InterviewSchedule", Action = "gvSchedulePartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "ScheduleID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+
+        var col1 = settings.Columns.Add("InterviewID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetInterviews();
+        cmbProperties1.TextField = "Description";
+        cmbProperties1.ValueField = "InterviewID";
+        cmbProperties1.ValueType = typeof(int);
+
+        var col4 = settings.Columns.Add("AppnID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties4 = col4.PropertiesEdit as ComboBoxProperties;
+        cmbProperties4.DataSource = ORS.Models.ORSDataProvider.GetAllAppns();
+        cmbProperties4.TextField = "Description";
+        cmbProperties4.ValueField = "AppnID";
+        cmbProperties4.ValueType = typeof(int);
+
+        var col5 = settings.Columns.Add("CandidateID", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties5 = col5.PropertiesEdit as ComboBoxProperties;
+        cmbProperties5.DataSource = ORS.Models.ORSDataProvider.GetCandidates();
+        cmbProperties5.TextField = "Name";
+        cmbProperties5.ValueField = "CandidateID";
+        cmbProperties5.ValueType = typeof(int);
+
+
+        var col2 = settings.Columns.Add("InterviewDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties2.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+
+        var col3 = settings.Columns.Add("StartTime", MVCxGridViewColumnType.TimeEdit);
+        var dtProperties3 = col3.PropertiesEdit as TimeEditProperties;
+        dtProperties3.DisplayFormatString = "{0 : hh:mm}";
+
+        settings.Columns.Add("Duration");
+        settings.Columns.Add("Venue");
+        settings.Columns.Add("Status");
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        
+        GridViewCommandColumnCustomButton initiateBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "InitiateBtn",
+            Text = "Initiate"
+        };
+        settings.CommandColumn.CustomButtons.Add(initiateBtn);
+
+        GridViewCommandColumnCustomButton inviteBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "InviteBtn",
+            Text = "Invite"
+        };
+        settings.CommandColumn.CustomButtons.Add(inviteBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        //string.Format("function(s, e) {{ ScheduleButtonClick(s, e, '{0}'); }}", Url.Action("Edit", "InterviewSchedule"));
+        string.Format("function(s, e) {{ ScheduleButtonClick(s, e, '{0};{1};{2}'); }}", Url.Action("Edit", "InterviewSchedule"), Url.Action("Initiate", "InterviewSchedule"), Url.Action("Invite", "InterviewSchedule"));
+
+
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

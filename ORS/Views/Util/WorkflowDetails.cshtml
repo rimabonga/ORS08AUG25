@@ -1,0 +1,40 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Workflow Details";
+}
+
+<div class="pageTitles">
+    <h4>Workflow Details</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home","Index", "Home") | 
+        @Html.ActionLink("Back","Workflows","Util")
+    </p>
+</div>
+<hr />
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @Html.Action("gvWFDetailPartial", new { id = ViewBag.WFID })
+
+</div>
+
+

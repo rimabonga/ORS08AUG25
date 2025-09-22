@@ -1,0 +1,110 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.EquivalentVM
+
+<script type="text/javascript">
+    function SubmitForm() {
+        //alert("Submit");
+        SubmitEquivalent.SetValue("1");
+        document.getElementById("submitBtn").click();
+    }
+
+    function SaveForm() {
+        //alert("Save");
+        SubmitEquivalent.SetValue("0");
+        document.getElementById("submitBtn").click();
+    }
+</script>
+@{
+    ViewBag.Title = "Edit Course Equivalent";
+}
+
+<div class="pageTitles">
+    <h4>Edit Course Equivalent</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Home", "Index") |
+    @Html.ActionLink("Back", "Equivalents", new { id = Model.MajorID})
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flProposeCourseEquivalent";
+    settings.Width = Unit.Percentage(100);
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.ItemEquivalent, s =>
+    {
+        s.ColumnSpan = 3;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+    });
+    groupItem.Items.Add(m => m.Justification, s =>
+    {
+        s.ColumnSpan = 3;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+
+    });
+
+    groupItem.Items.Add(m => m.SubmitEquivalent).ClientVisible = false;
+    groupItem.Items.Add(m => m.EID).ClientVisible = false;
+    groupItem.Items.Add(m => m.ItemType).ClientVisible = false;
+    groupItem.Items.Add(m => m.MajorID).ClientVisible = false;
+
+    groupItem.Items.Add(m => m.ItemDescription).ClientVisible = false;
+    groupItem.Items.Add(m => m.AcademicLevel).ClientVisible = false;
+    groupItem.Items.Add(m => m.ProposedBy).ClientVisible = false;
+
+
+}).GetHtml()
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:400px; height:50px; ">
+        <input id="submitBtn" style="visibility:hidden" type="submit" value="Save" class="editbtns" />
+        <button id="saveOn" type="button" style="width:100px; height:20px;" onclick="SaveForm()">Save Set </button>
+        <button id="submitOn" type="button" style="width:100px; height:20px;" onclick="SubmitForm()">Submit Set</button>
+    </div>
+
+</div>
+</div>
+}
+
+</div>
+

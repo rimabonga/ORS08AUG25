@@ -1,0 +1,70 @@
+﻿@model ORS.Models.OtherParamVM
+@{
+    ViewBag.Title = "Other Paramaters";
+}
+<div class="pageTitles">
+    <h4>Other Parameters</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home")
+
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flOtherParams";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Other Settings";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.EmailDomain).Caption = "Email Domain";
+    groupItem.Items.Add(m => m.ExceptionFunctionCall).Caption = "Exception Function Call";
+    groupItem.Items.Add(m => m.MainFunctionCall).Caption = "Main Function Call";
+    groupItem.Items.Add(m => m.SelectRoleCall).Caption = "Select Role Call";
+    groupItem.Items.Add(m => m.ShutDownMessage).Caption = "Shut Down Message";
+    groupItem.Items.Add(m => m.ShutDownTime).Caption = "Shut Down Time";
+
+
+
+}).GetHtml()
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        <input type="submit" value="Save" class="editbtns" />
+    </div>
+</div>
+</div>
+
+}
+
+</div>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ORS.Models.Offer>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script type="text/javascript">
+    function OfferButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert(key);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl2 = url2 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+        else if (e.buttonID == "ResponseDetailBtn") {
+            var destUrl3 = url3 + "/" + res3;
+            window.location.href = destUrl3
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>List of Offers</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home","Index","Home") |
+        @Html.ActionLink("Create Offer", "Create")
+    </p>
+</div>
+
+
+<div class="formBody">
+    @Html.Action("gvOfferPartial")
+</div>
+
+

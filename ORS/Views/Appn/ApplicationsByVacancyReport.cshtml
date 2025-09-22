@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Applications By Vacancy Report";
+}
+
+
+<div class="pageTitles">
+    <h4>Applications By Vacancy Report</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvApplicationsByVacancy";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.Reports.ApplicationsByVacancy())).GetHtml()

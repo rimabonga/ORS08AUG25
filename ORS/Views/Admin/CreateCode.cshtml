@@ -1,0 +1,71 @@
+﻿@model ORS.Models.ListOfValueVM
+@{
+    ViewBag.Title = "Create Code";
+}
+<div class="pageTitles">
+    <h4>Create Code</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home","Index","Home") |
+    @Html.ActionLink("Back","CodeType")
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCreateCode";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+
+    groupItem.Items.Add(m => m.Id).ClientVisible = false;
+    groupItem.Items.Add(m => m.LOVType).ClientVisible = false;
+    groupItem.Items.Add(m => m.LOVCode).Caption = "Code";
+    groupItem.Items.Add(m => m.LOVDescription).Caption = "Description";
+    groupItem.Items.Add(m => m.LOVDetail1).Caption = "Detail 1";
+    groupItem.Items.Add(m => m.LOVDetail2).Caption = "Detail 2";
+    groupItem.Items.Add(m => m.LOVDetail3).Caption = "Detail 3";
+    groupItem.Items.Add(m => m.LOVDetail4).Caption = "Detail 4";
+    groupItem.Items.Add(m => m.SystemDefined).Caption = "System Defined";
+
+
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+
+}
+
+</div>

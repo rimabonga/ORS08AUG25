@@ -1,0 +1,1089 @@
+﻿@model ORS.Models.InstnQualfnVM
+
+@{
+    ViewBag.Title = "Add Qualification";
+}
+
+<script type="text/javascript">
+    function submitForm() {
+        document.getElementById("btnSubmit").click();
+    }
+    function SaveData() {
+        //alert("Save");
+        SaveForm.SetValue(1);
+        //alert("Set value");
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Add Qualification</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Candidate Profile", "Edit", new { id = Model.CandidateID }) 
+    </p>
+</div>
+
+<div id="messagePanel">
+    <p style="color:maroon;font-weight:bold;padding-left:50px;padding-right:100px;">Caution: Please enter the course name <em>EXACTLY</em> as it appears on your academic papers. Changing the name of the course and/or misspelling it may disadvantage your application for a job!</p>
+    <p style="padding-left: 50px; padding-right: 100px;">
+        @if (!(bool)ViewBag.ProcessResult)
+        {
+            <b style="color:red">Note: @ViewBag.ErrorMessage</b>
+        }
+        else
+        {
+            <b style="color:green">@ViewBag.ErrorMessage</b>
+        }
+    </p>
+
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddInstnMajor";
+
+    var groupItem0 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Course Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+
+    });
+
+    groupItem0.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem0.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem0.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem0.Items.Add(m => m.AcademicLevel, s =>
+    {
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+    });
+
+
+    groupItem0.Items.Add(m => m.StartDate, item =>
+    {
+        item.Caption = "Start Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem0.Items.Add(m => m.EndDate, item =>
+    {
+        item.Caption = "End Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem0.Items.Add(m => m.InstnID).ClientVisible = false;
+    groupItem0.Items.Add(m => m.AddQualificationLine).ClientVisible = false;
+    groupItem0.Items.Add(m => m.Major).ClientVisible = false;
+    groupItem0.Items.Add(m => m.FinalScore).ClientVisible = false;
+    groupItem0.Items.Add(m => m.CandidateID).ClientVisible = false;
+    //groupItem0.Items.Add(m => m.OtherAwardEquivalent).ClientVisible = false;
+    groupItem0.Items.Add(m => m.InstnType).ClientVisible = false;
+    groupItem0.Items.Add(m => m.Category).ClientVisible = false;
+    groupItem0.Items.Add(m => m.DefaultLevel).ClientVisible = false;
+    groupItem0.Items.Add(m => m.Location).ClientVisible = false;
+
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Award Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    if (Model.AcademicLevel == "SS")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("School", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Certificate";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Select the course from the list. If course is not listed enter it in Other Course field, save and try again";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Grade";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Enter the class of certificate awarded";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+            item.CaptionStyle.CssClass = "ctlCaption";
+        });
+        groupItem.Items.Add(m => m.Distinctions, item =>
+        {
+            item.Caption = "Distinctions";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.HelpText = "Count and enter the number of distinctions";
+        });
+        groupItem.Items.Add(m => m.Credits, item =>
+        {
+            item.Caption = "Credits";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.HelpText = "Count and enter the number of credits";
+        });
+    }
+
+    if (Model.AcademicLevel == "HS")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("School", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Certificate";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Select the course from the list. If course is not listed enter it in Other Course field, save and try again";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Grade";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Enter the class of certificate awarded";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+            item.CaptionStyle.CssClass = "ctlCaption";
+        });
+
+        groupItem.Items.Add(m => m.PrincipalPasses, item =>
+        {
+            item.Caption = "Principal Passes";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.HelpText = "Count and enter the number of principal passes";
+        });
+    }
+
+    if (Model.AcademicLevel == "PPC")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the awarding authority from the list. If it does not exist, select 'New Authority' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.AwardInstn == "New Authority")
+        {
+            groupItem.Items.Add(m => m.NewAuthority, s =>
+            {
+                s.Caption = "New Awarding Authority";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new authority. It will be added to the list of authorities";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("School", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Certificate";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Grade";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the grade or class of certificate from the list. If does not exist, select 'New Award' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new award. It will be added to the list of awards";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+            item.CaptionStyle.CssClass = "ctlCaption";
+        });
+    }
+
+    if (Model.AcademicLevel == "PSC")
+    {
+
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the awarding authority from the list. If it does not exist, select 'New Authority' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.AwardInstn == "New Authority")
+        {
+            groupItem.Items.Add(m => m.NewAuthority, s =>
+            {
+                s.Caption = "New Awarding Authority";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new authority. It will be added to the list of authorities";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("School", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Certificate";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Grade";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the grade or class of certificate from the list. If does not exist, select 'New Award' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new award. It will be added to the list of awards";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+            item.CaptionStyle.CssClass = "ctlCaption";
+        });
+    }
+
+    if (Model.AcademicLevel == "Dip")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the awarding authority from the list. If it does not exist, select 'New Authority' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.AwardInstn == "New Authority")
+        {
+            groupItem.Items.Add(m => m.NewAuthority, s =>
+            {
+                s.Caption = "New Awarding Authority";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new authority. It will be added to the list of authorities";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaInstitutions();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses(Model.Category);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Class of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the grade or class of diploma from the list. If does not exist, select 'New Award' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new award. It will be added to the list of awards";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+    }
+
+
+    if (Model.AcademicLevel == "HDip")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the awarding authority from the list. If it does not exist, select 'New Authority' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.AwardInstn == "New Authority")
+        {
+            groupItem.Items.Add(m => m.NewAuthority, s =>
+            {
+                s.Caption = "New Awarding Authority";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new authority. It will be added to the list of authorities";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaInstitutions();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses(Model.Category);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter the new course here. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Class of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the grade or class of diploma from the list. If does not exist, select 'New Award' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter the new class of diploma. It will be added to the list";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+    }
+
+    if (Model.AcademicLevel == "PGDip")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the awarding authority from the list. If it does not exist, select 'New Authority' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.AwardInstn == "New Authority")
+        {
+            groupItem.Items.Add(m => m.NewAuthority, s =>
+            {
+                s.Caption = "New Awarding Authority";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new authority. It will be added to the list of authorities";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetDiplomaInstitutions();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses(Model.Category);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter the new course here. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Class of Diploma";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the grade or class of diploma from the list. If does not exist, select 'New Award' and enter it below";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter the new class of diploma. It will be added to the list";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+    }
+
+
+    if (Model.AcademicLevel == "BD")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "University";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUniversities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Degree";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses("University");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Class of Degree";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes(Model.AcademicLevel);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Award == "New Award")
+        {
+            groupItem.Items.Add(m => m.NewAwardType, s =>
+            {
+                s.Caption = "New Award";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter the new class of degree. It will be added to the list";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+        groupItem.Items.Add(m => m.GradingScheme, s =>
+        {
+            s.Caption = "Grading Scheme";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGradingSchemes();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+
+        });
+        if (Model.GradingScheme == "CGPA")
+        {
+            groupItem.Items.Add(m => m.GPA, item =>
+            {
+                item.Caption = "CGPA";
+                item.CaptionStyle.CssClass = "ctlCaption";
+                item.HelpText = "Cummulative Grade Points Aggregate";
+            });
+        }
+        else if (Model.GradingScheme == "Percent")
+        {
+            groupItem.Items.Add(m => m.OtherAwardPoints, item =>
+            {
+                item.Caption = "Score";
+                item.CaptionStyle.CssClass = "ctlCaption";
+            });
+            groupItem.Items.Add(m => m.OtherAwardEquivalent, s =>
+            {
+                s.Caption = "Specify the Uganda equivalent class of degree";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            });
+        }
+        else if (Model.GradingScheme == "Ratio")
+        {
+            groupItem.Items.Add(m => m.OtherAwardPoints, item =>
+            {
+                item.Caption = "Ratio";
+                item.CaptionStyle.CssClass = "ctlCaption";
+            });
+            groupItem.Items.Add(m => m.OtherAwardEquivalent, s =>
+            {
+                s.Caption = "Specify the Uganda equivalent class of degree";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            });
+        }
+        else if (Model.GradingScheme == "Descriptive")
+        {
+            groupItem.Items.Add(m => m.OtherAwardPoints, item =>
+            {
+                item.Caption = "Assessment";
+                item.CaptionStyle.CssClass = "ctlCaption";
+            });
+            groupItem.Items.Add(m => m.OtherAwardEquivalent, s =>
+            {
+                s.Caption = "Specify the Uganda equivalent class of degree";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            });
+        }
+
+    }
+
+    if (Model.AcademicLevel == "MD")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUniversities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Masters Course Undertaken";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses("University");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Class of Degree";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            //s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes("Masters Degree");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.ClientVisible = false;
+        });
+
+    }
+
+    if (Model.AcademicLevel == "PhD")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUniversities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Course Undertaken";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses("University");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+                s.NestedExtensionSettings.Width = Unit.Percentage(100);
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                ((TextBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "submitForm";
+
+
+            });
+        }
+
+
+    }
+
+    if (Model.AcademicLevel == "PC")
+    {
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Accredited Vocational", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Professional Course Undertaken";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.HelpText = "Select the course from the list. If the course does not exist, select 'New Course'";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "submitForm";
+        });
+
+        if (Model.Course == "New Course")
+        {
+            groupItem.Items.Add(m => m.NewCourse, s =>
+            {
+                s.Caption = "New Course";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.HelpText = "Enter new course. It will be added to the list of courses";
+                s.ColumnSpan = 2;
+
+            });
+        }
+
+    }
+
+
+    /*
+    case "PS":
+        groupItem.Items.Add(m => m.AwardInstn, s =>
+        {
+            s.Caption = "Awarding Authority";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetExamAuthorities();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+
+        groupItem.Items.Add(m => m.Instn, s =>
+        {
+            s.Caption = "Examining Institution";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("School", 1);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        });
+
+        groupItem.Items.Add(m => m.Course, s =>
+        {
+            s.Caption = "Name of Certificate";
+            //s.HelpText = "Select the course from the list. If course is not listed enter it in Other Course field, save and try again";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSchoolCourses();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.Award, s =>
+        {
+            s.Caption = "Grade";
+            //s.HelpText = "Enter the class of certificate awarded";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes("Certificate");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+        });
+        groupItem.Items.Add(m => m.GPA, item =>
+        {
+            item.Caption = "Score";
+        });
+
+        break;
+    */
+
+
+    groupItem.Items.Add(m => m.AwardDate, item =>
+    {
+        item.Caption = "Date of Award";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+    groupItem.Items.Add(m => m.SaveForm).ClientVisible = false;
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input id="btnSubmit" type="submit" value="Save" style="visibility:hidden" class="editbtns" />
+            <button type="button" class="editbtns" onclick="SaveData()">Save</button>
+        </div>
+    </div>
+</div>
+}
+
+</div>
+
+

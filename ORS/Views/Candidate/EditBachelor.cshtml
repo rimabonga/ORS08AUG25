@@ -1,0 +1,163 @@
+﻿@model ORS.Models.QualfnVM
+
+@{
+    ViewBag.Title = "Edit Bachelor Qualification";
+}
+<div class="pageTitles">
+    <h4>Edit Bachelor</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Back", "Edit", new { id = Model.CandidateID }, new {  })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    @using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flEditBachelor";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Bachelor Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.Instn, item =>
+    {
+        item.Caption = "University";
+        
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUniversities();
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem.Items.Add(m => m.AwardInstn, item =>
+    {
+        item.Caption = "Awarding University";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUniversities();
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem.Items.Add(m => m.Course, item =>
+    {
+        item.Caption = "Name of Degree";
+        //item.HelpText = "Select the course from the list";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses();
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "CourseCode";
+        //((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "CourseDescription";
+    });
+    groupItem.Items.Add(m => m.Award, item =>
+    {
+        item.Caption = "Class of Degree";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        //item.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+    groupItem.Items.Add(m => m.GPA, item =>
+    {
+        item.Caption = "CGPA";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.HelpText = "Cummulative Grade Points Aggregate";
+    });
+
+    groupItem.Items.Add(m => m.AwardDate, item =>
+    {
+        item.Caption = "Date of Award";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    groupItem.Items.Add(m => m.QualfnID).ClientVisible = false;
+    groupItem.Items.Add(m => m.ViewPage).ClientVisible = false;
+    groupItem.Items.Add(m => m.CandidateID).ClientVisible = false;
+    groupItem.Items.Add(m => m.AcademicLevel).ClientVisible = false;
+
+    /*
+        var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Other Details";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+            groupSettings.ColumnCount = 3;
+        });
+
+        groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+        groupItem2.Items.Add(m => m.OtherCourse, item =>
+        {
+            item.Caption = "Other Course";
+            item.HelpText = "If your course is not listed, then enter it here";
+        });
+
+        groupItem2.Items.Add(m => m.OtherAward, item =>
+        {
+            item.Caption = "Other Award";
+            item.HelpText = "Enter other if different from those listed";
+        });
+
+        groupItem2.Items.Add(m => m.OtherAwardPoints, item =>
+        {
+            item.Caption = "Other Score";
+            item.HelpText = "Enter what was scored in the specified award";
+        });
+
+        groupItem2.Items.Add(m => m.OtherAwardEquivalent, item =>
+        {
+            item.Caption = "Award Equivalent";
+            item.HelpText = "Select the listed awards that is equivalent to the specified award";
+        });
+    */
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" class="buttonHorizontalPanel">
+        <div id="editButton" class="button-right">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+</div>
+

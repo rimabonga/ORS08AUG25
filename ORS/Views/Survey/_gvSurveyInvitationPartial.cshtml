@@ -1,0 +1,73 @@
+﻿@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvSurveyInvitation";
+        settings.CallbackRouteValues = new { Controller = "Survey", Action = "gvSurveyInvitationPartial" };
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Survey", Action = "gvSurveyInvitationPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "InvitationID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        /*
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+       GridViewCommandColumnCustomButton scheduleBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "ScheduleBtn",
+           Text = "Schedules"
+       };
+       settings.CommandColumn.CustomButtons.Add(scheduleBtn);
+
+       GridViewCommandColumnCustomButton interviewerBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "InterviewerBtn",
+           Text = "Interviewers"
+       };
+       settings.CommandColumn.CustomButtons.Add(interviewerBtn);
+
+       GridViewCommandColumnCustomButton scoresheetBtn = new GridViewCommandColumnCustomButton()
+       {
+           ID = "ScoresheetBtn",
+           Text = "Score Sheets"
+       };
+       settings.CommandColumn.CustomButtons.Add(scoresheetBtn);
+        string.Format("function(s, e) {{ SurveyQuestionButtonClick(s, e, '{0};{1};{2};{3}'); }}", Url.Action("Edit", "Interview"), Url.Action("ViewSchedule", "InterviewSchedule"), Url.Action("InterviewerList", "Interviewer"), Url.Action("CreateAssessmentSheet", "InterviewSchedule"));
+
+        settings.ClientSideEvents.CustomButtonClick =
+       string.Format("function(s, e) {{ SurveyButtonClick(s, e, '{0}'); }}", Url.Action("Edit", "Survey"));
+*/
+
+        settings.Columns.Add("Respondent");
+        settings.Columns.Add("Notified");
+        settings.Columns.Add("NotificationDate");
+        settings.Columns.Add("Responded");
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

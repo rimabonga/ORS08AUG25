@@ -1,0 +1,343 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.WFVM
+
+@{
+    ViewBag.Title = "View Workflow Details";
+}
+<div class="pageTitles">
+    <h4>View Workflow Details</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { @class = "navbtn" })
+        @if (Model.ShowNewButton)
+        {
+             @Html.ActionLink("New", "CreateWF", "Util", new { }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowEditButton)
+        {
+             @Html.ActionLink("Edit", "CreateWF", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowForwardButton)
+        {
+             @Html.ActionLink("Forward", "ForwardWF", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+        @if (Model.ShowApprovalButton)
+        {
+             @Html.ActionLink("Approval", "ApproveWF", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowReturnButton)
+        {
+             @Html.ActionLink("Return", "ReturnWF", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowRecallButton)
+        {
+             @Html.ActionLink("Return", "RecallWF", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowOpenAttachment)
+        {
+             @Html.ActionLink("Attachment", "OpenAttachment", "Util", new { id = Model.WFID }, new { @class = "navbtn" })
+        }
+
+        @if (Model.ShowChangeWFOwner)
+        {
+             @Html.ActionLink("Change Owner", "ChangeWFOwner", "Util", new { id = Model.WFID }, new { @class="navbtn" })
+        }
+    </p>
+    
+</div>
+
+<div class="formBody">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flViewWF";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Workflow Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.WFType, s=> {
+        s.Caption = "Type";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.WFProcess, s =>
+    {
+        s.Caption = "Process";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.WFCurrentOwner, s =>
+    {
+        s.Caption = "Current WF Owner";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.WFStatus, s =>
+    {
+        s.Caption = "WF Status";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.WFID).ClientVisible = false;
+
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Approval";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem2.Items.Add(m => m.WFApprover, s =>
+    {
+        s.Caption = "Approver";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.Approved, s =>
+    {
+        s.Caption = "Approved";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.ApproverDate, s =>
+    {
+        s.Caption = "Date of Approval";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.ApproverComment, s =>
+    {
+        s.Caption = "Comment";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    if (Model.WFVerifier1 != null)
+    {
+        var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "First Verifier";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+            groupSettings.ColumnCount = 2;
+        });
+
+        groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItem3.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItem3.Items.Add(m => m.WFVerifier1, s =>
+        {
+            s.Caption = "Verifier";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem3.Items.Add(m => m.Verified1, s =>
+        {
+            s.Caption = "Verified";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem3.Items.Add(m => m.Verifier1Date, s =>
+        {
+            s.Caption = "Verification Date";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem3.Items.Add(m => m.Verifier1Comment, s =>
+        {
+            s.Caption = "Comment";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+    }
+
+    if (Model.WFVerifier2 != null)
+    {
+        var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Second Verifier";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+            groupSettings.ColumnCount = 2;
+        });
+
+        groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItem4.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItem4.Items.Add(m => m.WFVerifier2, s =>
+        {
+            s.Caption = "Verifier";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem4.Items.Add(m => m.Verified2, s =>
+        {
+            s.Caption = "Verified";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem4.Items.Add(m => m.Verifier2Date, s =>
+        {
+            s.Caption = "Verification Date";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem4.Items.Add(m => m.Verifier2Comment, s =>
+        {
+            s.Caption = "Comment";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+    }
+
+    if (Model.WFVerifier3 != null)
+    {
+        var groupItem5 = settings.Items.AddGroupItem(groupSettings =>
+        {
+            groupSettings.Caption = "Third Verifier";
+            groupSettings.ShowCaption = DefaultBoolean.True;
+            groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+            groupSettings.ColumnCount = 2;
+        });
+
+        groupItem5.SettingsItems.ShowCaption = DefaultBoolean.True;
+        groupItem5.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+        groupItem5.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+        groupItem5.Items.Add(m => m.WFVerifier3, s =>
+        {
+            s.Caption = "Verifier";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem5.Items.Add(m => m.Verified3, s =>
+        {
+            s.Caption = "Verified";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem5.Items.Add(m => m.Verifier3Date, s =>
+        {
+            s.Caption = "Verification Date";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+        groupItem5.Items.Add(m => m.Verifier3Comment, s =>
+        {
+            s.Caption = "Comment";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+            s.CaptionStyle.CssClass = "ctlCaption";
+            ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+        });
+    }
+
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Preparer";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem1.Items.Add(m => m.WFPreparer, s =>
+    {
+        s.Caption = "Preparer";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.SubmitDate, s =>
+    {
+        s.Caption = "Submission Date";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem1.Items.Add(m => m.PreparerComment, s =>
+    {
+        s.Caption = "Comments";
+        s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        s.ColumnSpan = 2;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+        //s.NestedExtensionSettings.Height = Unit.Pixel(50);
+
+
+    });
+
+
+}).GetHtml()
+
+</div>
+}
+</div>
+
+<div class="formBody">
+    @Html.Action("gvWFDetailPartial", new { id = Model.WFID})
+</div>
+
+

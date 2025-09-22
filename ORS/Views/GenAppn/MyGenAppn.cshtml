@@ -1,0 +1,84 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.GenAppn>
+
+@{
+    ViewBag.Title = "My Applications";
+}
+
+<script type="text/javascript">
+    var selectedIDs;
+
+    function OnInit() {
+        UpdateTitlePanel();
+    }
+    function OnSelectionChanged() {
+        UpdateTitlePanel();
+    }
+    function OnBeginCallback(s, e) {
+        e.customArgs["selectAllMode"] = selectAllMode.GetText();
+        //e.customArgs["selectedAllIDs"] = selectedIDs;
+    }
+    function OnEndCallback() {
+        UpdateTitlePanel();
+    }
+
+    function UpdateTitlePanel() {
+
+        var selectedID = gvMyGenAppn.GetSelectedKeysOnPage().join();
+        selectedIDs = selectedID[0];
+        SelectedAppnID.SetValue(selectedID[0]);
+        //var m = "";
+        //m = selectedID[0];
+        document.getElementById("idEditLink").setAttribute("href", "#");
+        document.getElementById("idSubmitLink").setAttribute("href", "#");
+        document.getElementById("idCancelLink").setAttribute("href", "#");
+        document.getElementById("idAddAttachmentLink").setAttribute("href", "#");
+        document.getElementById("idDownloadAttachmentLink").setAttribute("href", "#");
+
+        if (selectedID.length === 1) {
+            document.getElementById("idEditLink").setAttribute("href", "../../GenAppn/EditAppn/" + selectedID[0]);
+            document.getElementById("idSubmitLink").setAttribute("href", "../../GenAppn/SubmitAppn/" + selectedID[0]);
+            document.getElementById("idCancelLink").setAttribute("href", "../../GenAppn/CancelAppn/" + selectedID[0]);
+            document.getElementById("idAddAttachmentLink").setAttribute("href", "../../Attach/AttachIntro/" + selectedID[0]);
+            document.getElementById("idDownloadAttachmentLink").setAttribute("href", "../../GenAppn/DownloadAttachment/" + selectedID[0]);
+        }        
+
+    }
+
+    function GetSelectedID() {
+        return SelectedAppnID;
+    }
+
+</script>
+
+<h4>My Applications</h4>
+
+<p>
+
+    <a id="idHomeLink" href="../../Home/Index">Home</a>
+    <a id="idApplyforInternshipLink" href="../../GenAppn/ApplyForInternship/">Apply for Internship</a>
+    <a id="idApplyforLocumLink" href="../../GenAppn/ApplyForLocum/">Apply for Locum</a>
+
+    <a id="idEditLink" href="#">Edit Application</a> |
+    <a id="idSubmitLink" href="#">Submit Application</a> |
+    <a id="idCancelLink" href="#">Cancel Application</a> |
+    <a id="idAddAttachmentLink" href="#">Add Attachment</a> |
+    <a id="idRemoveAttachmentLink" href="#">Remove Attachment</a>
+</p>
+
+@Html.DevExpress().TextBox(settings =>
+                   {
+                       settings.Name = "SelectedAppnID";
+                       settings.ClientVisible = false;
+                   }).GetHtml()
+
+<div style="width:100%">
+    @Html.Action("gvMyGenAppnPartial", new { id = ViewBag.CandidateID })
+
+</div>

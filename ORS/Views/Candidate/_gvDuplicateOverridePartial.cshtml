@@ -1,0 +1,38 @@
+﻿@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvDuplicateOverride";
+        settings.CallbackRouteValues = new { Controller = "Candidate", Action = "gvDuplicateOverridePartial" };
+
+                settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Candidate", Action = "gvDuplicateOverridePartialAddNew" };
+        settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Candidate", Action = "gvDuplicateOverridePartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Candidate", Action = "gvDuplicateOverridePartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = true;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = true;
+
+        settings.KeyFieldName = "OverrideID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+                settings.Columns.Add("Email");
+                settings.Columns.Add("AllowDuplicate");
+                settings.Columns.Add("Reason");
+            });
+        if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

@@ -1,0 +1,131 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.SurveyQuestionVM
+
+@{
+    ViewBag.Title = "Create Question";
+}
+<div class="pageTitles">
+    <h4>Create Question</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Home", "Index") |
+    @Html.ActionLink("Back", "SurveyQuestions", "Survey") |
+    @Html.ActionLink("Surveys", "Index", "Survey")
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCreateSurveyQuestion";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Survey Question";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 1;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.Template, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Question, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+
+    groupItem.Items.Add(m => m.AnswerType, s =>
+    {
+        s.Caption = "Answer Type";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAnswerTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.MaxLength, item =>
+    {
+        item.Caption = "Maximum Length";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+
+    groupItem.Items.Add(m => m.IncludeComment, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.CommentLeadText, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.DisplayType, s =>
+    {
+        s.Caption = "Display Type";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetButtonDisplayTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.Alignment, s =>
+    {
+        s.Caption = "Alignment";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetButtonAlignments();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+</div>
+

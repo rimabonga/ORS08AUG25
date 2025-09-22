@@ -1,0 +1,431 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.NotificationVM
+
+@{
+    ViewBag.Title = "Create Notifications";
+}
+<style>
+    .lstBox {
+        width:100%;
+        height:150px;
+        background-color:aliceblue;
+    }
+</style>
+<script type="text/javascript" >
+    function OnListSourceChanged() {
+        //alert("Here is the same");
+        document.getElementById("btnSubmit").click();
+    }
+
+    function collectSelectedValues() {
+
+        //alert("Collecting selected values");
+        var limitList = LimitToList.GetValue();
+        if (!limitList) {
+            var items = lbxUsernames.GetSelectedItems();
+            var lst = "";
+            for (var i = items.length - 1; i >= 0; i = i - 1) {
+                if (lst.length == 0) {
+                    lst = items[i].value;
+                }
+                else {
+                    lst = lst + ";" + items[i].value;
+                }
+
+            }
+            SelectedUsernames.SetValue(lst);
+        }
+        
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Create Notifications</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index","Home", new { }, new { })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flNotification";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Notification Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.Recipients, item =>
+    {
+        item.Caption = "Number of Recipients";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.MessageType, item =>
+    {
+        item.Caption = "Message Type";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetMessageTypes();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+    groupItem.Items.Add(m => m.Subject, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Message, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.ColumnSpan = 2;
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 65;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+    });
+
+    if (Model.ListSource == null)
+    {
+        groupItem.Items.Add(m => m.ListSource, item =>
+        {
+            item.Caption = "List Source";
+            item.CaptionStyle.CssClass = "ctlCaption";
+            item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetListSources();
+            ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "OnListSourceChanged";
+
+        });
+    }
+    else
+    {
+        groupItem.Items.Add(m => m.ListSource).ClientVisible = false;
+    }
+
+
+    if (Model.ListSource == "Applicants")
+    {
+        if (Model.VacID == 0)
+        {
+            groupItem.Items.Add(m => m.VacID, s =>
+            {
+                s.Caption = "Vacancy";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetPublishedVacancies();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "OnListSourceChanged";
+            });
+        }
+        else
+        {
+            groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+        }
+        if (!Model.LimitToList)
+        {
+            groupItem.Items.Add(s =>
+            {
+                s.Name = "lbxUsernames";
+                s.Caption = "Select Applicants";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.ColumnSpan = 2;
+
+                s.NestedControlStyle.CssClass = "lstBox";
+                //s.NestedExtensionSettings.Width = Unit.Pixel(400);
+                //s.NestedExtensionSettings.Height = Unit.Pixel(200);
+                s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+                s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetApplicantsByEmail(Model.VacID);
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Name";
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.CheckColumn;
+                ((ListBoxSettings)s.NestedExtensionSettings).Properties.EnableSelectAll = true;
+
+
+
+                if (Model.SelectedUsernames != null)
+                {
+                    ((ListBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+                    {
+                        MVCxListBox listBox = (MVCxListBox)sender;
+                        for (int j = 0; j < listBox.Items.Count; j++)
+                        {
+                            var item = listBox.Items[j];
+                            string[] vacList = Model.SelectedUsernames.Split(';');
+                            for (int k = 0; k < vacList.Length; k++)
+                            {
+                                var selectedVac = vacList[k];
+                                if (item.Value.ToString() == selectedVac)
+                                {
+                                    listBox.Items[j].Selected = true;
+                                }
+
+                            }
+                        }
+                    };
+                }
+
+
+            });
+        }
+
+
+
+    }
+
+    if (Model.ListSource == "Interviewees")
+    {
+        groupItem.Items.Add(m => m.InterviewID, s =>
+        {
+            s.Caption = "Interview";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "OnListSourceChanged";
+
+        });
+
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "lbxUsernames";
+            s.Caption = "Select Applicants";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.ColumnSpan = 2;
+
+            s.NestedControlStyle.CssClass = "lstBox";
+            //s.NestedExtensionSettings.Width = Unit.Pixel(400);
+            //s.NestedExtensionSettings.Height = Unit.Pixel(200);
+            s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+            s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetScheduledApplicantsByEmail(Model.InterviewID);
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Name";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.CheckColumn;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.EnableSelectAll = true;
+
+
+
+            if (Model.SelectedUsernames != null)
+            {
+                ((ListBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+                {
+                    MVCxListBox listBox = (MVCxListBox)sender;
+                    for (int j = 0; j < listBox.Items.Count; j++)
+                    {
+                        var item = listBox.Items[j];
+                        string[] vacList = Model.SelectedUsernames.Split(';');
+                        for (int k = 0; k < vacList.Length; k++)
+                        {
+                            var selectedVac = vacList[k];
+                            if (item.Value.ToString() == selectedVac)
+                            {
+                                listBox.Items[j].Selected = true;
+                            }
+                        }
+                    }
+                };
+            }
+
+
+        });
+    }
+
+    if (Model.ListSource == "Interviewers")
+    {
+        groupItem.Items.Add(m => m.InterviewID, s =>
+        {
+            s.Caption = "Interview";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "OnListSourceChanged";
+
+        });
+
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "lbxUsernames";
+            s.Caption = "Select Applicants";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.ColumnSpan = 2;
+
+            s.NestedControlStyle.CssClass = "lstBox";
+            //s.NestedExtensionSettings.Width = Unit.Pixel(400);
+            //s.NestedExtensionSettings.Height = Unit.Pixel(200);
+            s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+            s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewersByEmail(Model.InterviewID);
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Name";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.CheckColumn;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.EnableSelectAll = true;
+
+
+
+            if (Model.SelectedUsernames != null)
+            {
+                ((ListBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+                {
+                    MVCxListBox listBox = (MVCxListBox)sender;
+                    for (int j = 0; j < listBox.Items.Count; j++)
+                    {
+                        var item = listBox.Items[j];
+                        string[] vacList = Model.SelectedUsernames.Split(';');
+                        for (int k = 0; k < vacList.Length; k++)
+                        {
+                            var selectedVac = vacList[k];
+                            if (item.Value.ToString() == selectedVac)
+                            {
+                                listBox.Items[j].Selected = true;
+                            }
+                        }
+                    }
+                };
+            }
+
+
+        });
+
+
+    }
+
+    if (Model.ListSource == "Internal Users")
+    {
+
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "lbxUsernames";
+            s.Caption = "Select Users";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.ColumnSpan = 2;
+
+            s.NestedControlStyle.CssClass = "lstBox";
+            //s.NestedExtensionSettings.Width = Unit.Pixel(400);
+            //s.NestedExtensionSettings.Height = Unit.Pixel(200);
+            s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+            s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsersByEmail();
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Email";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.CheckColumn;
+            ((ListBoxSettings)s.NestedExtensionSettings).Properties.EnableSelectAll = true;
+
+
+
+            if (Model.SelectedUsernames != null)
+            {
+                ((ListBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+                {
+                    MVCxListBox listBox = (MVCxListBox)sender;
+                    for (int j = 0; j < listBox.Items.Count; j++)
+                    {
+                        var item = listBox.Items[j];
+                        string[] vacList = Model.SelectedUsernames.Split(';');
+                        for (int k = 0; k < vacList.Length; k++)
+                        {
+                            var selectedVac = vacList[k];
+                            if (item.Value.ToString() == selectedVac)
+                            {
+                                listBox.Items[j].Selected = true;
+                            }
+                        }
+                    }
+                };
+            }
+
+
+        });
+
+    }
+
+    //groupItem.Items.AddEmptyItem();
+    //groupItem.Items.Add(m => m.Username).Caption = "Email";
+    groupItem.Items.Add(m => m.SelectedUsernames).ClientVisible = false;
+    groupItem.Items.Add(m => m.LimitToList).ClientVisible = false;
+
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input id="btnSubmit" type="submit" value="Save" style="visibility:hidden" class="editbtns" />
+            <button type="button" class="editbtns" onclick="collectSelectedValues()">Save</button>
+        </div>
+    </div>
+</div>
+}
+
+
+</div>
+<div class="formBody">
+    @if (Model.ListSource == "Applicants" && Model.VacID != 0)
+    {
+        @Html.Action("gvSentNoticePartial", new { id = Model.VacID })
+    }
+    else if (Model.ListSource == "Interviewees" || Model.ListSource == "Interviewers")
+    {
+        @Html.Action("gvSentNoticePartial", new { id = Model.InterviewID })
+    }
+    else
+    {
+        @Html.Action("gvSentNoticePartial", new { id = 0 })
+    }
+
+</div>
+

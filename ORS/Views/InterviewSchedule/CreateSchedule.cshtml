@@ -1,0 +1,211 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.InterviewScheduleVM
+
+@{
+    ViewBag.Title = "Add Schedule";
+}
+<div class="pageTitles">
+    <h4>Add Schedule</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back", "ViewSchedule", "InterviewSchedule", new { id = Model.InterviewID }, new { })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    @using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+
+    
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flSchedule";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Schedule Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    
+    groupItem.Items.Add(m => m.PlanID, s =>
+    {
+        s.Caption = "Interview Plan";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewPlans();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+    groupItem.Items.Add(m => m.InterviewID, s =>
+    {
+        s.Caption = "Interview";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews(Model.PlanID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+
+    if (Model.VacID != null)
+    {
+        if (Model.SourceInterviewID == 0)
+        {
+            groupItem.Items.Add(m => m.AppnID, s =>
+            {
+                s.Caption = "Application";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetShortlistedAppns((int)Model.VacID);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "AppnID";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            });
+        }
+        else
+        {
+            if (Model.SourceVacID == null)
+            {
+                groupItem.Items.Add(m => m.CandidateID, s =>
+                {
+                    s.Caption = "Candidate";
+                    s.CaptionStyle.CssClass = "ctlCaption";
+                    s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetShortlistedApplicants();
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CandidateID";
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+                });
+            }
+            else
+            {
+                groupItem.Items.Add(m => m.AppnID, s =>
+                {
+                    s.Caption = "Application";
+                    s.CaptionStyle.CssClass = "ctlCaption";
+                    s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetScheduledAppns(Model.SourceInterviewID, (int)Model.SourceVacID);
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "AppnID";
+                    ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+                });
+            }
+
+        }
+
+    }
+
+    if (Model.VacID == null)
+    {
+        if (Model.SourceInterviewID == 0)
+        {
+            groupItem.Items.Add(m => m.CandidateID, s =>
+            {
+                s.Caption = "Candidate";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetShortlistedApplicants();
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CandidateID";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+            });
+        }
+        else
+        {
+            groupItem.Items.Add(m => m.CandidateID, s =>
+            {
+                s.Caption = "Candidate";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviewApplicants(Model.SourceInterviewID);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CandidateID";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+            });
+        }
+
+    }
+
+
+    groupItem.Items.Add(m => m.InterviewDate, s =>
+    {
+        s.Caption = "Interview Date";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)s.NestedExtensionSettings).Properties.DisplayFormatString = "{0:dd-MMM-yyyy}";
+    });
+    groupItem.Items.Add(m => m.StartTime, s =>
+    {
+        s.Caption = "Start Time";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.TimeEdit;
+        ((TimeEditSettings)s.NestedExtensionSettings).Properties.DisplayFormatString = "{0:hh:mm}";
+    });
+    groupItem.Items.Add(m => m.Duration, item =>
+    {
+        item.Caption = "Duration";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Venue, item =>
+    {
+        item.Caption = "Venue";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.Status, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListString(Model.Status);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+    groupItem.Items.Add(m => m.SlotType).ClientVisible = false;
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+
+    </div>
+</div>
+}
+
+</div>
+

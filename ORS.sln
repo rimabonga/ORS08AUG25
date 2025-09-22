@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1340
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ORS", "ORS\ORS.csproj", "{C8AEF201-92D1-4044-BB3B-11BDE441FF26}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C8AEF201-92D1-4044-BB3B-11BDE441FF26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8AEF201-92D1-4044-BB3B-11BDE441FF26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8AEF201-92D1-4044-BB3B-11BDE441FF26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8AEF201-92D1-4044-BB3B-11BDE441FF26}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E3FCF174-BD2D-448E-A242-3CD147D6BA53}
+	EndGlobalSection
+EndGlobal

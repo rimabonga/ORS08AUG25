@@ -1,0 +1,76 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvVacROQualfn";
+        settings.CallbackRouteValues = new { Controller = "Vac", Action = "gvVacROQualfnPartial" };
+
+
+        //settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Vac", Action = "gvVavQualfnPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = false;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = false;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "QID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("AcademicLevelDescription").Caption = "Academic Level";
+        settings.Columns.Add("QualfnClass").Caption = "Qualification";
+        settings.Columns.Add("QualfnPriority").Caption = "Priority";
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+        /*
+        GridViewCommandColumnCustomButton detailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(detailBtn);
+        */
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ VacQualfnButtonClick(s, e, '{0}'); }}", Url.Action("EditVacancyQualfn", "Vac"));
+
+        /*
+        var colAcademicLevel = settings.Columns.Add("AcademicLevel", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties = colAcademicLevel.PropertiesEdit as ComboBoxProperties;
+        cmbProperties.ValueType = typeof(string);
+        cmbProperties.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+
+        var colQualfn = settings.Columns.Add("QualfnClass", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties1 = colQualfn.PropertiesEdit as ComboBoxProperties;
+        cmbProperties1.TextField = "AwardDescription";
+        cmbProperties1.ValueField = "AwardType";
+        cmbProperties1.ValueType = typeof(string);
+        cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+
+        var colQualfnPriority = settings.Columns.Add("QualfnPriority", MVCxGridViewColumnType.ComboBox);
+        var cmbProperties2 = colQualfnPriority.PropertiesEdit as ComboBoxProperties;
+        cmbProperties2.ValueType = typeof(string);
+        cmbProperties2.DataSource = ORS.Models.ORSDataProvider.GetQualificationPriorities();
+        */
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

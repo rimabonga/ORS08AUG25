@@ -1,0 +1,16 @@
+﻿
+@{
+    ViewBag.Title = "Vacancy Approval Error";
+}
+
+<h4>There was an error in the approval of the vacancy</h4>
+
+@if (!(bool)ViewBag.ProcessResult)
+{
+    <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+}
+<p>
+    @Html.ActionLink("Back to List", "Index") |
+    @Html.ActionLink("Vacancy Details", "Details", new { id = ViewBag.VacID });
+</p>
+

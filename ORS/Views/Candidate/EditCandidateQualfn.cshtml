@@ -1,0 +1,154 @@
+﻿@model ORS.Models.QualfnVM
+
+@{
+    ViewBag.Title = "Edit Qualification";
+}
+
+<h4>Edit Qualification</h4>
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flEditQualfn";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Group Caption";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.QualfnID).ClientVisible = false;
+    groupItem.Items.Add(m => m.ViewPage).ClientVisible = false;
+    groupItem.Items.Add(m => m.CandidateID, s =>
+    {
+        s.ClientVisible = false;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CandidateID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+    });
+
+    groupItem.Items.Add(m => m.AcademicLevel, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAcademicLevels();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem.Items.Add(m => m.AwardInstn, item =>
+    {
+        item.HelpText = "Enter the awarding authority or institution e.g. UNEB or Makerere University";
+    });
+
+    groupItem.Items.Add(m => m.Instn, item =>
+    {
+        item.Caption = "Institution";
+        item.HelpText = "Enter the examination center";
+    });
+
+    groupItem.Items.Add(m => m.Course, s =>
+    {
+        s.Caption = "Course Undertaken";
+        s.HelpText = "Select the course from the list. If course is not listed enter it in Other Course field, save and try again";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCourses();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "CourseCode";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "CourseDescription";
+    });
+    groupItem.Items.Add(m => m.Award, s =>
+    {
+        s.Caption = "Course Undertaken";
+        s.HelpText = "Enter the class of qualification awarded e.g. Second Class, Upper Division";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAwardTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "AwardType";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "AwardDescription";
+    });
+    groupItem.Items.Add(m => m.GPA, item =>
+    {
+        item.Caption = "CGPA";
+        item.HelpText = "Enter the Cummulative Grade Points Aggregate scored";
+    });
+
+    groupItem.Items.Add(m => m.AwardDate, item =>
+    {
+        item.Caption = "Date of Award";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Other Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+    groupItem2.Items.Add(m => m.OtherCourse, item =>
+    {
+        item.Caption = "Other Course";
+        item.HelpText = "If your course is not listed, then enter it here";
+    });
+
+    groupItem2.Items.Add(m => m.OtherAward, item =>
+    {
+        item.Caption = "Other Award";
+        item.HelpText = "Enter other if different from those listed";
+    });
+
+    groupItem2.Items.Add(m => m.OtherAwardPoints, item =>
+    {
+        item.HelpText = "Enter what was scored in the specified award";
+    });
+
+    groupItem2.Items.Add(m => m.OtherAwardEquivalent, item =>
+    {
+        item.HelpText = "Select which of the listed awards is equivalent to the specified award";
+    });
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+        <div id="backButton" style="float:left;  width:500px; height:30px; ">
+            @Html.ActionLink("Back to List", "Index", new { }, new { @class = "navbtn" })
+        </div>
+    </div>
+</div>
+}
+

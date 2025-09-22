@@ -1,0 +1,122 @@
+﻿
+@model ORS.Models.SelectUserVM
+
+@{
+    ViewBag.Title = "Users";
+}
+
+<script type="text/javascript">
+    function UserButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+        var url3 = res[2];
+        var url4 = res[3];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "ScheduleBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewerBtn") {
+            var destUrl1 = url3 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "ScoresheetBtn") {
+            var destUrl1 = url4 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+    }
+
+    function gvUser_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+
+            document.getElementById("AssignLink").setAttribute("href", "../../Authorzn/SelectRoles/" + m);
+            document.getElementById("ResetLink").setAttribute("href", "../../Account/AdminResetPassword/" + m);
+            document.getElementById("EditLink").setAttribute("href", "../../Account/EditUser/" + m);
+            document.getElementById("LockLink").setAttribute("href", "../../Account/LockAccount/" + m);
+            document.getElementById("EnableLink").setAttribute("href", "../../Account/ChangeAccountStatus/" + m);
+        }
+    }
+
+</script>
+<div class="pageTitles">
+    <h4>Users</h4>
+</div>
+<div class="linkPanel">
+
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Add User", "CreateUser") |
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "AssignLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Assign Role";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "ResetLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Reset Password";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+    settings.Name = "EditLink";
+    settings.NavigateUrl = "http://";
+    settings.Properties.Text = "Edit";
+
+    }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+    {
+        settings.Name = "LockLink";
+        settings.NavigateUrl = "http://";
+        settings.Properties.Text = "Lock/Unlock";
+
+    }).GetHtml() |
+
+        @Html.DevExpress().HyperLink(settings =>
+    {
+    settings.Name = "EnableLink";
+    settings.NavigateUrl = "http://";
+    settings.Properties.Text = "Enable/Disable";
+    }).GetHtml()
+
+    </p>
+
+</div>
+
+
+
+@Html.Action("gvUserPartial")
+
+
+
+
+

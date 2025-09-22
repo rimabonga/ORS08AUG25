@@ -1,0 +1,110 @@
+﻿@model ORS.Models.MedicalVetVM
+@{
+    ViewBag.Title = "Medical Vetting";
+}
+<div class="pageTitles">
+    <h4>Medical Vetting</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back to List", "MedicalCheckOffers") |
+    @Html.ActionLink("Medical Report","MedicalReport", new {id = Model.OfferID})
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flMedicalVet";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Medical Check Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.MedicalVettedBy, s =>
+    {
+        s.Caption = "Checked By";
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.MedicalVetDate, item =>
+    {
+        item.Caption = "Medical Checkup Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+    groupItem.Items.Add(m => m.MedicalComments, item =>
+    {
+        item.Caption = "Comments";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.ColumnSpan = 2;
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 65;
+
+    });
+
+    groupItem.Items.Add(m => m.MedicalStatus, item =>
+    {
+        item.Caption = "Overall Status";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.MedicalVetted, item =>
+    {
+        item.Caption = "Completed";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.HelpText = "CAUTION: Check this button if you have completed all medical checks. The record will not be available after checking this button";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+
+    });
+
+    groupItem.Items.Add(m => m.CandidateID).ClientVisible = false;
+    groupItem.Items.Add(m => m.OfferID).ClientVisible = false;
+    groupItem.Items.Add(m => m.MedicalAdmin).ClientVisible = false;
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+
+</div>
+
+

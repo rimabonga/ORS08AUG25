@@ -1,0 +1,122 @@
+﻿@model ORS.Models.VacMajorVM
+
+@{
+    ViewBag.Title = "Add Vacancy Qualification";
+}
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Add Vacancy Qualification</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Vacancy Details", "Details", new { id = Model.VacID }) |
+        @Html.ActionLink("Add Course", "CreateACode", "Admin", new { id = "Courses", returnUrl = Request.Url }, new { })
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+
+
+    @using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+    
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.DevExpress().FormLayout(settings =>
+        {
+            settings.Name = "flAddVacMajor";
+
+            var groupItem = settings.Items.AddGroupItem(groupSettings =>
+            {
+                groupSettings.Caption = "Details";
+                groupSettings.ShowCaption = DefaultBoolean.True;
+                groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+                groupSettings.ColumnCount = 2;
+            });
+    
+            groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+            groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+            groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+            groupItem.Items.Add(m => m.Major, item =>
+            {
+                item.Caption = "Category";
+                item.CaptionStyle.CssClass = "ctlCaption";
+                item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInstitutionCategories();
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+
+            });
+            groupItem.Items.Add(m => m.Course, item =>
+            {
+                item.CaptionStyle.CssClass = "ctlCaption";
+                item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Courses",Model.Major);
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+            });
+
+            if (Model.Course == "New Course")
+            {
+                groupItem.Items.Add(m => m.NewCourse, item =>
+                {
+                    item.Caption = "New Course";
+                    item.HelpText = "Enter new course. It will be added to the list of courses";
+                    item.ColumnSpan = 2;
+                    item.NestedExtensionSettings.Width = Unit.Percentage(100);
+                    item.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+                    ((TextBoxSettings)item.NestedExtensionSettings).Properties.ClientSideEvents.TextChanged = "refreshPage";
+                });
+            }
+
+            groupItem.Items.Add(m => m.MajorPriority, item =>
+            {
+                item.Caption = "Priority";
+                item.CaptionStyle.CssClass = "ctlCaption";
+                item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetPriorities();
+            });
+            groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+            groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+        }).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:100px; height:30px; ">
+            <input id="btnSubmit" type="submit" style="visibility:hidden;" value="Save" class="editbtns" />
+            <button type="button" onclick="submitPage()" class="editbtns">Save</button>
+        </div>
+    </div>
+    </div>
+}
+
+
+

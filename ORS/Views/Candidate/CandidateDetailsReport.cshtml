@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Candidate Details Report";
+}
+
+
+<div class="pageTitles">
+    <h4>Candidate Details Report</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvCandidateDetails";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.Reports.CandidateDetailsReport())).GetHtml()

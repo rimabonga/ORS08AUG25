@@ -1,0 +1,74 @@
+﻿@model IEnumerable<ORS.Models.SurveyRespons>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Question)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnswerOption)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CommentText)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnswerText)
+            </th>
+
+            <th></th>
+        </tr>
+
+
+        @foreach (var item in Model)
+        {
+
+            <tr>
+                <td>
+                    @Html.DevExpress().Label(settings => { settings.Name = "lblQuestion" + item.ResponseID.ToString(); settings.Text = item.Question; }).GetHtml()
+                </td>
+                <td>
+                    @Html.DevExpress().TextBox(settings =>
+               {
+                   settings.Name = "txtAnswerOption" + item.ResponseID.ToString();
+                   settings.Properties.Native = true;
+                   settings.Properties.NullText = item.AnswerOption;
+               }).GetHtml()
+                </td>
+                <td>
+                    @Html.DevExpress().TextBox(settings =>
+               {
+                   settings.Name = "txtCommentText" + item.ResponseID.ToString();
+                   settings.Properties.Native = true;
+                   settings.Properties.NullText = item.CommentText;
+               }).GetHtml()
+                </td>
+                <td>
+                    @Html.DevExpress().TextBox(settings =>
+               {
+                   settings.Name = "txtAnswerText" + item.ResponseID.ToString();
+                   settings.Properties.Native = true;
+                   settings.Properties.NullText = item.AnswerText;
+               }).GetHtml()
+                </td>
+
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ResponseID })
+                </td>
+            </tr>
+        }
+
+    </table>
+
+}

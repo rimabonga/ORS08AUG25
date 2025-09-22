@@ -1,0 +1,66 @@
+@{ Layout = "~/Views/Shared/_rootLayout.cshtml"; }
+@model ORS.Models.LoginModel
+<div style="padding-left:50px;">
+    <div class="accountHeader" style="padding-top:50px;">
+        <h2>Log In</h2>
+        <p>
+            Please enter your username and password. @Html.ActionLink("Register", "Register")
+            if you don't have an account.
+        </p>
+        <p style="color:red">@ViewBag.ErrorMessage</p>
+    </div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.DevExpress().TextBoxFor(m => m.UserName, tb =>
+        {
+            tb.Properties.Caption = "User Name";
+            tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+            tb.ShowModelErrors = true;
+            tb.Properties.ValidationSettings.Display = Display.Dynamic;
+            tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+            tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+        }).GetHtml()
+
+        @Html.DevExpress().TextBoxFor(m => m.Password, tb =>
+        {
+            tb.Properties.Caption = "Password";
+            tb.Properties.Password = true;
+            tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+            tb.ShowModelErrors = true;
+            tb.Properties.ValidationSettings.Display = Display.Dynamic;
+            tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+            tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+        }).GetHtml()
+
+        @Html.DevExpress().CheckBox(cb =>
+        {
+            cb.Name = "RememberMe";
+            cb.Text = "Remember me?";
+        }).GetHtml()
+        <br />
+        @Html.DevExpress().Button(b =>
+        {
+            b.Name = "Button";
+            b.Text = "Log On";
+            b.UseSubmitBehavior = true;
+        }).GetHtml()
+    }
+    <br />
+    @Html.ActionLink("Forgot your password?", "ForgotPassword")
+
+    @* Enable this once you have account confirmation enabled for password reset functionality
+        <br />
+        @Html.ActionLink("Forgot your password?", "ForgotPassword")
+
+        <br />
+        @Html.Partial("_ExternalLoginsListPartial", new ORS.Models.ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+    *@
+    <div class="accountfooter" style="width:30%">
+        <p>
+            THIS IS A PRIVATE COMPUTER SYSTEM. It is for authorized use only.  By accessing this system, you are consenting to system monitoring for law enforcement purposes.
+            Unauthorized access or use may subject you to criminal prosecution and penalties
+        </p>
+    </div>
+</div>

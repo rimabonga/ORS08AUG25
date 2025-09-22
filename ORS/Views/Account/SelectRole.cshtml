@@ -1,0 +1,75 @@
+@{ Layout = "~/Views/Shared/_rootLayout.cshtml"; }
+@model ORS.Models.SelectRoleVM
+<div class="accountHeader">
+    <h2>Select Role</h2>
+    <p>
+        Please select one of the assigned roles to continue.
+    </p>
+    <p style="color:red">@ViewBag.ErrorMessage</p>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+    }
+                else
+                {
+        <p style="color:green"><b>@ViewBag.ErrorMessage</b></p>
+                }
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flUserRole";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Select Role";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.UserName).ClientVisible = false;
+    groupItem.Items.Add(m => m.RoleID, s =>
+    {
+        s.Caption = "Role";
+        s.Width = Unit.Percentage(50);
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUserRoles(Model.UserName);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "RoleName";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "RoleID";
+    });
+
+
+
+}).GetHtml()
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        <input type="submit" value="Continue" class="editbtns" />
+    </div>
+</div>
+</div>
+}
+
+
+
+<br />
+@Html.ActionLink("Log Off", "LogOff")
+

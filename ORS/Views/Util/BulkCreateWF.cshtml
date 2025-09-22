@@ -1,0 +1,209 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.WFVM
+
+@{
+    ViewBag.Title = "Workflow";
+}
+<script type="text/javascript">
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Workflow</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+        @if (!(bool)ViewBag.NewRecord)
+        {
+            <b>|</b> @Html.ActionLink("Add Workflow Details", "WorkflowDetails", "Util", new { id = Model.WFID }, new { })
+            <b>|</b> @Html.ActionLink("Attach Document", "UploadDocument", "Util", new { docType = "WF", id = Model.WFID }, new { })
+            <b>|</b> @Html.ActionLink("Open Attachment", "OpenAttachment", "Util", new { docType = "WF", id = Model.WFID }, new { })
+
+        }
+
+    </p>
+    
+</div>
+<div class="messagePanel" >
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ProcessrMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ProcessMessage</b>
+    }
+</div>
+
+<div class="formBody">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+<div class="form-horizontal" style="padding-left:20px;width:700px;">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flBulkCreateWF";
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Approval Hierarchy";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    if (Model.VacID == 0)
+    {
+        groupItem1.Items.Add(m => m.VacID, s =>
+        {
+            s.Caption = "Vacancy";
+            s.CaptionStyle.CssClass = "ctlCaption";
+            s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllPublishedVacancies();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+
+        });
+    }
+    else
+    {
+        groupItem1.Items.Add(m => m.VacID).ClientVisible = false;
+    }
+
+    if (Model.WFProcess == "Interview Stage Approval")
+    {
+        if (Model.InterviewID == 0)
+        {
+            int planID = ORS.Models.ORSDataProvider.GetVacPlanID(Model.VacID);
+            //ensure the interview ID is specified
+            groupItem1.Items.Add(m => m.InterviewID, s =>
+            {
+                s.Caption = "Interview";
+                s.CaptionStyle.CssClass = "ctlCaption";
+                s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+                s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInterviews(planID);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "InterviewID";
+                ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+
+            });
+        }
+        else
+        {
+            groupItem1.Items.Add(m => m.InterviewID).ClientVisible = false;
+        }
+
+    }
+    else
+    {
+        groupItem1.Items.Add(m => m.InterviewID).ClientVisible = false;
+    }
+    groupItem1.Items.Add(m => m.WFApprover, s =>
+    {
+        s.Caption = "Approver";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+
+    });
+
+    groupItem1.Items.Add(m => m.WFVerifier1, s =>
+    {
+        s.Caption = "First Verifier";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Optional;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+
+    });
+
+    groupItem1.Items.Add(m => m.WFVerifier2, s =>
+    {
+        s.Caption = "Second Verifier";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Optional;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+
+    });
+
+    groupItem1.Items.Add(m => m.WFVerifier3, s =>
+    {
+        s.Caption = "Third Verifier";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.RequiredMarkDisplayMode = FieldRequiredMarkMode.Optional;
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetUsers();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "UserID";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "FullName";
+
+    });
+
+    groupItem1.Items.Add(m => m.WFProcess).ClientVisible = false;
+    groupItem1.Items.Add(m => m.WFID).ClientVisible = false;
+    groupItem1.Items.Add(m => m.WFType).ClientVisible = false;
+    groupItem1.Items.Add(m => m.Vacancies).ClientVisible = false;
+    groupItem1.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+}).GetHtml()
+
+
+        <div id="editButton" class="button-right">
+            <input type="submit" id="btnSubmit" style="visibility:hidden;" value="Save"  class="editbtns" />
+            <button type="button" onclick="submitPage()" class="editbtns">Submit</button>
+        </div>
+
+</div>
+}
+</div>
+
+<div class="formBody">
+    @if (!(bool)ViewBag.NewRecord)
+    {
+        @Html.Action("gvWFDetailPartial", new { id = Model.WFID})
+    }
+
+</div>
+
+

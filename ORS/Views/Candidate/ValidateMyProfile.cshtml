@@ -1,0 +1,46 @@
+﻿@model ORS.Models.ValidateCandidateVM
+
+@{
+    ViewBag.Title = "Candidate Profile Validation";
+}
+<div class="pageTitles">
+    <h4>Candidate Profile Validation</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home","Index","Home") |
+        @Html.ActionLink("Back", "Edit", "Candidate", new { id = Model.CandidateID }, new { })
+    </p>
+</div>
+
+
+<div class="messagePanel">
+    @if (!(bool)Model.ValidationResult)
+    {
+        <h4><u>Validation Warnings</u></h4>
+        <hr />
+        for (int i = 0; i < Model.ValidationWarnings.Count; i++)
+        {
+            var y = i + 1;
+            if (i < Model.ValidationWarnings.Count - 1)
+            {
+                <p>   @y. @Model.ValidationWarnings[i] </p>
+
+            }
+            else
+            {
+                <b style="color:red"> @Model.ValidationWarnings[i]</b>
+            }
+
+
+        }
+
+    }
+    else
+    {
+        <b style="color:green">@Model.ValidationWarnings[0]</b>
+        <br />
+
+    }
+</div>
+

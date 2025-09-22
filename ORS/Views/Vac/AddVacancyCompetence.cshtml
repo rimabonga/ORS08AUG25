@@ -1,0 +1,108 @@
+﻿@model ORS.Models.VacCompetenceVM
+
+@{
+    ViewBag.Title = "Add Vacancy Competence";
+}
+<div class="pageTitles">
+    <h4>Add Vacancy Competence</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back", "VacancyCompetence", new { id = Model.VacID })
+        @Html.ActionLink("Create a New Competence", "CreateACode", "Admin", new { id = "Competences", returnUrl = Request.Url }, new { })
+    </p>
+</div>
+<div class="messagePanel">
+
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddVacCompetence";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+    groupItem.Items.Add(m => m.CompetenceType, item =>
+    {
+        item.Caption = "Type";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetCompetenceTypes();
+    });
+
+    groupItem.Items.Add(m => m.Competence, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Competences");
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+    });
+
+    groupItem.Items.Add(m => m.Description, item =>
+    {
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.ColumnSpan = 2;
+        item.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 8;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 70;
+    });
+
+
+    groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+
+}).GetHtml()
+
+<div style="padding-left:20px">
+    @Html.DevExpress().MemoFor(m => m.Description, settings =>
+  {
+      settings.Name = "Description";
+      settings.Properties.Caption = "Description";
+      settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+      settings.Width = Unit.Pixel(300);
+      settings.Height = Unit.Pixel(50);
+  }).GetHtml()
+</div>
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+
+</div>
+
+

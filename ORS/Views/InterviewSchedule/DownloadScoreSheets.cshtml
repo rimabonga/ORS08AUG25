@@ -1,0 +1,19 @@
+﻿@model IEnumerable<ORS.Models.ScoreSheetExportVM>
+@{
+    ViewBag.Title = "Download Score Sheets";
+}
+<div class="pageTitles">
+    <h4>Download Score Sheets</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+<div class="formBody">
+    @using (Html.BeginForm())
+    {
+        @Html.Partial("_gvExportSheetPartial", Model)
+    }
+</div>

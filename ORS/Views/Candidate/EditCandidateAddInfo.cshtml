@@ -1,0 +1,56 @@
+﻿@model ORS.Models.AddInfoVM
+
+@{
+    ViewBag.Title = "Additional Information";
+}
+
+<h4>Additional Information</h4>
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().TextBoxFor(m => m.CandidateID, tb =>
+    {
+        tb.Properties.Caption = "Candidate ID";
+    tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+    tb.ShowModelErrors = true;
+    tb.Properties.ValidationSettings.Display = Display.Dynamic;
+    tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+    tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+}).GetHtml()
+
+    @Html.DevExpress().MemoFor(m => m.AddInfo, settings =>
+    {
+        settings.Properties.Caption = "Responsibilities";
+    settings.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+    settings.Width = Unit.Pixel(500);
+    settings.Height = Unit.Pixel(150);
+}).GetHtml()
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Create" class="btn btn-default" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ActionLink("Back", "Edit","Candidate",new { id = Model.CandidateID}, new { })
+</div>
+

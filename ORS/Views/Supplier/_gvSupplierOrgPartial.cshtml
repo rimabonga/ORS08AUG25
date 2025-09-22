@@ -1,0 +1,70 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvSupplierOrg";
+        settings.CallbackRouteValues = new { Controller = "Supplier", Action = "gvSupplierOrgPartial" };
+
+        //settings.SettingsEditing.AddNewRowRouteValues = new { Controller = "Supplier", Action = "gvSupplierOrgPartialAddNew" };
+        //settings.SettingsEditing.UpdateRowRouteValues = new { Controller = "Supplier", Action = "gvSupplierOrgPartialUpdate" };
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Supplier", Action = "gvSupplierOrgPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "OrgID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton DetailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Contacts"
+        };
+        settings.CommandColumn.CustomButtons.Add(DetailBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ SupplierOrgButtonClick(s, e, '{0};{1}'); }}", Url.Action("Edit", "Supplier"), Url.Action("ContactList", "Supplier"));
+
+
+        settings.Columns.Add("SupplierName");
+        settings.Columns.Add("Address");
+        settings.Columns.Add("Country");
+        settings.Columns.Add("City");
+        var col3 = settings.Columns.Add("InternalSupplier", MVCxGridViewColumnType.CheckBox);
+        col3.Caption = "Internal";
+        var dtProperties3 = col3.PropertiesEdit as CheckBoxProperties;
+
+        var col4 = settings.Columns.Add("Enabled", MVCxGridViewColumnType.CheckBox);
+        col4.Caption = "Enabled";
+        var dtProperties4 = col4.PropertiesEdit as CheckBoxProperties;
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

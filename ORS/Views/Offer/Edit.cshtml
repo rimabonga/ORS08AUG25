@@ -1,0 +1,209 @@
+﻿
+@model ORS.Models.OfferVM
+
+@{
+    ViewBag.Title = "Edit Offer";
+}
+<div class="pageTitles">
+    <h4>Edit Offer</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+    @Html.ActionLink("Offers", "Index", new { }, new { }) |
+    @Html.ActionLink("Offer Letter", "OfferLetter", "Offer", new { id = Model.OfferID }, new { }) |
+    @Html.ActionLink("Send Notification", "SendNotification", new { id = Model.OfferID })
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCreateOffer";
+
+    var groupItem0 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Vacancy Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem0.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem0.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem0.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem0.Items.Add(m => m.VacRef, s=> {
+        s.Caption = "Vacancy Ref";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.ForeColor = System.Drawing.Color.Maroon;
+    });
+    groupItem0.Items.Add(m => m.Description, s =>
+    {
+        s.Caption = "Description";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.ForeColor = System.Drawing.Color.Maroon;
+    });
+    groupItem0.Items.Add(m => m.Purpose, s =>
+    {
+        s.Caption = "Purpose";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.ForeColor = System.Drawing.Color.Maroon;
+    });
+    groupItem0.Items.Add(m => m.SalaryScale, s =>
+    {
+        s.Caption = "Salary Scale";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        ((LabelSettings)s.NestedExtensionSettings).ControlStyle.ForeColor = System.Drawing.Color.Maroon;
+    });
+
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Assignment";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.AppnID, s =>
+    {
+        s.Caption = "Applicant";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetSucessfullApplicants(Model.LastInterviewID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Name";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "AppnID";
+    });
+
+    groupItem.Items.Add(m => m.EmploymentTerms, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetEmploymentTerms();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem.Items.Add(m => m.Job, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Position, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Grade, s =>
+    {
+        s.Caption = "Rank";
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.ReportingTo, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.SupervisedRoles, s =>
+    {
+        s.ColumnSpan = 2;
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+    });
+    groupItem.Items.Add(m => m.Salary, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.TextBox;
+        ((TextBoxSettings)s.NestedExtensionSettings).Properties.DisplayFormatString = "N02";
+
+    });
+    groupItem.Items.Add(m => m.DailyWorkHours);
+    groupItem.Items.Add(m => m.NormalStartTime, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.TimeEdit;
+
+
+    });
+    groupItem.Items.Add(m => m.OtherConditionsOfService, s =>
+    {
+        s.Caption = "Other Terms";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.ColumnSpan = 2;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)s.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)s.NestedExtensionSettings).Properties.Columns = 65;
+        ((MemoSettings)s.NestedExtensionSettings).Properties.MaxLength = 2000;
+    });
+    groupItem.Items.Add(m => m.OfferSendDate, s =>
+    {
+        s.Caption = "Offer Deadline";
+    });
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Location";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem1.Items.Add(m => m.DutyStation);
+    groupItem1.Items.Add(m => m.Department, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Departments");
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+    });
+
+    groupItem1.Items.Add(m => m.PlanID).ClientVisible = false;
+    groupItem1.Items.Add(m => m.LastInterviewID).ClientVisible = false;
+    groupItem1.Items.Add(m => m.VacID).ClientVisible = false;
+    groupItem1.Items.Add(m => m.OfferID).ClientVisible = false;
+    groupItem1.Items.Add(m => m.Status).ClientVisible = false;
+    groupItem1.Items.Add(m => m.Approved).ClientVisible = false;
+
+}).GetHtml()
+
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        <input type="submit" value="Save" class="editbtns" />
+    </div>
+</div>
+
+</div>
+}
+

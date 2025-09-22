@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewBag.Title = "Code Lists";
+}
+<div class="pageTitles">
+    <h4>Code Lists</h4>
+</div>
+
+
+@Html.ActionLink("New Code","CreateCode", new { id = ViewBag.CodeType })
+
+@Html.Action("gvLOVPartial", new { id = ViewBag.CodeType})
+

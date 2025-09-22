@@ -1,0 +1,73 @@
+@{
+    var grid = Html.DevExpress().GridView(settings => {
+        settings.Name = "gvScoreSection";
+        settings.CallbackRouteValues = new { Controller = "Interview", Action = "gvScoreSectionPartial" };
+
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Interview", Action = "gvScoreSectionPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "SectionID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = false;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+
+
+        settings.Columns.Add("TemplateID");
+        //settings.Columns.Add("TargetInterviewType");
+        /*
+                var col1 = settings.Columns.Add("TargetInterviewType", MVCxGridViewColumnType.ComboBox);
+                var cmbProperties1 = col1.PropertiesEdit as ComboBoxProperties;
+                cmbProperties1.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Interview Types");
+                cmbProperties1.TextField = "Description";
+                cmbProperties1.ValueField = "Code";
+                cmbProperties1.ValueType = typeof(string);
+        */
+        settings.Columns.Add("SectionNumber");
+        settings.Columns.Add("Description");
+        settings.Columns.Add("SectionScore");
+
+
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        
+
+        GridViewCommandColumnCustomButton subSectionBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "SubSectionBtn",
+            Text = "Subsections"
+        };
+        settings.CommandColumn.CustomButtons.Add(subSectionBtn);
+        
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ ScoreSectionButtonClick(s, e, '{0};{1}'); }}", Url.Action("EditSection", "Interview"), Url.Action("ScoreSubSections", "Interview"));
+
+
+    });
+    if (ViewData["EditError"] != null){
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

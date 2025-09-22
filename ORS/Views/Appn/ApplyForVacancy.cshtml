@@ -1,0 +1,139 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@model ORS.Models.ApplyVM
+
+@{
+    ViewBag.Title = "Applying For a Vacancy";
+}
+<style>
+    .longCaption{
+        width:100px;
+        height:20px;
+        text-align:left;
+        overflow:auto;
+    }
+</style>
+<div class="pageTitles">
+    <h4>Applying For A Vacancy</h4>
+</div>
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index", "Home", new { }, new {  })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red"><b>@ViewBag.ErrorMessage</b></p>
+    }
+    else
+    {
+        <p style="color:green"><b>@ViewBag.ErrorMessage</b></p>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flApplyForVacancy";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Vacancy Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    
+
+    //groupItem.Items.AddEmptyItem();
+
+    groupItem.Items.Add(m => m.VacRef, s =>
+    {
+        s.Caption = "Vacancy Ref";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListString(Model.VacRef);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.Description, s =>
+    {
+        s.Caption = "Description";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListString(Model.Description);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(m => m.Grade).Caption = "Grade/Rank";
+    
+    groupItem.Items.Add(m => m.CandidateID).ClientVisible = false;
+    groupItem.Items.Add(m => m.BasicChecked).ClientVisible = false;
+    groupItem.Items.Add(m => m.UserName).ClientVisible = false;
+    groupItem.Items.Add(m => m.CandidateName).ClientVisible = false;
+    groupItem.Items.Add(m => m.VacID).ClientVisible = false;
+
+    var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Vacancy Details";
+        groupSettings.ShowCaption = DefaultBoolean.False;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 1;
+    });
+
+    groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+    if (Model.BasicChecked)
+    {
+        groupItem1.Items.Add(m => m.AssertAccuracy, s =>
+        {
+            s.Caption = "I confirm that the information provided in this application is accurate and true to the best of my knowledge!";
+            s.CaptionSettings.Location = LayoutItemCaptionLocation.Left;
+            s.CaptionStyle.CssClass = "longCaption";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.CheckBox;
+            //((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.CandidateID);
+            //((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+
+        });
+    }
+
+}).GetHtml()
+
+
+<div id="buttonPanel" style="width:700px">
+    <div id="editButton" style="float:right;  width:200px; height:30px; ">
+        @if (Model.BasicChecked)
+        {
+            <input type="submit" value="Submit" class="editbtns" />
+        }
+
+    </div>
+</div>
+</div>
+}
+
+</div>
+
+

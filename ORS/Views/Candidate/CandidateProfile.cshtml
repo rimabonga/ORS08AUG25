@@ -1,0 +1,39 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Candidate Profile Report";
+}
+<script type="text/javascript">
+    function onClick() {
+        var reportName = "XtraReport1";
+        var paramName = "paramCand";
+        var paramValue = "10";
+        var reportUrl = reportName + '?' + paramName + '=' + paramValue;
+
+        wdvAppnSummary.OpenReport(reportUrl);
+
+    }
+</script>
+
+<div class="pageTitles">
+    <h4>Candidate Profile Report</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back","Edit",new { id = ViewBag.CandidateID})
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvAppnSummary";
+    //new DevExpress.XtraReports.Web.CachedReportSourceWeb(Model)
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(Model)).GetHtml()

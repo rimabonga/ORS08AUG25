@@ -1,0 +1,261 @@
+﻿@model ORS.Models.CandidateVM
+@{
+    ViewBag.Title = "Candidate Profile";
+}
+
+<script type="text/javascript">
+    function EmplmtButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+       // if (e.buttonID === "DetailBtn") {
+            //var destUrl = url1 + "/" + memoID;
+       //     var destUrl = url + "/" + res3;
+
+       //     window.location.href = destUrl;
+       // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url2 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+
+    function InstnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "MajorBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+    function QualfnButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+        
+    }
+
+
+    function CompetenceButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        //alert("Key Value is " + key);
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            //var destUrl = url1 + "/" + memoID;
+            var destUrl = url + "/" + res3;
+
+            window.location.href = destUrl;
+        }
+
+    }
+</script>
+<div class="pageTitles">
+    <h4>Candidate Profile</h4>
+</div>
+<div>
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Back", "Edit", new { id = Model.CandidateID }) |
+    @Html.ActionLink("Delete", "Delete", new { id = Model.CandidateID })
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flCandidate";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "General";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.CandidateID, item =>
+    {
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+
+
+    });
+
+
+    groupItem.Items.Add(m => m.Gender, item =>
+    {
+        item.Caption = "Gender";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem.Items.Add(m => m.BirthDate, item =>
+    {
+        item.Caption = "Birth Date";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+    groupItem.Items.Add(m => m.Surname, item =>
+    {
+        item.Caption = "Surname";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.FirstName, item =>
+    {
+        item.Caption = "First Name";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem.Items.Add(m => m.MiddleName, item =>
+    {
+        item.Caption = "Middle Names";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contacts";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 3;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem2.Items.Add(m => m.Email, item =>
+    {
+        item.Caption = "Email";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.Phone, item =>
+    {
+        item.Caption = "Phone Contact";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+
+
+    groupItem2.Items.Add(m => m.ResidentialAddress, item =>
+    {
+        item.Caption = "Residential Address";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.PostalAddress, item =>
+    {
+        item.Caption = "Postal Address";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.City, item =>
+    {
+        item.Caption = "City";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.NationalID, item =>
+    {
+        item.Caption = "National ID";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+    groupItem2.Items.Add(m => m.Nationality, item =>
+    {
+        item.Caption = "Nationality";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+    });
+
+}).GetHtml()
+
+
+
+    </div>
+}
+
+<h4>Institutions</h4>
+@Html.Action("gvInstnPartial")
+
+<h4>Qualifications</h4>
+@Html.Action("gvQualfnPartial")
+
+<h4>Publications</h4>
+@Html.Action("gvPublicationPartial")
+
+<h4>Employment History</h4>
+@Html.Action("gvEmplmtPartial")
+
+<h4>Referees</h4>
+@Html.Action("gvRefereePartial")
+
+<h4>Competences</h4>
+@Html.Action("gvCompetencePartial")
+
+
+

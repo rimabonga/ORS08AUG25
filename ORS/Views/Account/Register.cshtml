@@ -1,0 +1,81 @@
+@{ Layout = "~/Views/Shared/_lightLayout.cshtml"; }
+@model ORS.Models.RegisterModel
+
+<div class="accountHeader" style="margin-left:20px;">
+    <h2>Create a New Account</h2>
+    @if (!(bool)ViewBag.IsRegistered)
+    {
+        <p>Use the form below to create a new account.</p>
+        if (!(bool)ViewBag.ProcessResult)
+        {
+            <p style="color:red">@ViewBag.ErrorMessage</p>
+        }
+
+        using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+
+
+            @Html.DevExpress().TextBoxFor(m => m.Email, tb =>
+            {
+                tb.Properties.Caption = "Email";
+                tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+                tb.ShowModelErrors = true;
+                tb.Properties.ValidationSettings.Display = Display.Dynamic;
+                tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+                tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+            }).GetHtml()
+
+            @Html.DevExpress().TextBoxFor(m => m.Password, tb =>
+            {
+                tb.Properties.Caption = "Password";
+                tb.Properties.Password = true;
+                tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+                tb.ShowModelErrors = true;
+                tb.Properties.ValidationSettings.Display = Display.Dynamic;
+                tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+                tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+            }).GetHtml()
+
+            @Html.DevExpress().TextBoxFor(m => m.ConfirmPassword, tb =>
+            {
+                tb.Properties.Caption = "Confirm Password";
+                tb.Properties.Password = true;
+                tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+                tb.ShowModelErrors = true;
+                tb.Properties.ValidationSettings.Display = Display.Dynamic;
+                tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+                tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+            }).GetHtml()
+
+            @Html.DevExpress().TextBoxFor(m => m.UserName, tb =>
+            {
+                tb.ClientVisible = false;
+                tb.Properties.Caption = "User Name";
+                tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+                tb.ShowModelErrors = true;
+                tb.Properties.ValidationSettings.Display = Display.Dynamic;
+                tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+                tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+            }).GetHtml()
+
+            <br />
+            @Html.DevExpress().Button(b =>
+            {
+                b.Name = "Button";
+                b.Text = "Register";
+                b.UseSubmitBehavior = true;
+            }).GetHtml()
+        }
+
+
+
+    }
+    else
+    {
+        <p>You have been successfully registered. Click <b> @Html.ActionLink("Login", "Login", "Account")</b> to login</p>
+    }
+
+
+</div>

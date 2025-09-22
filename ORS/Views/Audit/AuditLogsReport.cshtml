@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Audit Logs";
+}
+
+
+<div class="pageTitles">
+    <h4>Audit Logs</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvAuditLogs";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.Reports.AuditLogReport())).GetHtml()

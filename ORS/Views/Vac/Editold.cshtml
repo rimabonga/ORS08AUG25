@@ -1,0 +1,194 @@
+﻿@model ORS.Models.VacCreateVM
+
+
+<h4>Edit Vacancy</h4>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @Html.DevExpress().FormLayout(settings => {
+       settings.Name = "flEditVacancy";
+
+       var groupItem = settings.Items.AddGroupItem(groupSettings => {
+           groupSettings.Caption = "Job Description";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+       groupItem.Items.Add(m => m.VacRef, item => {
+           item.Caption = "Vacancy Reference";
+           item.HelpText = "Enter a unique reference for the new vacancy. The reference will appear on the advertisement";
+       });
+       groupItem.Items.Add(m => m.Description, item => {
+           item.HelpText = "Enter a brief description of the vacancy e.g. Bank Examiners (20 positions)";
+       });
+       groupItem.Items.Add(m => m.Purpose, item =>
+       {
+           item.HelpText = "Briefly describe the purpose of the position";
+       });
+
+       groupItem.Items.Add(m => m.Duties, item =>
+       {
+           item.Caption = "Duties";
+           item.HelpText = "Enter the duties of the position";
+       });
+       groupItem.Items.Add(m => m.Responsibilities, item =>
+       {
+           item.HelpText = "Enter the responsibilites of the position";
+       });
+
+       var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Location and Salary";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem4.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem4.Items.Add(m => m.AvailableSlots, item =>
+       {
+           item.Caption = "Available Positions";
+           item.HelpText = "Enter the number of available positions for the vacancy";
+       });
+
+       groupItem4.Items.Add(m => m.DutyStation, item => {
+           item.Caption = "Duty Station";
+           item.HelpText = "Enter the location of the position (where applicable)";
+       });
+       groupItem4.Items.Add(m => m.SalaryScale, item => {
+           item.Caption = "Salary Scale";
+           item.HelpText = "Specify the salary scale for the position";
+       });
+       groupItem4.Items.Add(m => m.SalaryRange, item => {
+           item.Caption = "Salary Range";
+           item.HelpText = "Specify the salary range for the position";
+       });
+
+       var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Eligibility Criteria";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem1.Items.Add(m => m.MinimumAge, item => {
+           item.Caption = "Minimum Age";
+           item.HelpText = "Enter the minimum age for this position in years.  The system truncates the ages";
+       });
+       groupItem1.Items.Add(m => m.MaximumAge, item => {
+           item.Caption = "Maximum Age";
+           item.HelpText = "Enter the maximum age for this position in years.  The system truncates the ages";
+       });
+       groupItem1.Items.Add(m => m.MinimumWorkExperience, item => {
+           item.Caption = "Minimum Years of Experience";
+           item.HelpText = "Enter the minimum years of working experience for the position";
+       });
+
+       var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Approvals";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+       groupItem2.Items.Add(m => m.FirstApprover, item => {
+           item.Caption = "First Approver";
+           item.HelpText = "Enter the first approver for the vacancy";
+       });
+
+       groupItem2.Items.Add(m => m.SecondApprover, item => {
+           item.Caption = "Second Approver";
+           item.HelpText = "Enter the second approver for the position (where necessary)";
+       });
+
+       groupItem2.Items.Add(m => m.ThirdApprover, item => {
+           item.Caption = "Third Approver";
+           item.HelpText = "Enter the third approver for the position (where necessary)";
+       });
+
+       var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Publication Details";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem3.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem3.Items.Add(m => m.PublishDate, item => {
+           item.Caption = "Publish Date";
+           item.HelpText = "Specify the date on which the vacancy should be published to the target audience";
+       });
+       groupItem3.Items.Add(m => m.ValidityPeriod, item => {
+           item.Caption = "Validity Period";
+           item.HelpText = "Specify the validity period of the advert in days";
+       });
+
+       groupItem3.Items.Add(m => m.TargetAudience, item =>
+       {
+           item.Caption = "Target Audience";
+           item.HelpText = "Indicate whether the vacancy is available to the public or not";
+       });
+
+       groupItem3.Items.Add(i =>
+       {
+           i.ShowCaption = DefaultBoolean.False;
+       }).SetNestedContent(() =>
+       {
+           ViewContext.Writer.Write("<div style='float:right'>");
+           Html.DevExpress().Button(btnSettings =>
+           {
+               btnSettings.Name = "btnUpdate";
+               btnSettings.Text = "Update";
+               //btnSettings.UseSubmitBehavior = true;
+               btnSettings.ClientSideEvents.Click = "function(s, e){ gvVacList.UpdateEdit(); }";
+           }).Render();
+           Html.DevExpress().Button(btnSettings =>
+           {
+               btnSettings.Name = "btnCancel";
+               btnSettings.Text = "Cancel";
+               
+               btnSettings.Style[HtmlTextWriterStyle.MarginLeft] = "5px";
+               btnSettings.ClientSideEvents.Click = "function(s, e){ gvVacList.CancelEdit(); }";
+           }).Render();
+           ViewContext.Writer.Write("</div>");
+       });
+
+
+   }).GetHtml()
+
+        
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

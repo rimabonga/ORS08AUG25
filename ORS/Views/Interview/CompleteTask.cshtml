@@ -1,0 +1,129 @@
+﻿@model ORS.Models.InterviewSummaryVM
+@{
+    ViewBag.Title = "Complete Task";
+}
+<div class="pageTitles">
+    <h4>Complete Task</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back to List", "Index", new { id = Model.PlanID }, new { })
+    </p>
+    <hr />
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.DevExpress().FormLayout(settings =>
+       {
+           settings.Name = "flCompleteInterview";
+
+           var groupItem = settings.Items.AddGroupItem(groupSettings =>
+           {
+               groupSettings.Caption = "Interview Summary";
+               groupSettings.ShowCaption = DefaultBoolean.True;
+               groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+               groupSettings.ColumnCount = 2;
+           });
+
+           groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+           groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+           groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+
+           groupItem.Items.Add(m => m.TotalPassed, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalFailed, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+
+           groupItem.Items.Add(m => m.TotalScheduled, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalAssessed, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalCanceled, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalPending, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalPassed, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+           groupItem.Items.Add(m => m.TotalFailed, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+               item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+               ((LabelSettings)item.NestedExtensionSettings).ControlStyle.CssClass = "lblText";
+           });
+
+
+           groupItem.Items.Add(m => m.ConfirmAction, item =>
+           {
+               item.CaptionStyle.CssClass = "ctlCaption";
+           });
+           groupItem.Items.Add(m => m.InterviewID).ClientVisible = false;
+
+
+
+       }).GetHtml()
+
+
+            <div id="buttonPanel" style="width:700px">
+                <div id="editButton" style="float:right;  width:200px; height:30px; ">
+                    <input type="submit" value="Complete" class="editbtns" />
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+
+
+

@@ -1,0 +1,102 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.NotificationVM
+
+@{
+    ViewBag.Title = "Create Notification";
+}
+ 
+<div class="pageTitles">
+    <h4>Create Notification</h4>
+</div>
+
+<div class="linkPanel">
+    @Html.ActionLink("Home", "Index","Home", new { }, new { })
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flNotification";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Notification Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.MessageType, item =>
+    {
+        item.Caption = "Message Type";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetMessageTypes();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+    groupItem.Items.AddEmptyItem();
+    groupItem.Items.Add(m => m.Username, item =>
+    {
+        item.Caption = "To";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.Subject, item =>
+    {
+        item.ColumnSpan = 2;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+    });
+    groupItem.Items.Add(m => m.Message, item => {
+        item.ColumnSpan = 2;
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionSettings.Width = Unit.Percentage(100);
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.Memo;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Rows = 5;
+        ((MemoSettings)item.NestedExtensionSettings).Properties.Columns = 65;
+    });
+
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Send" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+
+</div>
+

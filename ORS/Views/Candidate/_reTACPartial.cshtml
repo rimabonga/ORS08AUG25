@@ -1,0 +1,46 @@
+@using ORS.Controllers;
+
+@Html.DevExpress().HtmlEditor(settings =>
+{
+    settings.Name = "HtmlEditor";
+    settings.CallbackRouteValues = new { Controller = "Candidate", Action = "HtmlEditorPartial" };
+    settings.Width = 800;
+    settings.Height = 200;
+    settings.ToolbarMode = HtmlEditorToolbarMode.None;
+
+
+    settings.Settings.AllowDesignView = false;
+    settings.Settings.AllowHtmlView = false;
+    settings.Settings.AllowPreview = true;
+    settings.Html = "<h2 style = 'color:blue;'> Please carefully read the terms and conditions below and before continuing check the box labelled &ldquo;I confirm that I have read and understood the terms and conditions related to creation of a profile on this website and accept to be bound by them!&rdquo;</h2>" +
+    "<h3> Oracle Technology Network License Agreement</h3>" +
+    "<p><strong> Oracle is willing to authorize Your access to software associated with this License Agreement(&ldquo;Agreement&rdquo;) only upon the condition that You accept that this Agreement governs Your use of the software.By selecting the &ldquo;Accept License Agreement&rdquo; button or box(or the equivalent) or installing or using the Programs You indicate Your acceptance of this Agreement and Your agreement, as an authorized representative of Your company or organization(if being acquired for use by an entity) or as an individual, to comply with the license terms that apply to the software that You wish to download and access. If You are not willing to be bound by this Agreement, do not select the &ldquo;Accept License Agreement&rdquo; button or box(or the equivalent) and do not download or access the software. </strong></p>" +
+    "<p style='color:red;'><strong> Definitions </strong></p>" +
+    "<p>&quot;Oracle &quot; refers to Oracle America, Inc. &quot;You&quot; and &quot;Your&quot; refers to (a) a company or organization (each an &ldquo;Entity&rdquo;) accessing the Programs, if use of the Programs will be on behalf of such Entity; or (b) an individual accessing the Programs, if use of the Programs will not be on behalf of an Entity. &ldquo;Contractors&rdquo; refers to Your agents and contractors (including, without limitation, outsourcers). &quot;Program(s)&quot; refers to Oracle software provided by Oracle pursuant to this Agreement and any updates, error corrections, and / or Program Documentation provided by Oracle. &ldquo;Program Documentation&rdquo; refers to Program user manuals and Program installation manuals, if any.If available, Program Documentation may be delivered with the Programs and / or may be accessed from &ldquo;Separate Terms&rdquo; refers to separate license terms that are specified in the Program Documentation, readmes or notice files and that apply to Separately Licensed Third Party Technology. &ldquo;Separately Licensed Third Party Technology&rdquo; refers to third party technology that is licensed under Separate Terms and not under the terms of this Agreement. </p>" +
+    "<p><strong>License Rights and Restrictions</strong></p>" +
+    "<p> Oracle grants You a nonexclusive, nontransferable, limited license to internally use the Programs, subject to the restrictions stated in this Agreement, only for the purpose of developing, testing, prototyping, and demonstrating Your application and only as long as Your application has not been used for any data processing, business, commercial, or production purposes, and not for any other purpose.You may allow Your Contractor(s) to use the Programs, provided they are acting on Your behalf to exercise license rights granted in this Agreement and further provided that You are responsible for their compliance with this Agreement in such use.You will have a written agreement with Your Contractor(s) that strictly limits their right to use the Programs and that otherwise protects Oracle&rsquo;s intellectual property rights to the same extent as this Agreement. You may make copies of the Programs to the extent reasonably necessary to exercise the license rights granted in this Agreement. You may make one copy of the Programs for backup purposes. </p>" +
+    "<p> Further, You may not: </p>" +
+    "<ul>" +
+    "<li> remove or modify any Program markings or any notice of Oracle&rsquo;s or a licensor&rsquo;s proprietary rights; </li>" +
+    "<li> make the Programs available in any manner to any third party(other than Contractors acting on Your behalf as set forth in this Agreement); </li>" +
+    "<li> use the Programs to provide third party training; </li>" +
+    "<li> assign this Agreement or distribute, give, or transfer the Programs or an interest in them to any third party, except as expressly permitted in this Agreement for Contractors (the foregoing shall not be construed to limit the rights You may otherwise have with respect to Separately Licensed Third Party Technology); </li>" +
+    "<li> cause or permit reverse engineering (unless required by law for interoperability), disassembly or decompilation of the Programs; and</li>" +
+    "<li> disclose results of any Program benchmark tests without Oracle&rsquo;s prior consent. </li>" +
+    "</ul>" +
+    "<p> The Programs may contain source code that, unless expressly licensed in this Agreement for other purposes(for example, licensed under an open source license), is provided solely for reference purposes pursuant to the terms of this Agreement and may not be modified. </p>" +
+    "<p> All rights not expressly granted in this Agreement are reserved by Oracle.If You want to use the Programs or Your application for any purpose other than as expressly permitted under this Agreement, You must obtain from Oracle or an Oracle reseller a valid Programs license under a separate agreement permitting such use. However, You acknowledge that the Programs may not be intended for production use and/or Oracle may not make a version of the Programs available for production or other purposes; any development or other work You undertake with the Programs is at Your sole risk. </p>" +
+    "<p><strong> Ownership</strong>" +
+    "</p>" +
+    "<p>  Oracle or its licensors retain all ownership and intellectual property rights to the Programs. </p>" +
+    "<p><strong> Third-Party Technology  </strong>" +
+    "</p>" +
+    "<p>  The Programs may contain or require the use of third party technology that is provided with the Programs. Oracle may provide certain notices to You in Program Documentation, readmes or notice files in connection with such third party technology. Third party technology will be licensed to You either under the terms of this Agreement or, if specified in the Program Documentation, readmes or notice files, under Separate Terms.Your rights to use Separately Licensed Third Party Technology under Separate Terms are not restricted in any way by this Agreement.However, for clarity, notwithstanding the existence of a notice, third party technology that is not Separately Licensed Third Party Technology shall be deemed part of the Programs and is licensed to You under the terms of this Agreement. </p>" +
+    "<p><strong> Source Code for Open Source Software</strong>" +
+    "</p>" +
+    "<p>  For software that you receive from Oracle in binary form that is licensed under an open source license that gives you the right to receive the source code for that binary, you can obtain a copy of the applicable source code from https://oss.oracle.com/sources/ or http://www.oracle.com/goto/opensourcecode. If the source code for such software was not provided to you with the binary, you can also receive a copy of the source code on physical media by submitting a written request pursuant to the instructions in the &quot;Written Offer for Source Code&quot; section of the latter website. </p>" +
+    "<p><strong> Export Controls  </strong>" +
+    "</p>"
+    ;
+
+}).GetHtml()

@@ -1,0 +1,82 @@
+﻿@model ORS.Models.EnableAccountModel
+
+@{
+    ViewBag.Title = "Change Account Status";
+}
+
+<h4>Change User Account Status</h4>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div id="flDet" style="width:inherit">
+
+        @Html.DevExpress().FormLayout(settings =>
+   {
+       settings.Name = "ChangeAccountStatusFormLayout";
+
+       var groupItem = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Identifiers";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 1;
+       });
+
+       groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+       groupItem.Items.Add(m => m.UserID).ClientVisible = false;
+       groupItem.Items.Add(m => m.UserName).ClientVisible = false;
+
+       groupItem.Items.Add(m => m.Active);
+
+       groupItem.Items.Add(m => m.Status, s =>
+       {
+           s.ClientVisible = false;
+           s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+           ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetEnableStatus();
+
+       });
+
+       groupItem.Items.Add(m => m.InActiveAfter, item =>
+       {
+           item.Caption = "Inactive After";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+           ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+           ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+           ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+       });
+
+
+
+
+   }).GetHtml()
+    </div>
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:120px; height:30px; ">
+            <input type="submit" value="OK" class="editbtns" />
+        </div>
+
+        <div id="backButton" style="float:right;  width:120px; height:40px; ">
+            @Html.ActionLink("Back to List", "Users", new { }, new { @class = "navbtn" })
+        </div>
+
+    </div>
+
+}
+
+

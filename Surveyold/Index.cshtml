@@ -1,0 +1,15 @@
+﻿@model IEnumerable<ORS.Models.Survey>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Questions", "SurveyQuestions") |
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+
+@Html.Action("gvSurveyPartial", "Survey")

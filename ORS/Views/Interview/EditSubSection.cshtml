@@ -1,0 +1,132 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.ScoreSubSectionVM
+
+@{
+    ViewBag.Title = "Edit Score Sub Section";
+}
+<div class="pageTitles">
+    <h4>Edit Score Sub Section</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Back to List", "ScoreSubSections", new { id = ViewBag.SectionID }, new { })
+    </p>
+    <hr />
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+        
+    
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flScoreSubSection";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Score Sub Section";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    /*
+    groupItem.Items.Add(m => m.SectionID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.SectionID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+    */
+
+
+    /*
+    groupItem.Items.Add(m => m.SectionID, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.ListInt(Model.TemplateID);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+    });
+    */
+
+
+    groupItem.Items.Add(m => m.SubSectionNumber, item =>
+    {
+        item.Caption = "Sub Section Number";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.Description, item =>
+    {
+        item.Caption = "Description";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    /*
+        groupItem.Items.Add(m => m.TargetInterviewType, s =>
+        {
+            s.Caption = "Target Interview Type";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Interview Types");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+
+        });
+
+        */
+    groupItem.Items.Add(m => m.SubSectionScore, item =>
+    {
+        item.Caption = "Sub Section Score";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem.Items.Add(m => m.SubSectionID).ClientVisible = false;
+    groupItem.Items.Add(m => m.SectionID).ClientVisible = false;
+
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+
+</div>
+
+
+
+

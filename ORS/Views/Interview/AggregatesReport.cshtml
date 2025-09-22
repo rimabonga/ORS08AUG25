@@ -1,0 +1,27 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@{
+    ViewBag.Title = "Aggregates Report";
+}
+
+
+<div class="pageTitles">
+    <h4>Aggregates Report</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home")
+    </p>
+</div>
+
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "wdvAggregates";
+}).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ORS.Reports.AggregatesReport())).GetHtml()

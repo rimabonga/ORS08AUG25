@@ -1,0 +1,53 @@
+@{ Layout = "~/Views/Shared/_lightLayout.cshtml"; }
+@model ORS.Models.RegisterModel
+
+<div class="accountHeader" style="margin-left:20px;">
+    <h2>Send Email Verification Link</h2>
+
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <p style="color:red">@ViewBag.ErrorMessage</p>
+    }
+    else
+    {
+        <p style="color:green">@ViewBag.ErrorMessage</p>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.DevExpress().TextBoxFor(m => m.UserName, tb =>
+        {
+            tb.Properties.Caption = "User Name";
+            tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+            tb.ShowModelErrors = true;
+            tb.Properties.CaptionSettings.RequiredMarkDisplayMode = EditorRequiredMarkMode.Required;
+            tb.Properties.ValidationSettings.Display = Display.Dynamic;
+            tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+            tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+        }).GetHtml()
+
+        @Html.DevExpress().TextBoxFor(m => m.Email, tb =>
+        {
+            tb.Properties.Caption = "Email";
+            tb.Properties.CaptionSettings.Position = EditorCaptionPosition.Top;
+            tb.Properties.CaptionSettings.RequiredMarkDisplayMode = EditorRequiredMarkMode.Required;
+            tb.ShowModelErrors = true;
+            tb.Properties.ValidationSettings.Display = Display.Dynamic;
+            tb.Properties.ValidationSettings.ErrorDisplayMode = ErrorDisplayMode.Text;
+            tb.Properties.ValidationSettings.ErrorTextPosition = ErrorTextPosition.Bottom;
+        }).GetHtml()
+
+        <br />
+        @Html.DevExpress().Button(b =>
+        {
+            b.Name = "Button";
+            b.Text = "Resend Link";
+            b.UseSubmitBehavior = true;
+        }).GetHtml()
+    }
+
+
+
+</div>

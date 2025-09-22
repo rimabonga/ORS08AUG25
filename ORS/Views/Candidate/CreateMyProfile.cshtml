@@ -1,0 +1,176 @@
+﻿@model ORS.Models.CandidateVM
+
+@{
+    ViewBag.Title = "Create My Profile";
+}
+
+@Html.ActionLink("Home", "Index","Home", new { }, new {  })
+
+@if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    <h4>Create My Profile</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flMyCandidateProfile";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "General";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.Surname, item =>
+    {
+        item.Caption = "Surname";
+    });
+    groupItem.Items.Add(m => m.FirstName, item =>
+    {
+        item.Caption = "First Name";
+    });
+    groupItem.Items.Add(m => m.MiddleName, item =>
+    {
+        item.Caption = "Middle Names";
+    });
+    groupItem.Items.AddEmptyItem();
+
+    groupItem.Items.Add(m => m.Gender, item =>
+    {
+        item.Caption = "Gender";
+        item.Visible = true;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGender();
+
+    });
+    groupItem.Items.Add(m => m.BirthDate, item =>
+    {
+        item.Caption = "Birth Date";
+        item.Visible = true;
+        item.HelpText = "Please take care to enter a vaoid date of birth. This field once saved CANNOT be modified!";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+
+    });
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Contacts";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Box;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    if (Model.Email == null)
+    {
+        groupItem2.Items.Add(m => m.Email);
+    }
+    else
+    {
+        groupItem2.Items.Add(m => m.Email, item=> {
+            item.ClientVisible = false;
+        });
+    }
+
+
+    groupItem2.Items.Add(m => m.Phone, item =>
+    {
+        item.Caption = "Phone Contact";
+    });
+    groupItem2.Items.Add(m => m.ResidentialAddress, item =>
+    {
+        item.Caption = "Residential Address";
+    });
+    groupItem2.Items.Add(m => m.PostalAddress, item =>
+    {
+        item.Caption = "Postal Address";
+    });
+    groupItem2.Items.Add(m => m.City, item =>
+    {
+        item.Caption = "City";
+    });
+    groupItem2.Items.Add(m => m.NationalID, item =>
+    {
+        item.Caption = "National ID";
+    });
+    groupItem2.Items.Add(m => m.PassportNo);
+    groupItem2.Items.Add(m => m.Nationality, item =>
+    {
+        item.Caption = "Nationality";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Nationality");
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueField = "Code";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.TextField = "Description";
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem2.Items.Add(m => m.UserName).ClientVisible = false;
+
+    /*
+    groupItem.Items.Add(m => m.CV, item =>
+    {
+        item.HelpText = "Help text for CV";
+    });
+
+    groupItem.Items.Add(m => m.Portrait, item =>
+    {
+        item.HelpText = "Help text for Portrait";
+    });
+    groupItem.Items.Add(m => m.NIDFront, item =>
+    {
+        item.HelpText = "Help text for NIDFront";
+    });
+    groupItem.Items.Add(m => m.NIDBack, item =>
+    {
+        item.HelpText = "Help text for NIDBack";
+    });
+    groupItem.Items.Add(m => m.BirthCertificate, item =>
+    {
+        item.HelpText = "Help text for BirthCertificate";
+    });
+    */
+}).GetHtml()
+
+    
+
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+
+    </div>
+
+
+</div>
+}
+
+
+

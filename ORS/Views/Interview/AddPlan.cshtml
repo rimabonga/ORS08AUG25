@@ -1,0 +1,182 @@
+﻿@model ORS.Models.PlanVM
+@{
+    ViewBag.Title = "Add Plan";
+}
+
+<script type="text/javascript">
+    function PlanButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+       // if (e.buttonID === "DetailBtn") {
+            //var destUrl = url1 + "/" + memoID;
+       //     var destUrl = url + "/" + res3;
+
+       //     window.location.href = destUrl;
+       // }
+
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl1 = url1 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+        else if (e.buttonID == "InterviewBtn") {
+            var destUrl2 = url2 + "/" + res3;
+            window.location.href = destUrl2;
+        }
+
+    }
+
+    function GetSelectedVacanciesAndSave() {
+        var items = lbxVacList.GetSelectedItems();
+        var lst = "";
+        for (var i = items.length - 1; i >= 0; i = i - 1) {
+            if (lst.length == 0) {
+                lst = items[i].value + ";";
+            }
+            else {
+                lst = items[i].value + ";" + lst;
+            }
+        }
+
+        VacList.SetValue(lst);
+        document.getElementById("btnSubmit").click();
+    }
+
+    </script>
+<div class="pageTitles">
+    <h4>Add Plan</h4>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Interview Plans","InterviewPlans")
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+    <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+    <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+       
+
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flInterviewPlan";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        if (Model.PlanID == null)
+        {
+            groupSettings.Caption = "New Plan";
+        }
+        else
+        {
+            groupSettings.Caption = "Plan Details";
+        }
+
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+    groupItem.Items.Add(m => m.PlanName, s=>{
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.ColumnSpan = 2;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+        s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+
+    });
+    groupItem.Items.Add(m => m.AutoSchedule, s =>
+    {
+        s.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem.Items.Add(m => m.PlanStatus, s =>
+    {
+        s.Caption = "Status";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetGeneralStatuses();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+
+    });
+
+    groupItem.Items.Add(s => {
+        s.Name = "lbxVacList";
+        s.Caption = "Plan Vacancies";
+        s.CaptionStyle.CssClass = "ctlCaption";
+        s.CaptionSettings.Location = LayoutItemCaptionLocation.Top;
+        s.ColumnSpan = 2;
+        s.NestedExtensionSettings.Width = Unit.Percentage(100);
+        s.Width = Unit.Pixel(400);
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ListBox;
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetAllPublishedVacancies();
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "VacID";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.TextField = "VacRef";
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(int);
+        ((ListBoxSettings)s.NestedExtensionSettings).Properties.SelectionMode = ListEditSelectionMode.Multiple;
+        ((ListBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+        {
+            if (Model.VacList != null)
+            {
+                MVCxListBox listBox = (MVCxListBox)sender;
+                for (int j = 0; j < listBox.Items.Count; j++)
+                {
+                    var item = listBox.Items[j];
+                    string[] vacList = Model.VacList.Split(';');
+                    for (int k = 0; k < vacList.Length; k++)
+                    {
+                        var selectedVac = vacList[k];
+                        if (item.Value.ToString() == selectedVac)
+                        {
+                            listBox.Items[j].Selected = true;
+                        }
+                    }
+                }
+            }
+
+        };
+
+
+
+    });
+
+
+    groupItem.Items.Add(m => m.PlanID).ClientVisible = false;
+    groupItem.Items.Add(m => m.VacList).ClientVisible = false;
+
+}).GetHtml()
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" id="btnSubmit" value="Save" class="editbtns" style="visibility:hidden"/>
+            <button type="button" class="editbtns" onclick="GetSelectedVacanciesAndSave()">Save</button>
+        </div>
+    </div>
+</div>
+}

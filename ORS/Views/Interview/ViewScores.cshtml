@@ -1,0 +1,107 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model IEnumerable<ORS.Models.ScoresListVM>
+
+@{
+    ViewBag.Title = "Scores";
+}
+
+<script type="text/javascript">
+    function ScoreButtonClick(s, e, url) {
+        var key = s.GetRowKey(e.visibleIndex);
+
+
+        /*
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url + "/" + res3;
+            window.location.href = destUrl;
+        }
+        */
+        var res = url.split(";")
+        var url1 = res[0];
+        var url2 = res[1];
+
+        var res3 = key;
+
+        if (e.buttonID === "EditBtn") {
+            var destUrl = url1 + "/" + res3;
+            window.location.href = destUrl;
+        }
+        else if (e.buttonID == "DetailBtn") {
+            var destUrl1 = url2 + "/" + res3;
+            window.location.href = destUrl1;
+        }
+
+    }
+
+
+    function gvScore_OnSelectionChanged(s, e) {
+
+        var m = "";
+        var notification = s.GetSelectedKeysOnPage();
+        m = notification[0];
+        if (notification.length === 1) {
+            //SelectRow.SetText(String(m));
+            //SelectedRow.SetValue(m);
+            document.getElementById("SelectLink").setAttribute("href", "../../Interview/SelectAggregate/" + m);
+            document.getElementById("DeselectLink").setAttribute("href", "../../Interview/DeselectAggregate/" + m);
+            document.getElementById("ApprovalLink").setAttribute("href", "../../Interview/ApproveAggregate/" + m);
+            document.getElementById("NotifyLink").setAttribute("href", "../../Interview/NotifyApplicant/" + m);
+        }
+    }
+
+</script>
+<div class="pageTitles">
+    <h4>Scores</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home") |
+        @Html.ActionLink("Aggregates", "CreateAggregate", new { id = ViewBag.InterviewID }) |
+        @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "SelectLink";
+            settings.NavigateUrl = "http://";
+            settings.Properties.Text = "Select";
+        }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "DeselectLink";
+            settings.NavigateUrl = "http://";
+            settings.Properties.Text = "Deselect";
+        }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "ApprovalLink";
+            settings.NavigateUrl = "http://";
+            settings.Properties.Text = "Approval";
+        }).GetHtml() |
+        @Html.DevExpress().HyperLink(settings =>
+        {
+            settings.Name = "NotifyLink";
+            settings.NavigateUrl = "http://";
+            settings.Properties.Text = "Notify";
+        }).GetHtml()
+    </p>
+    <hr />
+</div>
+
+<div class="formBody">
+    @Html.Action("gvScorePartial", new { id = ViewBag.InterviewID })
+</div>
+
+
+
+
+
+
+
+

@@ -1,0 +1,51 @@
+@{
+    var cardView = Html.DevExpress().CardView(settings => {
+        settings.Name = "cvJobs";
+        settings.CallbackRouteValues = new { Controller = "Home", Action = "cvJobsPartial" };
+        //settings.Width = Unit.Percentage(25);
+        //settings.SettingsEditing.AddNewCardRouteValues = new { Controller = "Home", Action = "cvJobsPartialAddNew" };
+        //settings.SettingsEditing.UpdateCardRouteValues = new { Controller = "Home", Action = "cvJobsPartialUpdate" };
+        //settings.SettingsEditing.DeleteCardRouteValues = new { Controller = "Home", Action = "cvJobsPartialDelete" };
+        settings.SettingsEditing.Mode = CardViewEditingMode.EditForm;
+        settings.SettingsBehavior.ConfirmDelete = true;
+        settings.SettingsBehavior.AllowFocusedCard = true;
+        settings.SettingsPager.SettingsTableLayout.ColumnCount = 4;
+        settings.SettingsPager.SettingsTableLayout.RowsPerPage = 2; ;
+
+        settings.KeyFieldName = "VacID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowHeaderPanel = true;
+        settings.Settings.ShowHeaderFilterButton = false;
+        settings.SettingsBehavior.AllowSelectByCardClick = true;
+
+        
+        settings.Columns.Add("VacRef").Caption = "Job Reference No";
+        settings.Columns.Add("Description").Caption = "Job Title";
+        //settings.Columns.Add("EmploymentTerms").Caption = "Engagement Terms";
+        settings.Columns.Add("Grade").Caption = "Rank";
+        settings.Columns.Add("AvailableSlots").Caption = "Positions";
+        settings.Columns.Add("EndDate").Caption = "Application Deadline";
+        settings.ClientSideEvents.SelectionChanged = "function(s,e){s.GetSelectedFieldValues('VacID;VacRef', OnGetValues);}";
+
+        settings.CardLayoutProperties.Items.AddCommandItem(i => {
+            i.ShowNewButton = false;
+            i.ShowEditButton = false;
+            i.ShowDeleteButton = false;
+        });
+        settings.CardLayoutProperties.ColumnCount = 1;
+        settings.CardLayoutProperties.Items.AddEditModeCommandItem();
+        //settings.CardLayoutProperties.Items.Add("VacID");
+        settings.CardLayoutProperties.Items.Add("VacRef");
+        settings.CardLayoutProperties.Items.Add("Description");
+        //settings.CardLayoutProperties.Items.Add("Purpose");
+        settings.CardLayoutProperties.Items.Add("Grade");
+        settings.CardLayoutProperties.Items.Add("AvailableSlots");
+        settings.CardLayoutProperties.Items.Add("EndDate");
+    });
+
+    if (ViewData["EditError"] != null){
+        cardView.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@cardView.Bind(Model).GetHtml()

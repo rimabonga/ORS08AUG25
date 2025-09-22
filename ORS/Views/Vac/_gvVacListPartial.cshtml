@@ -1,0 +1,128 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "gvVacList";
+        /*settings.SetContent(() =>
+        {
+            ViewContext.Writer.Write(Html.AntiForgeryToken().ToHtmlString());
+        });
+        */
+
+        settings.CallbackRouteValues = new { Controller = "Vac", Action = "gvVacListPartial" };
+
+        settings.SettingsEditing.DeleteRowRouteValues = new { Controller = "Vac", Action = "gvVacListPartialDelete" };
+        settings.SettingsEditing.Mode = GridViewEditingMode.EditFormAndDisplayRow;
+        settings.SettingsBehavior.ConfirmDelete = true;
+        settings.SettingsBehavior.AllowFocusedRow = true;
+
+
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowNewButton = false;
+        settings.CommandColumn.ShowDeleteButton = true;
+        settings.CommandColumn.ShowEditButton = false;
+
+        settings.KeyFieldName = "VacID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSelectSingleRowOnly = true;
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.ClientSideEvents.SelectionChanged = "gvVacList_OnSelectionChanged";
+        settings.PreRender = (sender, e) =>
+        {
+            MVCxGridView gridView = sender as MVCxGridView;
+            if ((gridView != null) )
+            {
+
+
+                gridView.Selection.SelectRow(0);
+
+            }
+
+        };
+        settings.Columns.Add("Status");
+        settings.Columns.Add("VacID").Caption = "ID";
+        settings.Columns.Add("VacRef").Caption = "Ref";
+        settings.Columns.Add("Description");
+        settings.Columns.Add("Grade").Caption = "Rank";
+        //settings.Columns.Add("ReportingTo").Caption = "Supervisor";
+        settings.Columns.Add("AvailableSlots").Caption = "Positions";
+        settings.Columns.Add("NumberOfAppns").Caption = "Applications";
+
+        var col1 = settings.Columns.Add("PublishDate", MVCxGridViewColumnType.DateEdit);
+        col1.Caption = "Publish Date";
+        var dtProperties1 = col1.PropertiesEdit as DateEditProperties;
+        dtProperties1.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        //settings.Columns.Add("EndDate").Caption = "End Date";
+
+        var col2 = settings.Columns.Add("EndDate", MVCxGridViewColumnType.DateEdit);
+        var dtProperties2 = col2.PropertiesEdit as DateEditProperties;
+        dtProperties2.DisplayFormatString = "{0 : dd-MMM-yy}";
+
+        settings.Columns.Add("TargetAudience").Caption = "Target";
+        settings.Columns.Add("SalaryScale").Caption = "Scale";
+        //settings.Columns.Add("SalaryRange").Caption = "Salary Range";
+        //settings.Columns.Add("Duties");
+        //settings.Columns.Add("Responsibilities");
+        settings.Columns.Add("MinimumAge").Caption = "Min. Age";
+        settings.Columns.Add("MaximumAge").Caption = "Max. Age";
+        settings.Columns.Add("MinimumWorkExperience").Caption = "Experience";
+
+        settings.Columns.Add("CurrentProcessOwner").Caption = "Owner";
+        //settings.Columns.Add("Purpose");
+        //settings.Columns.Add("DutyStation").Caption = "Location";
+
+        /*
+        GridViewCommandColumnCustomButton EditBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "EditBtn",
+            Text = "Edit"
+        };
+        settings.CommandColumn.CustomButtons.Add(EditBtn);
+
+        GridViewCommandColumnCustomButton DetailBtn = new GridViewCommandColumnCustomButton()
+        {
+            ID = "DetailBtn",
+            Text = "Details"
+        };
+        settings.CommandColumn.CustomButtons.Add(DetailBtn);
+
+        settings.ClientSideEvents.CustomButtonClick =
+        string.Format("function(s, e) {{ VacButtonClick(s, e, '{0};{1}'); }}", Url.Action("Edit", "Vac"), Url.Action("Details", "Vac"));
+        */
+        //string.Format("function(s, e) {{ EmplmtButtonClick(s, e, '{0};{1}'); }}", Url.Action("EmplmtDetail", "Candidate"), Url.Action("EditCandidateEmplmt", "Candidate"));
+
+        //settings.ClientSideEvents.SelectionChanged = "Vacjs.Index_UserListPartial_OnSelectionChanged";
+
+        //settings.ClientSideEvents.FocusedRowChanged = "UserController.Index_UserListPartial_SelectPageRow";
+        /*
+        settings.SetEditFormTemplateContent(c =>
+        {
+            string[] stKeyField = { "VacID" };
+            //var Position = c.TreeList.FindNodeByKeyValue(c.NodeKey).DataItem;
+            //Html.RenderPartial("PositionEditPartial", Position);
+            //var Vacancy = c.Grid.GetRow(c.Grid.FocusedRowIndex);
+            var intVacID = c.Grid.GetRowValues(c.Grid.FocusedRowIndex, stKeyField);
+            Html.RenderPartial("Edit", ORS.Models.ORSDataProvider.GetVacancy((int)intVacID));
+
+
+        });
+        */
+    });
+
+
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

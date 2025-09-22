@@ -1,0 +1,158 @@
+﻿@model ORS.Models.InstnVM
+
+@{
+    ViewBag.Title = "Add Institution";
+}
+<div class="pageTitles">
+    <h2>Add Institution</h2>
+</div>
+
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home", "Index", "Home", new { }, new { }) |
+        @Html.ActionLink("Candidate Profile", "Edit", new { id = Model.CandidateID })
+    </p>
+</div>
+
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+
+    <hr />
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flInstn";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Attendance Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.StartDate, item =>
+    {
+        item.Caption = "Start Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+    groupItem.Items.Add(m => m.EndDate, item =>
+    {
+        item.Caption = "End Date";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.DateEdit;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.EditFormat = EditFormat.Date;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatInEditMode = true;
+        ((DateEditSettings)item.NestedExtensionSettings).Properties.DisplayFormatString = "dd-MMM-yyyy";
+    });
+
+    var groupItem2 = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Institution Profile";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.Default;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem2.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem2.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem2.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem2.Items.Add(m => m.InstnType, item =>
+    {
+        item.Caption = "Institution Type";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        item.HelpText = "A tertiary institution is any school or college or university after secondary school";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInstitutionTypes();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+    groupItem2.Items.Add(m => m.Category, item =>
+    {
+        item.Caption = "Institution Category";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInstitutionCategories();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+    groupItem2.Items.Add(m => m.Location, item =>
+    {
+        item.Caption = "Location";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetInstitutionLocations();
+        ((ComboBoxSettings)item.NestedExtensionSettings).Properties.ValueType = typeof(string);
+    });
+
+    groupItem2.Items.Add(m => m.InstnName, item =>
+    {
+        item.Caption = "Institution Name";
+        item.CaptionStyle.CssClass = "ctlCaption";
+        item.RequiredMarkDisplayMode = FieldRequiredMarkMode.Required;
+    });
+
+    groupItem2.Items.Add(m => m.InstnAddress, item =>
+    {
+        item.Caption = "Postal Address";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem2.Items.Add(m => m.City, item => {
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem2.Items.Add(m => m.InstnEmail, item =>
+    {
+        item.Caption = "Email";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem2.Items.Add(m => m.InstnPhone, item =>
+    {
+        item.Caption = "Phone Contacts";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+    groupItem2.Items.Add(m => m.InstnWebsite, item =>
+    {
+        item.Caption = "Website";
+        item.CaptionStyle.CssClass = "ctlCaption";
+    });
+
+    groupItem2.Items.Add(m => m.CandidateID).ClientVisible = false;
+
+}).GetHtml()
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input type="submit" value="Save" class="editbtns" />
+        </div>
+    </div>
+</div>
+}
+</div>
+

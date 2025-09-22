@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="bae5f74c50724334a5dfc36097bdcffc" Name="Diagram1">
+        <EntityTypeShape EntityType="OrsDbContext.Absence" Width="1.5" PointX="7.5" PointY="22.875" />
+        <EntityTypeShape EntityType="OrsDbContext.AggregateScore" Width="1.5" PointX="5.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Agreement" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Allowance" Width="1.5" PointX="7.5" PointY="26.625" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnCompetence" Width="1.5" PointX="5.25" PointY="19.125" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnEmplmtDetail" Width="1.5" PointX="5.25" PointY="47.875" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnEmplmt" Width="1.5" PointX="5.25" PointY="34.125" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnInstn" Width="1.5" PointX="5.25" PointY="14.25" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnMajor" Width="1.5" PointX="5.25" PointY="43.75" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnQualfn" Width="1.5" PointX="5.25" PointY="38.125" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnRanking" Width="1.5" PointX="7.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnReferee" Width="1.5" PointX="5.25" PointY="30.25" />
+        <EntityTypeShape EntityType="OrsDbContext.Appn" Width="1.5" PointX="3" PointY="24.75" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnSummaryRanking" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Candidate" Width="1.5" PointX="9.75" PointY="10.125" />
+        <EntityTypeShape EntityType="OrsDbContext.Competence" Width="1.5" PointX="12" PointY="15.75" />
+        <EntityTypeShape EntityType="OrsDbContext.EmplmtDetail" Width="1.5" PointX="14.25" PointY="6.125" />
+        <EntityTypeShape EntityType="OrsDbContext.Emplmt" Width="1.5" PointX="12" PointY="5.875" />
+        <EntityTypeShape EntityType="OrsDbContext.Equivalent" Width="1.5" PointX="0.75" PointY="14.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Folder" Width="1.5" PointX="5.75" PointY="11.75" />
+        <EntityTypeShape EntityType="OrsDbContext.GenAppn" Width="1.5" PointX="16.75" PointY="14.75" />
+        <EntityTypeShape EntityType="OrsDbContext.InstnMajor" Width="1.5" PointX="14.25" PointY="10.875" />
+        <EntityTypeShape EntityType="OrsDbContext.Instn" Width="1.5" PointX="12" PointY="10.5" />
+        <EntityTypeShape EntityType="OrsDbContext.Interviewer" Width="1.5" PointX="27" PointY="29.875" />
+        <EntityTypeShape EntityType="OrsDbContext.InterviewPlan" Width="1.5" PointX="18.75" PointY="6.75" />
+        <EntityTypeShape EntityType="OrsDbContext.InterviewSchedule" Width="1.5" PointX="24" PointY="30" />
+        <EntityTypeShape EntityType="OrsDbContext.ListOfValue" Width="1.5" PointX="0.75" PointY="19.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Major" Width="1.5" PointX="14.25" PointY="20.5" />
+        <EntityTypeShape EntityType="OrsDbContext.Notification" Width="1.5" PointX="21.75" PointY="22.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Offer" Width="1.5" PointX="5.25" PointY="23.625" />
+        <EntityTypeShape EntityType="OrsDbContext.Publication" Width="1.5" PointX="12" PointY="2.125" />
+        <EntityTypeShape EntityType="OrsDbContext.RankingTemplateDetail" Width="1.5" PointX="27" PointY="1" />
+        <EntityTypeShape EntityType="OrsDbContext.RankingTemplate" Width="1.5" PointX="24.75" PointY="1.375" />
+        <EntityTypeShape EntityType="OrsDbContext.Referee" Width="1.5" PointX="12" PointY="25.25" />
+        <EntityTypeShape EntityType="OrsDbContext.Request" Width="1.5" PointX="24.75" PointY="17.75" />
+        <EntityTypeShape EntityType="OrsDbContext.ScoreSection" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="OrsDbContext.ScoreSheet" Width="1.5" PointX="29.25" PointY="14.25" />
+        <EntityTypeShape EntityType="OrsDbContext.ScoreSubSection" Width="1.5" PointX="5.25" PointY="1.125" />
+        <EntityTypeShape EntityType="OrsDbContext.ScoreTemplate" Width="1.5" PointX="0.75" PointY="1.125" />
+        <EntityTypeShape EntityType="OrsDbContext.Supplier" Width="1.5" PointX="24.75" PointY="25" />
+        <EntityTypeShape EntityType="OrsDbContext.SurveyInvitation" Width="1.5" PointX="24" PointY="12.5" />
+        <EntityTypeShape EntityType="OrsDbContext.SurveyQuestion" Width="1.5" PointX="24.75" PointY="7.25" />
+        <EntityTypeShape EntityType="OrsDbContext.SurveyRespons" Width="1.5" PointX="27" PointY="12.125" />
+        <EntityTypeShape EntityType="OrsDbContext.Survey" Width="1.5" PointX="21.75" PointY="12.375" />
+        <EntityTypeShape EntityType="OrsDbContext.SystemParameter" Width="1.5" PointX="14.75" PointY="28.75" />
+        <EntityTypeShape EntityType="OrsDbContext.tmpData" Width="1.5" PointX="21.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.VacCompetence" Width="1.5" PointX="3" PointY="48.5" />
+        <EntityTypeShape EntityType="OrsDbContext.VacMajor" Width="1.5" PointX="3" PointY="7.125" />
+        <EntityTypeShape EntityType="OrsDbContext.VacProfQualfn" Width="1.5" PointX="3" PointY="10.75" />
+        <EntityTypeShape EntityType="OrsDbContext.VacQualfn" Width="1.5" PointX="3" PointY="44.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Vac" Width="1.5" PointX="0.75" PointY="24.75" />
+        <EntityTypeShape EntityType="OrsDbContext.wzAuditTrail" Width="1.5" PointX="26.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OrsDbContext.wzFunctExclusion" Width="1.5" PointX="19" PointY="3.375" />
+        <EntityTypeShape EntityType="OrsDbContext.wzFunct" Width="1.5" PointX="16.75" PointY="23.25" />
+        <EntityTypeShape EntityType="OrsDbContext.wzLogin" Width="1.5" PointX="28.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OrsDbContext.wzMenu" Width="1.5" PointX="19" PointY="23" />
+        <EntityTypeShape EntityType="OrsDbContext.wzPermExclusion" Width="1.5" PointX="19" PointY="10.75" />
+        <EntityTypeShape EntityType="OrsDbContext.wzRole" Width="1.5" PointX="16.75" PointY="4.625" />
+        <EntityTypeShape EntityType="OrsDbContext.wzUserPassword" Width="1.5" PointX="22" PointY="17" />
+        <EntityTypeShape EntityType="OrsDbContext.wzUserRole" Width="1.5" PointX="22" PointY="4.75" />
+        <EntityTypeShape EntityType="OrsDbContext.wzUser" Width="1.5" PointX="19.75" PointY="14.625" />
+        <EntityTypeShape EntityType="OrsDbContext.CandidateCourseMajor" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.CandidateCours" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Category" Width="1.5" PointX="16.75" PointY="20.75" />
+        <EntityTypeShape EntityType="OrsDbContext.Product" Width="1.5" PointX="21.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OrsDbContext.UserRole" Width="1.5" PointX="28.75" PointY="8.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vAllAppnEmplmtDetail" Width="1.5" PointX="16.75" PointY="28.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vAllCandidateEmplmtDetail" Width="1.5" PointX="18.75" PointY="28.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vAllEmplmtDetail" Width="1.5" PointX="29.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vAppnQualfn" Width="1.5" PointX="9.75" PointY="29.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vAppnShortlisting" Width="1.5" PointX="11.75" PointY="29.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vCandidateExperience" Width="1.5" PointX="30.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vCandidateExperience1" Width="1.5" PointX="30.75" PointY="8.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vCandidate" Width="1.5" PointX="31.75" PointY="11.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vPublishedVacancy" Width="1.5" PointX="31.75" PointY="19.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vRespons" Width="1.5" PointX="31.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OrsDbContext.vUserRole" Width="1.5" PointX="31.75" PointY="28.75" />
+        <AssociationConnector Association="OrsDbContext.FK_Absences_Offers" />
+        <AssociationConnector Association="OrsDbContext.FK_Allowances_Offers" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnCompetences_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnEmplmtDetails_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnEmplmts_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnInstns_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnMajors_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnQualfns_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnReferences_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_Appns_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_Offers_Appns" />
+        <AssociationConnector Association="OrsDbContext.FK_Competences_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_Emplmts_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_Instns_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_Publications_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_References_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_EmplmtDetails_Emplmts" />
+        <AssociationConnector Association="OrsDbContext.FK_InstnMajors_Instn" />
+        <AssociationConnector Association="OrsDbContext.FK_Interviewers_Suppliers" />
+        <AssociationConnector Association="OrsDbContext.FK_ScoreSheets_Interviewers" />
+        <AssociationConnector Association="OrsDbContext.FK_Offers_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_RankingTemplateDetails_RankingTemplates" />
+        <AssociationConnector Association="OrsDbContext.FK_ScoreSections_ScoreTemplates" />
+        <AssociationConnector Association="OrsDbContext.FK_ScoreSubSections_ScoreSections" />
+        <AssociationConnector Association="OrsDbContext.FK_SurveyInvitations_Surveys" />
+        <AssociationConnector Association="OrsDbContext.fk_SurveyResponses_SurveyQuestions" />
+        <AssociationConnector Association="OrsDbContext.fk_SurveyResponses_Surveys" />
+        <AssociationConnector Association="OrsDbContext.FK_VacCompetences_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_VacMajors_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_VacProfQualfns_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_VacQualfns_Vacs" />
+        <AssociationConnector Association="OrsDbContext.FK_wzFunctExclusions_wzRoles" />
+        <AssociationConnector Association="OrsDbContext.FK_wzMenus_wzFuncts" />
+        <AssociationConnector Association="OrsDbContext.FK_wzPermExclusions_wzRoles" />
+        <AssociationConnector Association="OrsDbContext.FK_wzUserRoles_wzRoles" />
+        <AssociationConnector Association="OrsDbContext.FK_wzUserPasswords_wzUsers" />
+        <AssociationConnector Association="OrsDbContext.FK_wzUserRoles_wzUsers" />
+        <EntityTypeShape EntityType="OrsDbContext.Qualfn" Width="1.5" PointX="12" PointY="37.125" />
+        <AssociationConnector Association="OrsDbContext.FK_Qualfns_Candidates" />
+        <AssociationConnector Association="OrsDbContext.FK_Majors_Qualfns" />
+        <EntityTypeShape EntityType="OrsDbContext.Workflow" Width="1.5" PointX="31.375" PointY="33.125" />
+        <EntityTypeShape EntityType="OrsDbContext.WFDetail" Width="1.5" PointX="33.625" PointY="35.25" />
+        <AssociationConnector Association="OrsDbContext.fk_WFDetails_Workflows" />
+        <EntityTypeShape EntityType="OrsDbContext.Interview" Width="1.5" PointX="21.75" PointY="28.625" />
+        <AssociationConnector Association="OrsDbContext.FK_Interviewers_Interviews" />
+        <AssociationConnector Association="OrsDbContext.FK_InterviewSchedules_Interviews" />
+        <AssociationConnector Association="OrsDbContext.fk_InterviewPlans_Interviews" />
+        <EntityTypeShape EntityType="OrsDbContext.vApprovedEquivalent" Width="1.5" PointX="10.375" PointY="21.75" />
+        <EntityTypeShape EntityType="OrsDbContext.DuplicateProfileOverride" Width="1.5" PointX="17.375" PointY="32.75" />
+        <EntityTypeShape EntityType="OrsDbContext.SupplierOrg" Width="1.5" PointX="22.5" PointY="37.375" />
+        <AssociationConnector Association="OrsDbContext.fk_SupplierOrgs_Suppliers" />
+        <EntityTypeShape EntityType="OrsDbContext.vEquivalent" Width="1.5" PointX="33.375" PointY="4.75" />
+        <EntityTypeShape EntityType="OrsDbContext.AppnPublication" Width="1.5" PointX="5.25" PointY="52.625" />
+        <AssociationConnector Association="OrsDbContext.FK_AppnPublications_Appns" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

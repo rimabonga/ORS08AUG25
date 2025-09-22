@@ -1,0 +1,36 @@
+﻿@model ORS.Models.UserPicVM
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Surveys</h2>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script type="text/javascript">
+
+    $(function () {
+        var canvas = document.querySelector("#signature");
+        var pad = new SignaturePad(canvas);
+        $('#accept').click(function () {
+            var data = pad.toDataURL();
+            $('#savetarget').attr('src', data);
+            $('#SignatureDataUrl').val(data);
+            pad.off();
+        });
+    });
+</script>
+
+
+
+@using (Html.BeginForm())
+            {
+    <p>
+        <canvas width="500" height="200" id="signature" style="border:1px solid black"></canvas>
+        <br />
+        <button type="button" id="accept" class="btn btn-primary">Accept Signature</button>
+        <button type="submit" id="save" class="btn btn-primary">Save</button>
+        <img width="500" height="400" id="savetarget" style="border:1px solid black" /> <br />
+        <input type="text"  />
+
+    </p>
+            }

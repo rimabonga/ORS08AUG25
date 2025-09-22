@@ -1,0 +1,826 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+
+@model ORS.Models.JobDetailVM
+<script type="text/javascript">
+    var popupButton = "@Url.Content("~/Content/Images/CLSFLD.png")";
+    var closeButton = "@Url.Content("~/Content/Images/CLSDFLD.png")";
+    function SetImageState(value) {
+        $("#imgButton").attr("src", value ? closeButton : popupButton);
+    }
+    function SetButtonState(btn, value) {
+        //$("#btnShowResponsibilities").attr("value", value);
+        if (btn == "btnShowResponsibilities")
+            $("#btnShowResponsibilities").attr("value", value);
+
+        if (btn == "btnShowOutputs")
+            $("#btnShowOutputs").attr("value", value);
+
+        if (btn == "btnShowInfo")
+            $("#btnShowInfo").attr("value", value);
+
+        if (btn == "btnShowCourses")
+            $("#btnShowCourses").attr("value", value);
+
+        if (btn == "btnShowProfCourses")
+            $("#btnShowProfCourses").attr("value", value);
+
+        if (btn == "btnShowCompetences")
+            $("#btnShowCompetences").attr("value", value);
+
+        if (btn == "btnShowQualifications")
+            $("#btnShowQualifications").attr("value", value);
+
+    }
+
+    function RefreshTime() {
+        var model = @Html.Raw(Json.Encode(Model));
+
+        var mseconds = (model.EndDate.slice(6)).slice(0, -2);
+        var d = new Date(parseFloat(mseconds));
+
+        var yy = d.getFullYear();
+        var mon = d.getMonth();
+        var dd = d.getDate();
+        const nd = new Date(yy, mon, dd, 23, 59, 59);
+
+        var cDate = Date();
+
+        // get total seconds between the times
+        var delta1 = (Date.parse(nd) - Date.parse(cDate)) / 1000;
+
+        // calculate (and subtract) whole days
+        var days = parseInt(delta1 / 86400);
+        delta1 -= days * 86400;
+
+        // calculate (and subtract) whole hours
+        var hours = parseInt((delta1 / 3600) % 24);
+        delta1 -= hours * 3600;
+        // calculate (and subtract) whole minutes
+        var minutes = parseInt((delta1 / 60) % 60);
+        delta1 -= minutes * 60;
+        // what's left is seconds
+        var seconds = parseInt(delta1 % 60);  // in theory
+
+        var rem = days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds remaining";
+        document.getElementById("timeRemaining").innerHTML = rem;
+/*
+        alert(rem);
+*/
+
+    }
+</script>
+
+
+@{
+    ViewBag.Title = "Vacancy Details";
+    var endingDay = ((DateTime)Model.EndDate).Day;
+    var endingMonth = ((DateTime)Model.EndDate).Month;
+    var endingYear = ((DateTime)Model.EndDate).Year;
+    var endingDate = new DateTime(endingYear, endingMonth, endingDay, 23, 59, 59);
+    var endingDateString = endingDate.ToString();
+    var diff = ((DateTime)endingDate).Subtract( DateTime.Now);
+    var days = ((TimeSpan)diff).Days;
+    var hours = ((TimeSpan)diff).Hours;
+    var minutes = ((TimeSpan)diff).Minutes;
+    var seconds = ((TimeSpan)diff).Seconds;
+}
+
+
+
+<h4>Vacancy Details <span style="color:red;">(<em id="timeRemaining">@days days, @hours hours, @minutes minutes, @seconds seconds remaining</em>)</span><input type="button" id="btnRefresh" value="Refresh" onclick="RefreshTime()" /></h4>
+<p>
+    @Html.ActionLink("Back to List", "Index","Home", new { }, new { }) | 
+    @Html.ActionLink("Apply","ApplyForVacancy","Appn" , new { id = Model.VacID }, new { })
+</p>
+
+<style>
+    .popups {
+        margin:5px 5px 5px 5px;
+        padding:4px 7px 2px 4px;
+    }
+    .popupBtn {
+        cursor: pointer;
+        width: 200px;
+        height: 38px;
+    }
+    table.custom {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    td.custom, th.custom {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr.custom:nth-child(even) {
+        background-color: #dddddd;
+    }
+    .dataLabels{
+        color:maroon;
+        font-weight:bold;
+    }
+</style>
+
+
+<div id="dataRow1" style="width:100%; padding-left:15px;">
+    <hr />
+    <div id="formDiv" style="width:70%; overflow:auto; float:left;">
+
+
+        @Html.DevExpress().FormLayout(settings =>
+   {
+       settings.Name = "flVacancyDetails1";
+
+       var groupItem = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Job Description";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 2;
+       });
+
+       groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+
+       groupItem.Items.Add(m => m.VacRef, item=> {
+           item.Caption = "Job Ref";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem.Items.Add(m => m.Description, item =>
+       {
+           item.Caption = "Job Title";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem.Items.Add(m => m.Grade, item =>
+       {
+           item.Caption = "Rank";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem.Items.Add(m => m.ReportingTo, item =>
+       {
+           item.Caption = "Supervisor";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem.Items.Add(m => m.Purpose, item =>
+       {
+           item.Caption = "Job Purpose";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+
+       var groupItem4 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Location and Salary";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem4.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem4.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem4.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem4.Items.Add(m => m.AvailableSlots, item =>
+       {
+           item.Caption = "Avalaible Positions";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+
+       groupItem4.Items.Add(m => m.DutyStation, item =>
+       {
+           item.Caption = "Duty Station";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem4.Items.Add(m => m.SalaryScale, item =>
+       {
+           item.Caption = "Salary Scale";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem4.Items.Add(m => m.SalaryRange).ClientVisible = false;
+
+       var groupItem1 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Eligibility Criteria";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem1.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem1.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem1.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem1.Items.Add(m => m.MinimumAge, item =>
+       {
+           item.Caption = "Minimum Age";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem1.Items.Add(m => m.MaximumAge, item =>
+       {
+           item.Caption = "Maximum Age";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem1.Items.Add(m => m.MinimumWorkExperience, item =>
+       {
+           item.Caption = "Minimum Relevant Experience";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+
+
+
+       var groupItem3 = settings.Items.AddGroupItem(groupSettings =>
+       {
+           groupSettings.Caption = "Publication Details";
+           groupSettings.ShowCaption = DefaultBoolean.True;
+           groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+           groupSettings.ColumnCount = 3;
+       });
+
+       groupItem3.SettingsItems.ShowCaption = DefaultBoolean.True;
+       groupItem3.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+       groupItem3.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+       groupItem3.Items.Add(m => m.PublishDate, item =>
+       {
+           item.Caption = "Publish Date";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+       groupItem3.Items.Add(m => m.EndDate, item =>
+       {
+           item.Caption = "End Date";
+           item.CaptionStyle.CssClass = "dataLabels";
+           item.NestedExtensionType = FormLayoutNestedExtensionItemType.Label;
+       });
+
+   }).GetHtml()
+
+
+</div>
+    <div id="popupDiv" style="width:30%; overflow:auto; float:left;">
+        @{
+            var lst = "";
+            foreach (var item in Model.EligibleQualifications)
+            {
+                lst = lst + "<tr class=\"custom\">" +
+                                "<td class=\"custom\">" + @item.AcademicLevelDescription + "</td>" +
+                                "<td class=\"custom\">" + @item.QualfnClass + "</td>" +
+                                "<td class=\"custom\">" + @item.QualfnPriority + "</td>" +
+                               "</tr>";
+            }
+
+            var plst = "";
+            foreach (var item1 in Model.EligibleProfCourses)
+            {
+                plst = plst + "<tr class=\"custom\">" +
+                                "<td class=\"custom\">" + @item1.AcademicLevelDescription + "</td>" +
+                                "<td class=\"custom\">" + @item1.QualfnPriority + "</td>" +
+                               "</tr>";
+            }
+
+            var clst = "";
+            foreach (var item2 in Model.EligibleCourses)
+            {
+                clst = clst + "<tr class=\"custom\">" +
+                                "<td class=\"custom\">" + @item2.Course + "</td>" +
+                                "<td class=\"custom\">" + @item2.MajorPriority + "</td>" +
+                               "</tr>";
+            }
+
+            var complst = "";
+            var cnt = 1;
+            foreach (var item3 in Model.EligibleCompetences)
+            {
+                complst = complst + "<tr class=\"custom\">" +
+                                "<td class=\"custom\">" + cnt.ToString() + ".</td>" +
+                                "<td class=\"custom\">" + @item3 + "</td>" +
+                               "</tr>";
+                cnt = cnt + 1;
+            }
+
+
+        }
+
+        <div id="qualificationsDiv" class="popups" style="padding-top:10px;">
+            <input type="button" id="btnShowQualifications" value="View Qualifications" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcShowQualifications";
+           settings.PopupElementID = "btnShowQualifications";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Eligible Qualifications";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+            "<table class=\"custom\">" +
+                "<tr class=\"custom\">" +
+                    "<th class=\"custom\">Academic Level</th>" +
+                    "<th class=\"custom\">Qualification Class</th>" +
+                    "<th class=\"custom\">Priority</th>" +
+                "</tr>" +
+                lst +
+            "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowQualifications', 'View Qualifications');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowQualifications', 'Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+        </div>
+        <div id="coursesDiv" class="popups">
+            @*
+                            <h4 style="padding-bottom:10px" ">Vacancy Eligible Courses/Subjects</h4>
+            @Html.Action("gvVacMajorPartial", new { id = Model.VacID })
+            *@
+
+            <input type="button" id="btnShowCourses" value="View Courses" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcShowCourses";
+           settings.PopupElementID = "btnShowCourses";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Eligible Courses";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+            "<table class=\"custom\">" +
+                "<tr class=\"custom\">" +
+                    "<th class=\"custom\">Course</th>" +
+                    "<th class=\"custom\">Priority</th>" +
+                "</tr>" +
+                clst +
+            "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowCourses', 'View Courses');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowCourses', 'Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+        </div>
+        <div id="profCoursesDiv" class="popups">
+            @*
+                <h4 style="padding-bottom:10px" ">Vacancy Eligible Professional Courses</h4>
+            @Html.Action("gvVacProfQualfnPartial", new { id = Model.VacID })
+            *@
+            <input type="button" id="btnShowProfCourses" value="View Professional Courses" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcShowProfCourses";
+           settings.PopupElementID = "btnShowProfCourses";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Advantageous Professional Courses";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+            "<table class=\"custom\">" +
+                "<tr class=\"custom\">" +
+                    "<th class=\"custom\">Professional Course</th>" +
+                    "<th class=\"custom\">Priority</th>" +
+                "</tr>" +
+                plst +
+            "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowProfCourses', 'View Professional Courses');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowProfCourses', 'Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+
+        </div>
+
+        <div id="responsibilitiesDiv" class="popups">
+
+            <input type="button" id="btnShowResponsibilities" value="View Responsibilities" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcShowResponsibilities";
+           settings.PopupElementID = "btnShowResponsibilities";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Responsibilities";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+                   "<table class=\"custom\">" +
+                       "<tr class=\"custom\">" +
+                           "<td class=\"custom\">" +
+                               "Below is the list of responsibilities for this job " +
+                           "</td>" +
+                       "</tr>" +
+                       "<tr class=\"custom\">" +
+                           "<td class=\"custom\" style=\"vertical-align: top; color: #666666;font-family: Tahoma; font-size: 10px;\">" +
+                               "<pre>" +
+                                Model.Responsibilities +
+                                "</pre>" +
+                           "</td>" +
+                       "</tr>" +
+                   "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowResponsibilities', 'View Responsibilities');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowResponsibilities', 'Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+        </div>
+        <div id="outputsDiv" class="popups">
+
+            <input type="button" id="btnShowOutputs" value="View Expected Outputs" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcOutputs";
+           settings.PopupElementID = "btnShowOutputs";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Qualifications";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+                   "<table>" +
+                       "<tr>" +
+                           "<td>" +
+                               "The following are the expected outputs for this job" +
+                           "</td>" +
+                       "</tr>" +
+                       "<tr>" +
+                           "<td style=\"vertical-align: top; color: #666666;font-family: Tahoma; font-size: 10px;\">" +
+                               "<pre>" +
+                               Model.ExpectedOutputs +
+                               "</pre>" +
+                           "</td>" +
+                       "</tr>" +
+                   "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowOutputs','View Expected Outputs');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowOutputs','Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+        </div>
+        <div id="infoDiv" class="popups">
+
+            <input type="button" id="btnShowInfo" value="View Additional Information" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcInfo";
+           settings.PopupElementID = "btnShowInfo";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Additional Information";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+                   "<table>" +
+                       "<tr>" +
+                           "<td>" +
+                               "Find below more information about this job" +
+                           "</td>" +
+                       "</tr>" +
+                       "<tr>" +
+                           "<td style=\"vertical-align: top; color: #666666;font-family: Tahoma; font-size: 10px;\">" +
+                               "<pre>" +
+                               Model.AdditionalInfo +
+                               "</pre>" +
+                           "</td>" +
+                       "</tr>" +
+                   "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowInfo', 'View Additional Information');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowInfo','Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+        </div>
+        <div id="competencesDiv" class="popups" style="visibility:hidden">
+            @*
+                <h4 style="padding-bottom:10px" ">Desired Competences</h4>
+            @Html.Action("gvVacCompetencePartial", new { id = Model.VacID })
+            *@
+            <input type="button" id="btnShowCompetences" value="View Competences" class="popupBtn" />
+            @Html.DevExpress().PopupControl(settings =>
+       {
+           settings.Name = "pcShowCompetences";
+           settings.PopupElementID = "btnShowCompetences";
+           settings.Width = 372;
+           settings.Height = 250;
+           settings.MinHeight = 150;
+           settings.MinWidth = 150;
+           settings.MaxHeight = 800;
+           settings.MaxWidth = 800;
+           settings.ShowCloseButton = true;
+           settings.PreRender = (sender, e) =>
+           {
+               var popup = (ASPxPopupControl)sender;
+               popup.ShowShadow = true;
+           };
+           settings.ShowFooter = true;
+           settings.ShowHeader = true;
+           settings.PopupHorizontalAlign = PopupHorizontalAlign.OutsideRight;
+           settings.PopupVerticalAlign = PopupVerticalAlign.Below;
+           settings.PopupHorizontalOffset = 0;
+           settings.PopupVerticalOffset = 0;
+           settings.Opacity = 100;
+           settings.PopupAnimationType = AnimationType.Fade;
+           settings.CloseAnimationType = AnimationType.Auto;
+           settings.AllowDragging = true;
+           settings.DragElement = DragElement.Header;
+
+           settings.AllowResize = true;
+           settings.ResizingMode = ResizingMode.Live;
+           settings.ShowSizeGrip = ShowSizeGrip.Auto;
+           settings.CloseAction = CloseAction.OuterMouseClick;
+           settings.CloseOnEscape = false;
+           settings.PopupAction = PopupAction.LeftMouseClick;
+           settings.AppearAfter = 300;
+           settings.DisappearAfter = 400;
+           settings.ScrollBars = ScrollBars.None;
+
+           settings.FooterText = "Footer text";
+           settings.HeaderText = "Advantageous Competences";
+
+           settings.SetContent(() =>
+           {
+               ViewContext.Writer.Write(
+            "<table class=\"custom\">" +
+                "<tr class=\"custom\">" +
+                    "<th class=\"custom\">No</th>" +
+                    "<th class=\"custom\">Competence</th>" +
+                "</tr>" +
+                complst +
+            "</table>"
+               );
+           });
+
+
+           settings.ShowOnPageLoad = false;
+           settings.ClientSideEvents.CloseUp = "function(s,e) {SetButtonState('btnShowCompetences', 'View Competences');}";
+           settings.ClientSideEvents.PopUp = "function(s,e) {SetButtonState('btnShowCompetences', 'Close');}";
+
+           settings.Modal = false;
+
+       }).GetHtml()
+
+
+        </div>
+
+
+
+    </div>
+</div>

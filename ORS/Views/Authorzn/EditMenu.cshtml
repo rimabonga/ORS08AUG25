@@ -1,0 +1,174 @@
+﻿@{
+    if (!Request.IsAuthenticated)
+    {
+        Layout = "~/Views/Shared/_lightLayout.cshtml";
+    }
+
+}
+@model ORS.Models.wzMenuVM
+
+@{
+    ViewBag.Title = "Edit Menu";
+}
+
+<script type="text/javascript">
+    function GetFunctionID() {
+        var vfunctID = txtFunct.GetValue();
+        //alert(vfunctID);
+        FunctID.SetValue(vfunctID);
+        //document.getElementById("btnSubmit").click();
+    }
+
+    function refreshPage() {
+        SubmitForm.SetValue(1 == 0);
+        document.getElementById("btnSubmit").click();
+    }
+
+    function submitPage() {
+        SubmitForm.SetValue(1 == 1);
+        document.getElementById("btnSubmit").click();
+    }
+</script>
+<div class="pageTitles">
+    <h4>Edit Menu</h4>
+</div>
+<div class="linkPanel">
+    <p>
+        @Html.ActionLink("Home","Index","Home") |
+        @Html.ActionLink("Back to List", "MenuListing", new { }, new { })
+    </p>
+</div>
+<div class="messagePanel">
+    @if (!(bool)ViewBag.ProcessResult)
+    {
+        <b style="color:red">@ViewBag.ErrorMessage</b>
+    }
+    else
+    {
+        <b style="color:green">@ViewBag.ErrorMessage</b>
+    }
+</div>
+
+<div class="formBody">
+    
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+           
+<div class="form-horizontal">
+
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.DevExpress().FormLayout(settings =>
+{
+    settings.Name = "flAddMenu";
+
+    var groupItem = settings.Items.AddGroupItem(groupSettings =>
+    {
+        groupSettings.Caption = "Details";
+        groupSettings.ShowCaption = DefaultBoolean.True;
+        groupSettings.GroupBoxDecoration = GroupBoxDecoration.HeadingLine;
+        groupSettings.ColumnCount = 2;
+    });
+
+    groupItem.SettingsItems.ShowCaption = DefaultBoolean.True;
+    groupItem.SettingsItemCaptions.Location = LayoutItemCaptionLocation.Left;
+    groupItem.SettingsItemHelpTexts.Position = HelpTextPosition.Auto;
+
+    groupItem.Items.Add(m => m.MenuType, s =>
+    {
+        s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetMenuItemTypes();
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+        ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "refreshPage";
+    });
+
+    if (Model.ParentMenuID == 0)
+    {
+        groupItem.Items.Add(m => m.MenuCode, s =>
+        {
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetLOVS("Menus");
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+
+        });
+    }
+    else
+    {
+        groupItem.Items.Add(m => m.MenuCode).ClientVisible = false;
+    }
+
+    if (Model.MenuType == "MENUITEM")
+    {
+        groupItem.Items.Add(s =>
+        {
+            s.Name = "txtFunct";
+            s.Caption = "Function";
+            s.NestedExtensionType = FormLayoutNestedExtensionItemType.ComboBox;
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.DataSource = ORS.Models.ORSDataProvider.GetFuncts();
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueType = typeof(string);
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.TextField = "Description";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ValueField = "Code";
+            ((ComboBoxSettings)s.NestedExtensionSettings).Properties.ClientSideEvents.SelectedIndexChanged = "GetFunctionID";
+            ((ComboBoxSettings)s.NestedExtensionSettings).PreRender = (sender, e) =>
+            {
+                if (Model.FunctID != null)
+                {
+                    MVCxComboBox cmbBox = (MVCxComboBox)sender;
+                    for (int j = 0; j < cmbBox.Items.Count; j++)
+                    {
+                        var item = cmbBox.Items[j];
+                        if (item.Value.ToString() == Model.FunctID.ToString())
+                        {
+                            cmbBox.Items[j].Selected = true;
+                        }
+                    }
+                }
+            };
+        });
+
+    }
+
+
+    groupItem.Items.Add(m => m.MenuText);
+    groupItem.Items.Add(m => m.Enabled);
+    groupItem.Items.Add(m => m.Visible);
+    groupItem.Items.Add(m => m.ItemNumber);
+    groupItem.Items.Add(m => m.MenuID).ClientVisible = false;
+    groupItem.Items.Add(m => m.FunctID).ClientVisible = false;
+    groupItem.Items.Add(m => m.ParentMenuID).ClientVisible = false;
+    groupItem.Items.Add(m => m.NavigationUrl).ClientVisible = false;
+    groupItem.Items.Add(m => m.SubmitForm).ClientVisible = false;
+
+}).GetHtml()
+
+
+
+    @*
+              @Html.DevExpress().ListBox(settings => {
+            settings.Name = "lbFunct";
+            settings.Properties.TextField = "Description";
+            settings.Properties.ValueField = "Code";
+
+        }).BindList(ORS.Models.ORSDataProvider.GetFuncts()).GetHtml()
+
+        
+    *@
+
+
+    <div id="buttonPanel" style="width:700px">
+        <div id="editButton" style="float:right;  width:200px; height:30px; ">
+            <input id="btnSubmit" type="submit" value="Save" class="editbtns" style="visibility:hidden;"/>
+            <button type="button" class="editbtns" onclick="submitPage()" >Save</button>
+        </div>
+
+    </div>
+</div>
+}
+
+</div>
+
+
